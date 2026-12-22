@@ -330,9 +330,7 @@ function renderServices() {
     .replace('{single}', formatMoney(SITE_CONFIG.prices.singleSession, state.currency))
     .replace('{base}', formatMoney(SITE_CONFIG.prices.basePack5, state.currency))
     .replace('{groupSingle}', formatMoney(SITE_CONFIG.prices.groupSingle, state.currency))
-    .replace('{groupPack}', formatMoney(SITE_CONFIG.prices.groupPack8, state.currency))
-    .replace('{hotel14}', formatMoney(SITE_CONFIG.prices.hotelSport14, state.currency))
-    .replace('{hotel28}', formatMoney(SITE_CONFIG.prices.hotelSport28, state.currency));
+    .replace('{hotelDay}', formatMoney(SITE_CONFIG.prices.hotelDay, state.currency));
 
   document.getElementById('servicePriceNote').textContent = formattedPriceNote;
 
