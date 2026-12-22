@@ -1,0 +1,20 @@
+{
+  "name": "Vertex Renovace s.r.o.",
+  "short_name": "Vertex",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0C0B09",
+  "theme_color": "#0C0B09",
+  "icons": [
+    {
+      "src": "assets/brand/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/brand/logo-emblem.png",
+      "sizes": "340x340",
+      "type": "image/png"
+    }
+  ]
+}
