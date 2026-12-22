@@ -1528,8 +1528,10 @@ function i18n_writeStorage(key, value) {
   }
 }
 
+const I18N_NUMBER_FORMATTER = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 });
+
 function i18n_formatNumber(value) {
-  return new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 })
+  return I18N_NUMBER_FORMATTER
     .format(Math.round(value))
     .replace(/[\u00a0\u202f ]/g, '\u00a0');
 }
@@ -1791,7 +1793,7 @@ export function renderPricingTable() {
 }
 
 export function setLanguage(lang) {
-  if (!I18N_SUPPORTED_LANGS.includes(lang)) return;
+  if (!I18N_SUPPORTED_LANGS.includes(lang) || state.lang === lang) return;
   state.lang = lang;
   i18n_writeStorage(I18N_STORAGE_KEYS.lang, lang);
   i18n_updateToggleStates();
@@ -1802,7 +1804,7 @@ export function setLanguage(lang) {
 }
 
 export function setCurrency(curr) {
-  if (!I18N_SUPPORTED_CURRENCIES.includes(curr)) return;
+  if (!I18N_SUPPORTED_CURRENCIES.includes(curr) || state.currency === curr) return;
   state.currency = curr;
   i18n_writeStorage(I18N_STORAGE_KEYS.currency, curr);
   i18n_updateToggleStates();

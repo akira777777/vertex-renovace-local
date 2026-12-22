@@ -205,6 +205,10 @@ function app_wireScrollChrome() {
     });
   };
 
+  let lastCurrent = null;
+  let lastScrolled = null;
+  let lastProgress = '';
+
   const updateChrome = () => {
     // Batch all DOM reads before writes to prevent forced synchronous reflows on scroll.
     const scrollY = window.scrollY;
@@ -215,12 +219,22 @@ function app_wireScrollChrome() {
     });
 
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+    const progress = Math.min(1, Math.max(0, scrollY / maxScroll)).toFixed(4);
+    const isScrolled = scrollY > 24;
 
-    mark(current);
+    if (current !== lastCurrent) {
+      lastCurrent = current;
+      mark(current);
+    }
     if (header) {
-      header.classList.toggle('scrolled', scrollY > 24);
-      header.style.setProperty('--scroll-progress', progress.toFixed(4));
+      if (isScrolled !== lastScrolled) {
+        lastScrolled = isScrolled;
+        header.classList.toggle('scrolled', isScrolled);
+      }
+      if (progress !== lastProgress) {
+        lastProgress = progress;
+        header.style.setProperty('--scroll-progress', progress);
+      }
     }
   };
 
@@ -390,7 +404,8 @@ function app_appendLeadRecord(record) {
     const list = raw ? JSON.parse(raw) : [];
     const nextList = Array.isArray(list) ? list : [];
     nextList.push(record);
-    window.localStorage.setItem(APP_LEADS_STORAGE_KEY, JSON.stringify(nextList));
+    const capped = nextList.length > 50 ? nextList.slice(-50) : nextList;
+    window.localStorage.setItem(APP_LEADS_STORAGE_KEY, JSON.stringify(capped));
   } catch {
     // Ignore storage quota or private-mode errors.
   }

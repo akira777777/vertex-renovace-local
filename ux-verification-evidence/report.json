@@ -40,7 +40,7 @@
       },
       "logoImg": {
         "complete": true,
-        "w": 340
+        "w": 128
       }
     },
     "ruCalcInitial": {
@@ -86,7 +86,7 @@
       },
       "logoImg": {
         "complete": true,
-        "w": 340
+        "w": 128
       }
     },
     "noReloadAfterCs": true,
@@ -126,7 +126,7 @@
       },
       "logoImg": {
         "complete": true,
-        "w": 340
+        "w": 128
       }
     },
     "noReloadAfterEn": true,
@@ -146,7 +146,7 @@
       {
         "tier": "standard",
         "active": true,
-        "title": "Под ключ — Standard",
+        "title": "Под ключ — Standard",
         "price": "42 000 – 52 000 Kč/м²"
       },
       {
@@ -158,7 +158,7 @@
       {
         "tier": "passive",
         "active": false,
-        "title": "Premium / Pasivní",
+        "title": "Premium / Pasivní",
         "price": "65 000 – 80 000 Kč/м²"
       }
     ],
@@ -193,7 +193,7 @@
     },
     "noReloadAfterCurr": true,
     "images": {
-      "total": 13,
+      "total": 10,
       "broken": [],
       "notComplete": []
     }

@@ -596,16 +596,19 @@ function calc_writeCompareStorage() {
 function calc_computeMortgage(midTotalCzk, ltv = calc_state.mortgage.ltv, years = calc_state.mortgage.years, annualRate = calc_state.mortgage.rate) {
   const safeMid = Math.max(0, Number(midTotalCzk) || 0);
   const loan = safeMid * (ltv / 100);
-  const equity = safeMid - loan;
   const r = (annualRate / 100) / 12;
   const n = years * 12;
   const monthly = n > 0
     ? (r > 0 ? (loan * r) / (1 - Math.pow(1 + r, -n)) : loan / n)
     : 0;
 
+  const totalRounded = Math.round(safeMid);
+  const loanCzk = Math.round(loan);
+  const equityCzk = Math.max(0, totalRounded - loanCzk);
+
   return {
-    loanCzk: Math.round(loan),
-    equityCzk: Math.round(equity),
+    loanCzk,
+    equityCzk,
     monthlyCzk: Math.round(monthly),
   };
 }
@@ -730,8 +733,8 @@ function calc_computeEstimate(override = null) {
     selectedAddons,
     totalMin: Math.round(totalMin),
     totalMax: Math.round(totalMax),
-    perM2Min: Math.round(totalMin / area),
-    perM2Max: Math.round(totalMax / area),
+    perM2Min: Math.round(totalMin / (area > 0 ? area : 1)),
+    perM2Max: Math.round(totalMax / (area > 0 ? area : 1)),
     reserveMin: Math.round(totalMin * 0.1),
     reserveMax: Math.round(totalMax * 0.1),
     minMonths,
@@ -1354,6 +1357,7 @@ function calc_copyShareLink() {
       clearTimeout(calc_state.shareTimer);
     }
     calc_state.shareTimer = setTimeout(() => {
+      calc_state.shareTimer = null;
       shareBtn.textContent = t('calc_share_btn');
       shareBtn.classList.remove('copied');
     }, 2000);
@@ -1535,6 +1539,7 @@ function calc_hydrateFromQueryParams() {
   }
 
   applyPresetConfig(cfg, false);
+  return true;
 }
 
 export function recalculate() {
@@ -1573,9 +1578,6 @@ export function recalculate() {
   calc_renderBreakdown(estimate.breakdown);
   calc_renderNzu(estimate.nzu);
   calc_renderMortgage(estimate.mortgage);
-  if (calc_compareItems.length > 0) {
-    calc_renderCompareTray();
-  }
 
   if (calc_state.hasAppliedSummary) {
     const summaryBanner = document.getElementById('contact-calc-summary');
@@ -1791,19 +1793,17 @@ export function initCalculator() {
       calc_renderTiers();
       recalculate();
       calc_renderCompareTray();
-      if (calc_state.estModalOpen) {
-        calc_renderEstimateSheetModal();
-      }
     });
   }
 
-  calc_updateModeButtons();
-  calc_updatePlotButtons();
-  calc_updateWallGroup();
-  calc_updateAreaPresets();
-  calc_renderTiers();
-  calc_hydrateFromQueryParams();
-  recalculate();
+  if (!calc_hydrateFromQueryParams()) {
+    calc_updateModeButtons();
+    calc_updatePlotButtons();
+    calc_updateWallGroup();
+    calc_updateAreaPresets();
+    calc_renderTiers();
+    recalculate();
+  }
   calc_renderCompareTray();
 }
 

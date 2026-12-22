@@ -4532,3 +4532,18 @@ section[id] {
   }
 }
 
+/* Render performance: defer offscreen section layout/paint on screen */
+@media screen {
+  #services-section,
+  #trade-section,
+  #process-section,
+  #catalog-section,
+  #portfolio-section,
+  #pricing-section,
+  #calculator-section,
+  #faq-section,
+  #contact-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+}

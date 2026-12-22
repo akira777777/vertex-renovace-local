@@ -1532,8 +1532,10 @@ function i18n_writeStorage(key, value) {
   }
 }
 
+const I18N_NUMBER_FORMATTER = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 });
+
 function i18n_formatNumber(value) {
-  return new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 })
+  return I18N_NUMBER_FORMATTER
     .format(Math.round(value))
     .replace(/[\u00a0\u202f ]/g, '\u00a0');
 }
@@ -1795,7 +1797,7 @@ function renderPricingTable() {
 }
 
 function setLanguage(lang) {
-  if (!I18N_SUPPORTED_LANGS.includes(lang)) return;
+  if (!I18N_SUPPORTED_LANGS.includes(lang) || state.lang === lang) return;
   state.lang = lang;
   i18n_writeStorage(I18N_STORAGE_KEYS.lang, lang);
   i18n_updateToggleStates();
@@ -1806,7 +1808,7 @@ function setLanguage(lang) {
 }
 
 function setCurrency(curr) {
-  if (!I18N_SUPPORTED_CURRENCIES.includes(curr)) return;
+  if (!I18N_SUPPORTED_CURRENCIES.includes(curr) || state.currency === curr) return;
   state.currency = curr;
   i18n_writeStorage(I18N_STORAGE_KEYS.currency, curr);
   i18n_updateToggleStates();
@@ -2458,16 +2460,19 @@ function calc_writeCompareStorage() {
 function calc_computeMortgage(midTotalCzk, ltv = calc_state.mortgage.ltv, years = calc_state.mortgage.years, annualRate = calc_state.mortgage.rate) {
   const safeMid = Math.max(0, Number(midTotalCzk) || 0);
   const loan = safeMid * (ltv / 100);
-  const equity = safeMid - loan;
   const r = (annualRate / 100) / 12;
   const n = years * 12;
   const monthly = n > 0
     ? (r > 0 ? (loan * r) / (1 - Math.pow(1 + r, -n)) : loan / n)
     : 0;
 
+  const totalRounded = Math.round(safeMid);
+  const loanCzk = Math.round(loan);
+  const equityCzk = Math.max(0, totalRounded - loanCzk);
+
   return {
-    loanCzk: Math.round(loan),
-    equityCzk: Math.round(equity),
+    loanCzk,
+    equityCzk,
     monthlyCzk: Math.round(monthly),
   };
 }
@@ -2592,8 +2597,8 @@ function calc_computeEstimate(override = null) {
     selectedAddons,
     totalMin: Math.round(totalMin),
     totalMax: Math.round(totalMax),
-    perM2Min: Math.round(totalMin / area),
-    perM2Max: Math.round(totalMax / area),
+    perM2Min: Math.round(totalMin / (area > 0 ? area : 1)),
+    perM2Max: Math.round(totalMax / (area > 0 ? area : 1)),
     reserveMin: Math.round(totalMin * 0.1),
     reserveMax: Math.round(totalMax * 0.1),
     minMonths,
@@ -3216,6 +3221,7 @@ function calc_copyShareLink() {
       clearTimeout(calc_state.shareTimer);
     }
     calc_state.shareTimer = setTimeout(() => {
+      calc_state.shareTimer = null;
       shareBtn.textContent = t('calc_share_btn');
       shareBtn.classList.remove('copied');
     }, 2000);
@@ -3397,6 +3403,7 @@ function calc_hydrateFromQueryParams() {
   }
 
   applyPresetConfig(cfg, false);
+  return true;
 }
 
 function recalculate() {
@@ -3435,9 +3442,6 @@ function recalculate() {
   calc_renderBreakdown(estimate.breakdown);
   calc_renderNzu(estimate.nzu);
   calc_renderMortgage(estimate.mortgage);
-  if (calc_compareItems.length > 0) {
-    calc_renderCompareTray();
-  }
 
   if (calc_state.hasAppliedSummary) {
     const summaryBanner = document.getElementById('contact-calc-summary');
@@ -3653,19 +3657,17 @@ function initCalculator() {
       calc_renderTiers();
       recalculate();
       calc_renderCompareTray();
-      if (calc_state.estModalOpen) {
-        calc_renderEstimateSheetModal();
-      }
     });
   }
 
-  calc_updateModeButtons();
-  calc_updatePlotButtons();
-  calc_updateWallGroup();
-  calc_updateAreaPresets();
-  calc_renderTiers();
-  calc_hydrateFromQueryParams();
-  recalculate();
+  if (!calc_hydrateFromQueryParams()) {
+    calc_updateModeButtons();
+    calc_updatePlotButtons();
+    calc_updateWallGroup();
+    calc_updateAreaPresets();
+    calc_renderTiers();
+    recalculate();
+  }
   calc_renderCompareTray();
 }
 
@@ -5306,7 +5308,7 @@ function pf_createCardHtml(slot) {
   return `
     <article class="project-card" data-slot-id="${pf_escapeHtml(slot.id)}">
       <div class="project-media">
-        <img src="${pf_escapeHtml(imgSrc)}" alt="${pf_escapeHtml(title)}" loading="lazy" decoding="async">
+        <img src="${pf_escapeHtml(imgSrc)}" alt="${pf_escapeHtml(title)}" width="1248" height="832" loading="lazy" decoding="async">
         <div class="project-slot-badges">
           <span class="slot-chip">${pf_escapeHtml(slotChip)}</span>
           <span class="slot-status">${pf_escapeHtml(badge)}</span>
@@ -6312,6 +6314,10 @@ function app_wireScrollChrome() {
     });
   };
 
+  let lastCurrent = null;
+  let lastScrolled = null;
+  let lastProgress = '';
+
   const updateChrome = () => {
     // Batch all DOM reads before writes to prevent forced synchronous reflows on scroll.
     const scrollY = window.scrollY;
@@ -6322,12 +6328,22 @@ function app_wireScrollChrome() {
     });
 
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+    const progress = Math.min(1, Math.max(0, scrollY / maxScroll)).toFixed(4);
+    const isScrolled = scrollY > 24;
 
-    mark(current);
+    if (current !== lastCurrent) {
+      lastCurrent = current;
+      mark(current);
+    }
     if (header) {
-      header.classList.toggle('scrolled', scrollY > 24);
-      header.style.setProperty('--scroll-progress', progress.toFixed(4));
+      if (isScrolled !== lastScrolled) {
+        lastScrolled = isScrolled;
+        header.classList.toggle('scrolled', isScrolled);
+      }
+      if (progress !== lastProgress) {
+        lastProgress = progress;
+        header.style.setProperty('--scroll-progress', progress);
+      }
     }
   };
 
@@ -6497,7 +6513,8 @@ function app_appendLeadRecord(record) {
     const list = raw ? JSON.parse(raw) : [];
     const nextList = Array.isArray(list) ? list : [];
     nextList.push(record);
-    window.localStorage.setItem(APP_LEADS_STORAGE_KEY, JSON.stringify(nextList));
+    const capped = nextList.length > 50 ? nextList.slice(-50) : nextList;
+    window.localStorage.setItem(APP_LEADS_STORAGE_KEY, JSON.stringify(capped));
   } catch {
     // Ignore storage quota or private-mode errors.
   }

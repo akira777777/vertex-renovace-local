@@ -1040,7 +1040,7 @@ function pf_createCardHtml(slot) {
   return `
     <article class="project-card" data-slot-id="${pf_escapeHtml(slot.id)}">
       <div class="project-media">
-        <img src="${pf_escapeHtml(imgSrc)}" alt="${pf_escapeHtml(title)}" loading="lazy" decoding="async">
+        <img src="${pf_escapeHtml(imgSrc)}" alt="${pf_escapeHtml(title)}" width="1248" height="832" loading="lazy" decoding="async">
         <div class="project-slot-badges">
           <span class="slot-chip">${pf_escapeHtml(slotChip)}</span>
           <span class="slot-status">${pf_escapeHtml(badge)}</span>
