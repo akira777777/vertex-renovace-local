@@ -340,6 +340,12 @@ export const TRANSLATIONS = {
     aria_calc_area_presets: 'Быстрый выбор площади',
     aria_calc_summary: 'Сводный расчёт бюджета',
     aria_mortgage_rate: 'Процентная ставка ипотеки',
+    alt_hero_house: 'Vertex Renovace — современный энергоэффективный дом под ключ в Праге',
+    alt_ba_after: 'После реконструкции — готовый дом под ключ',
+    alt_ba_before: 'До завершения — этап черновой коробки (hrubá stavba)',
+    alt_company_banner: 'Vertex Renovace s.r.o. — Архитектурное строительство и реконструкция',
+    form_copy_brief: 'Скопировать текст',
+    form_copied_brief: 'Скопировано',
 
     // Footer
     footer_tagline: 'Архитектурное строительство домов с нуля и комплексная реконструкция в Праге и Среднечешском крае.',
@@ -660,6 +666,12 @@ export const TRANSLATIONS = {
     aria_calc_area_presets: 'Rychlá volba plochy',
     aria_calc_summary: 'Souhrnný odhad rozpočtu',
     aria_mortgage_rate: 'Úroková sazba hypotéky',
+    alt_hero_house: 'Vertex Renovace — moderní nízkoenergetický dům na klíč v Praze',
+    alt_ba_after: 'Po dokončení — hotový dům na klíč',
+    alt_ba_before: 'Před dokončením — fáze hrubé stavby',
+    alt_company_banner: 'Vertex Renovace s.r.o. — Prémiová výstavba a rekonstrukce',
+    form_copy_brief: 'Kopírovat text',
+    form_copied_brief: 'Zkopírováno',
 
     // Footer
     footer_tagline: 'Architektonická výstavba domů na klíč a kompletní rekonstrukce v Praze a Středočeském kraji.',
@@ -980,6 +992,12 @@ export const TRANSLATIONS = {
     aria_calc_area_presets: 'Quick floor area presets',
     aria_calc_summary: 'Estimated budget summary',
     aria_mortgage_rate: 'Mortgage annual interest rate',
+    alt_hero_house: 'Vertex Renovace — contemporary PENB A turnkey residence in Prague',
+    alt_ba_after: 'After — completed turnkey residence',
+    alt_ba_before: 'Before — structural shell phase (hrubá stavba)',
+    alt_company_banner: 'Vertex Renovace s.r.o. — Architectural Construction & Renovation',
+    form_copy_brief: 'Copy brief',
+    form_copied_brief: 'Copied',
 
     // Footer
     footer_tagline: 'Architectural ground-up home building and complete renovation across Prague and Central Bohemia.',
@@ -1688,6 +1706,26 @@ function i18n_applyTranslations() {
     ) {
       el.setAttribute('aria-label', t(key));
     }
+  });
+
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-alt');
+    if (key) {
+      el.setAttribute('alt', t(key));
+    }
+  });
+
+  const areaUnit = getAreaUnit();
+  document.querySelectorAll('[data-area-unit]').forEach((el) => {
+    el.textContent = areaUnit;
+  });
+  document.querySelectorAll('[data-area-val]').forEach((el) => {
+    const val = el.getAttribute('data-area-val');
+    if (val) el.textContent = `${val}\u00a0${areaUnit}`;
+  });
+  document.querySelectorAll('[data-area-preset]').forEach((el) => {
+    const val = el.getAttribute('data-area-preset');
+    if (val) el.textContent = `${val}\u00a0${areaUnit}`;
   });
 }
 

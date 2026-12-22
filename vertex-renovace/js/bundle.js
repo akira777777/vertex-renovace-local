@@ -344,6 +344,12 @@ const TRANSLATIONS = {
     aria_calc_area_presets: 'Быстрый выбор площади',
     aria_calc_summary: 'Сводный расчёт бюджета',
     aria_mortgage_rate: 'Процентная ставка ипотеки',
+    alt_hero_house: 'Vertex Renovace — современный энергоэффективный дом под ключ в Праге',
+    alt_ba_after: 'После реконструкции — готовый дом под ключ',
+    alt_ba_before: 'До завершения — этап черновой коробки (hrubá stavba)',
+    alt_company_banner: 'Vertex Renovace s.r.o. — Архитектурное строительство и реконструкция',
+    form_copy_brief: 'Скопировать текст',
+    form_copied_brief: 'Скопировано',
 
     // Footer
     footer_tagline: 'Архитектурное строительство домов с нуля и комплексная реконструкция в Праге и Среднечешском крае.',
@@ -664,6 +670,12 @@ const TRANSLATIONS = {
     aria_calc_area_presets: 'Rychlá volba plochy',
     aria_calc_summary: 'Souhrnný odhad rozpočtu',
     aria_mortgage_rate: 'Úroková sazba hypotéky',
+    alt_hero_house: 'Vertex Renovace — moderní nízkoenergetický dům na klíč v Praze',
+    alt_ba_after: 'Po dokončení — hotový dům na klíč',
+    alt_ba_before: 'Před dokončením — fáze hrubé stavby',
+    alt_company_banner: 'Vertex Renovace s.r.o. — Prémiová výstavba a rekonstrukce',
+    form_copy_brief: 'Kopírovat text',
+    form_copied_brief: 'Zkopírováno',
 
     // Footer
     footer_tagline: 'Architektonická výstavba domů na klíč a kompletní rekonstrukce v Praze a Středočeském kraji.',
@@ -984,6 +996,12 @@ const TRANSLATIONS = {
     aria_calc_area_presets: 'Quick floor area presets',
     aria_calc_summary: 'Estimated budget summary',
     aria_mortgage_rate: 'Mortgage annual interest rate',
+    alt_hero_house: 'Vertex Renovace — contemporary PENB A turnkey residence in Prague',
+    alt_ba_after: 'After — completed turnkey residence',
+    alt_ba_before: 'Before — structural shell phase (hrubá stavba)',
+    alt_company_banner: 'Vertex Renovace s.r.o. — Architectural Construction & Renovation',
+    form_copy_brief: 'Copy brief',
+    form_copied_brief: 'Copied',
 
     // Footer
     footer_tagline: 'Architectural ground-up home building and complete renovation across Prague and Central Bohemia.',
@@ -1693,6 +1711,26 @@ function i18n_applyTranslations() {
       el.setAttribute('aria-label', t(key));
     }
   });
+
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-alt');
+    if (key) {
+      el.setAttribute('alt', t(key));
+    }
+  });
+
+  const areaUnit = getAreaUnit();
+  document.querySelectorAll('[data-area-unit]').forEach((el) => {
+    el.textContent = areaUnit;
+  });
+  document.querySelectorAll('[data-area-val]').forEach((el) => {
+    const val = el.getAttribute('data-area-val');
+    if (val) el.textContent = `${val}\u00a0${areaUnit}`;
+  });
+  document.querySelectorAll('[data-area-preset]').forEach((el) => {
+    const val = el.getAttribute('data-area-preset');
+    if (val) el.textContent = `${val}\u00a0${areaUnit}`;
+  });
 }
 
 function i18n_dispatchLocaleChange() {
@@ -1896,7 +1934,7 @@ const CALC_TIERS = {
       maxMonths: 13,
       shares: { shell: 45, engineering: 20, interior: 18, exterior: 10, project: 7 },
       title: {
-        ru: 'Под ключ — Standard',
+        ru: 'Под ключ\u00a0— Standard',
         cs: 'Dům na klíč Standard',
         en: 'Turnkey Standard',
       },
@@ -1932,9 +1970,9 @@ const CALC_TIERS = {
       maxMonths: 16,
       shares: { shell: 41, engineering: 26, interior: 17, exterior: 9, project: 7 },
       title: {
-        ru: 'Premium / Pasivní',
-        cs: 'Premium / Pasivní',
-        en: 'Premium / Passive',
+        ru: 'Premium\u00a0/ Pasivní',
+        cs: 'Premium\u00a0/ Pasivní',
+        en: 'Premium\u00a0/ Passive',
       },
       desc: {
         ru: 'Пассивный дом, FVE, умный дом',
@@ -2006,7 +2044,7 @@ const CALC_TIERS = {
       maxMonths: 10,
       shares: { shell: 38, engineering: 25, interior: 24, exterior: 6, project: 7 },
       title: {
-        ru: 'Капитальная / сложная',
+        ru: 'Капитальная\u00a0/ сложная',
         cs: 'Náročná rekonstrukce',
         en: 'Heavy Structural',
       },
@@ -2795,6 +2833,8 @@ function calc_renderCompareTray() {
   const txt = calc_getText();
   const lang = state.lang;
   const unit = getAreaUnit();
+  const curEst = calc_computeEstimate();
+  const activeSig = `${curEst.mode}|${curEst.area}|${curEst.tier.id}|${curEst.plot}|${curEst.wall}|${[...curEst.selectedAddons].sort().join(',')}`;
   const fragment = document.createDocumentFragment();
 
   calc_compareItems.forEach((item) => {
@@ -2815,7 +2855,7 @@ function calc_renderCompareTray() {
     );
 
     const card = document.createElement('article');
-    card.className = 'compare-card';
+    card.className = item.sig === activeSig ? 'compare-card is-current' : 'compare-card';
     card.setAttribute('data-compare-id', item.id);
 
     const header = document.createElement('div');
@@ -3381,6 +3421,9 @@ function recalculate() {
   calc_renderBreakdown(estimate.breakdown);
   calc_renderNzu(estimate.nzu);
   calc_renderMortgage(estimate.mortgage);
+  if (calc_compareItems.length > 0) {
+    calc_renderCompareTray();
+  }
 
   if (calc_state.hasAppliedSummary) {
     const summaryBanner = document.getElementById('contact-calc-summary');
@@ -3819,99 +3862,111 @@ function cat_loc(obj) {
   return obj[state.lang] || obj.ru || '';
 }
 
-function cat_svgHeader(modelId, title, dims, northLabel) {
-  const hatchId = `cat-hatch-${cat_esc(modelId)}`;
-  const deckId = `cat-deck-${cat_esc(modelId)}`;
+function cat_svgHeader(modelId, code, title, dims, northLabel) {
+  const safeId = cat_esc(modelId);
+  const gridId = `cat-grid-${safeId}`;
+  const hatchId = `cat-hatch-${safeId}`;
+  const deckId = `cat-deck-${safeId}`;
   return `<svg viewBox="0 0 360 220" class="catalog-blueprint-svg" role="img" aria-label="${cat_esc(title)}" xmlns="http://www.w3.org/2000/svg">
     <defs>
+      <pattern id="${gridId}" width="18" height="18" patternUnits="userSpaceOnUse">
+        <path d="M 18 0 L 0 0 0 18" fill="none" stroke="#E8E2D6" stroke-opacity="0.045" stroke-width="0.6"/>
+      </pattern>
       <pattern id="${hatchId}" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-        <line x1="0" y1="0" x2="0" y2="6" stroke="#18191B" stroke-opacity="0.14" stroke-width="1"/>
+        <line x1="0" y1="0" x2="0" y2="6" stroke="#C6A15A" stroke-opacity="0.22" stroke-width="1"/>
       </pattern>
       <pattern id="${deckId}" width="8" height="8" patternUnits="userSpaceOnUse">
-        <line x1="0" y1="4" x2="8" y2="4" stroke="#9E8C75" stroke-opacity="0.45" stroke-width="0.9"/>
+        <line x1="0" y1="4" x2="8" y2="4" stroke="#C6A15A" stroke-opacity="0.26" stroke-width="0.85"/>
       </pattern>
     </defs>
-    <!-- Subtle scale reference and border ticks -->
-    <g stroke="#18191B" stroke-opacity="0.12" stroke-width="0.7">
-      <line x1="18" y1="18" x2="342" y2="18"/>
-      <line x1="18" y1="202" x2="342" y2="202"/>
+    <!-- Drafting grid & registration hairlines -->
+    <rect x="0" y="0" width="360" height="220" fill="url(#${gridId})"/>
+    <g stroke="#C6A15A" stroke-opacity="0.22" stroke-width="0.7">
+      <line x1="16" y1="16" x2="344" y2="16"/>
+      <line x1="16" y1="202" x2="344" y2="202"/>
+      <path d="M16,22 L16,16 L22,16 M338,16 L344,16 L344,22 M16,196 L16,202 L22,202 M338,202 L344,202 L344,196" fill="none" stroke-opacity="0.5"/>
     </g>
     <!-- North arrow -->
-    <g transform="translate(328, 36)" fill="none" stroke="#18191B" stroke-width="1.2">
-      <circle cx="0" cy="0" r="12" stroke-opacity="0.45"/>
-      <polygon points="0,-9 3.5,2 0,-1 -3.5,2" fill="#18191B"/>
-      <line x1="0" y1="2" x2="0" y2="8" stroke-opacity="0.6"/>
-      <text x="0" y="-15" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#18191B" stroke="none" font-weight="600">${cat_esc(northLabel)}</text>
+    <g transform="translate(328, 36)" fill="none" stroke="#C6A15A" stroke-width="1.1">
+      <circle cx="0" cy="0" r="11.5" stroke-opacity="0.42"/>
+      <polygon points="0,-8.5 3.4,2.2 0,-0.8 -3.4,2.2" fill="#C6A15A" stroke="none"/>
+      <line x1="0" y1="2" x2="0" y2="8" stroke-opacity="0.55"/>
+      <text x="0" y="-14.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.4" fill="#EAE3D5" stroke="none" font-weight="600">${cat_esc(northLabel)}</text>
     </g>
-    <text x="20" y="212" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#52555A" letter-spacing="0.06em">SCALE 1:100 · ${cat_esc(dims)}</text>`;
+    <text x="18" y="213" font-family="IBM Plex Mono, monospace" font-size="7.2" fill="#8F887B" letter-spacing="0.07em">SCALE 1:100 · ${cat_esc(dims)}</text>
+    <text x="342" y="213" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="7.2" fill="#C6A15A" letter-spacing="0.09em" font-weight="600">${cat_esc(code)}</text>`;
 }
 
 function cat_dimH(x1, x2, y, label) {
-  return `<g stroke="#52555A" stroke-width="0.8">
+  const cx = (x1 + x2) / 2;
+  const pillW = Math.max(38, String(label).length * 4.8 + 10);
+  return `<g stroke="#8A8275" stroke-width="0.75">
     <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>
     <line x1="${x1}" y1="${y - 4}" x2="${x1}" y2="${y + 4}"/>
     <line x1="${x2}" y1="${y - 4}" x2="${x2}" y2="${y + 4}"/>
-    <line x1="${x1 - 2.5}" y1="${y + 2.5}" x2="${x1 + 2.5}" y2="${y - 2.5}" stroke="#18191B"/>
-    <line x1="${x2 - 2.5}" y1="${y + 2.5}" x2="${x2 + 2.5}" y2="${y - 2.5}" stroke="#18191B"/>
+    <line x1="${x1 - 2.5}" y1="${y + 2.5}" x2="${x1 + 2.5}" y2="${y - 2.5}" stroke="#C6A15A" stroke-width="1"/>
+    <line x1="${x2 - 2.5}" y1="${y + 2.5}" x2="${x2 + 2.5}" y2="${y - 2.5}" stroke="#C6A15A" stroke-width="1"/>
   </g>
-  <rect x="${(x1 + x2) / 2 - 19}" y="${y - 5.5}" width="38" height="10" fill="#F0EDE6"/>
-  <text x="${(x1 + x2) / 2}" y="${y + 2.2}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#18191B">${cat_esc(label)}</text>`;
+  <rect x="${cx - pillW / 2}" y="${y - 5.5}" width="${pillW}" height="10.5" rx="1" fill="#11100D"/>
+  <text x="${cx}" y="${y + 2.3}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.4" fill="#DDD6C7">${cat_esc(label)}</text>`;
 }
 
 function cat_dimV(x, y1, y2, label) {
   const cy = (y1 + y2) / 2;
-  return `<g stroke="#52555A" stroke-width="0.8">
+  return `<g stroke="#8A8275" stroke-width="0.75">
     <line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/>
     <line x1="${x - 4}" y1="${y1}" x2="${x + 4}" y2="${y1}"/>
     <line x1="${x - 4}" y1="${y2}" x2="${x + 4}" y2="${y2}"/>
-    <line x1="${x - 2.5}" y1="${y1 + 2.5}" x2="${x + 2.5}" y2="${y1 - 2.5}" stroke="#18191B"/>
-    <line x1="${x - 2.5}" y1="${y2 + 2.5}" x2="${x + 2.5}" y2="${y2 - 2.5}" stroke="#18191B"/>
+    <line x1="${x - 2.5}" y1="${y1 + 2.5}" x2="${x + 2.5}" y2="${y1 - 2.5}" stroke="#C6A15A" stroke-width="1"/>
+    <line x1="${x - 2.5}" y1="${y2 + 2.5}" x2="${x + 2.5}" y2="${y2 - 2.5}" stroke="#C6A15A" stroke-width="1"/>
   </g>
-  <rect x="${x - 16}" y="${cy - 5}" width="32" height="10" fill="#F0EDE6"/>
-  <text x="${x}" y="${cy + 2.3}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.2" fill="#18191B">${cat_esc(label)}</text>`;
+  <rect x="${x - 17}" y="${cy - 5.2}" width="34" height="10.5" rx="1" fill="#11100D"/>
+  <text x="${x}" y="${cy + 2.3}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.2" fill="#DDD6C7">${cat_esc(label)}</text>`;
 }
 
 function cat_lbl(x, y, text, sub = '') {
   const subEl = sub
-    ? `<text x="${x}" y="${y + 9.5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.8" fill="#52555A">${cat_esc(sub)}</text>`
+    ? `<text x="${x}" y="${y + 9.5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.7" fill="#A9A193">${cat_esc(sub)}</text>`
     : '';
-  return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8.2" font-weight="600" fill="#18191B">${cat_esc(text)}</text>${subEl}`;
+  return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8.1" font-weight="600" fill="#F2ECE0">${cat_esc(text)}</text>${subEl}`;
 }
 
 function cat_winH(x, y, w) {
   return `<g>
-    <rect x="${x}" y="${y - 2.2}" width="${w}" height="4.4" fill="#F0EDE6"/>
-    <line x1="${x}" y1="${y - 1.1}" x2="${x + w}" y2="${y - 1.1}" stroke="#9E7324" stroke-width="1"/>
-    <line x1="${x}" y1="${y + 1.1}" x2="${x + w}" y2="${y + 1.1}" stroke="#52555A" stroke-width="0.9"/>
+    <rect x="${x}" y="${y - 2.3}" width="${w}" height="4.6" fill="#11100D"/>
+    <line x1="${x}" y1="${y - 1.1}" x2="${x + w}" y2="${y - 1.1}" stroke="#E4C98A" stroke-width="1.15"/>
+    <line x1="${x}" y1="${y + 1.1}" x2="${x + w}" y2="${y + 1.1}" stroke="#9A9284" stroke-width="0.9"/>
   </g>`;
 }
 
 function cat_winV(x, y, h) {
   return `<g>
-    <rect x="${x - 2.2}" y="${y}" width="4.4" height="${h}" fill="#F0EDE6"/>
-    <line x1="${x - 1.1}" y1="${y}" x2="${x - 1.1}" y2="${y + h}" stroke="#9E7324" stroke-width="1"/>
-    <line x1="${x + 1.1}" y1="${y}" x2="${x + 1.1}" y2="${y + h}" stroke="#52555A" stroke-width="0.9"/>
+    <rect x="${x - 2.3}" y="${y}" width="4.6" height="${h}" fill="#11100D"/>
+    <line x1="${x - 1.1}" y1="${y}" x2="${x - 1.1}" y2="${y + h}" stroke="#E4C98A" stroke-width="1.15"/>
+    <line x1="${x + 1.1}" y1="${y}" x2="${x + 1.1}" y2="${y + h}" stroke="#9A9284" stroke-width="0.9"/>
   </g>`;
 }
 
 function cat_buildFloorplanSvg(model) {
   const r = cat_getText();
-  const aria = `${r.planAlt} ${model.code} (${model.areaM2} ${getAreaUnit()})`;
+  const unit = getAreaUnit();
+  const aria = `${r.planAlt} ${model.code} (${model.areaM2} ${unit})`;
   const deckFill = `url(#cat-deck-${cat_esc(model.id)})`;
   const hatchFill = `url(#cat-hatch-${cat_esc(model.id)})`;
 
   if (model.id === 'b110') {
     // Clean rectangular 3+kk bungalow (13.4 × 9.2 m)
-    return `${cat_svgHeader(model.id, aria, model.dims, r.north)}
-      ${cat_dimH(58, 286, 36, '13.4 m')}
+    return `${cat_svgHeader(model.id, model.code, aria, model.dims, r.north)}
+      ${cat_dimH(58, 286, 35, '13.4 m')}
       ${cat_dimV(32, 50, 152, '9.2 m')}
       <!-- Terrace decking -->
-      <rect x="60" y="152" width="132" height="34" fill="${deckFill}" stroke="#9E8C75" stroke-width="1" stroke-dasharray="3 2.5"/>
-      ${cat_lbl(126, 171, r.terrace, '22 m²')}
+      <rect x="60" y="152" width="132" height="34" fill="#171511"/>
+      <rect x="60" y="152" width="132" height="34" fill="${deckFill}" stroke="#C6A15A" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 2.5"/>
+      ${cat_lbl(126, 169, r.terrace, `22 ${unit}`)}
       <!-- Main footprint -->
-      <rect x="58" y="50" width="228" height="102" fill="#FFFFFF" stroke="#18191B" stroke-width="3.6"/>
+      <rect x="58" y="50" width="228" height="102" fill="#1A1814" stroke="#EAE3D5" stroke-width="3.4"/>
       <!-- Interior partitions -->
-      <g stroke="#52555A" stroke-width="1.5" fill="none">
+      <g stroke="#7E776B" stroke-width="1.4" fill="none">
         <line x1="176" y1="50" x2="176" y2="152"/>
         <line x1="176" y1="100" x2="286" y2="100"/>
         <line x1="226" y1="50" x2="226" y2="100"/>
@@ -3919,7 +3974,7 @@ function cat_buildFloorplanSvg(model) {
         <line x1="112" y1="50" x2="112" y2="86"/>
       </g>
       <!-- Door swing arcs -->
-      <g stroke="#7A7E84" stroke-width="0.9" fill="none">
+      <g stroke="#C6A15A" stroke-opacity="0.55" stroke-width="0.9" fill="none">
         <path d="M176,118 A12,12 0 0,0 188,106"/>
         <path d="M214,100 A11,11 0 0,1 225,89"/>
         <path d="M176,72 A11,11 0 0,1 187,83"/>
@@ -3933,28 +3988,29 @@ function cat_buildFloorplanSvg(model) {
       ${cat_winV(286, 62, 24)}
       ${cat_winV(286, 114, 24)}
       <!-- Labels -->
-      ${cat_lbl(122, 118, r.living, '34 m²')}
-      ${cat_lbl(85, 70, r.kitchen, '11 m²')}
-      ${cat_lbl(144, 70, r.entry, '7 m²')}
-      ${cat_lbl(201, 76, r.bath, '8 m²')}
-      ${cat_lbl(256, 76, r.tech, '7 m²')}
-      ${cat_lbl(203, 128, r.kids, '14 m²')}
-      ${cat_lbl(258, 128, r.master, '17 m²')}
+      ${cat_lbl(122, 118, r.living, `34 ${unit}`)}
+      ${cat_lbl(85, 70, r.kitchen, `11 ${unit}`)}
+      ${cat_lbl(144, 70, r.entry, `7 ${unit}`)}
+      ${cat_lbl(201, 76, r.bath, `8 ${unit}`)}
+      ${cat_lbl(256, 76, r.tech, `7 ${unit}`)}
+      ${cat_lbl(203, 128, r.kids, `14 ${unit}`)}
+      ${cat_lbl(258, 128, r.master, `17 ${unit}`)}
     </svg>`;
   }
 
   if (model.id === 'l138') {
     // Architectural L-shape courtyard bungalow (15.6 × 11.4 m)
-    return `${cat_svgHeader(model.id, aria, model.dims, r.north)}
+    return `${cat_svgHeader(model.id, model.code, aria, model.dims, r.north)}
       ${cat_dimH(54, 294, 34, '15.6 m')}
       ${cat_dimV(30, 48, 178, '11.4 m')}
       <!-- Courtyard Terrace -->
-      <rect x="166" y="114" width="126" height="62" fill="${deckFill}" stroke="#9E8C75" stroke-width="1" stroke-dasharray="3 2.5"/>
-      ${cat_lbl(229, 148, r.terrace, '31 m²')}
+      <rect x="166" y="114" width="126" height="62" fill="#171511"/>
+      <rect x="166" y="114" width="126" height="62" fill="${deckFill}" stroke="#C6A15A" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 2.5"/>
+      ${cat_lbl(229, 146, r.terrace, `31 ${unit}`)}
       <!-- L-shape shell -->
-      <polygon points="54,48 294,48 294,114 166,114 166,178 54,178" fill="#FFFFFF" stroke="#18191B" stroke-width="3.6" stroke-linejoin="miter"/>
+      <polygon points="54,48 294,48 294,114 166,114 166,178 54,178" fill="#1A1814" stroke="#EAE3D5" stroke-width="3.4" stroke-linejoin="miter"/>
       <!-- Partitions -->
-      <g stroke="#52555A" stroke-width="1.5" fill="none">
+      <g stroke="#7E776B" stroke-width="1.4" fill="none">
         <line x1="166" y1="48" x2="166" y2="114"/>
         <line x1="54" y1="114" x2="166" y2="114"/>
         <line x1="210" y1="48" x2="210" y2="114"/>
@@ -3963,7 +4019,7 @@ function cat_buildFloorplanSvg(model) {
         <line x1="108" y1="48" x2="108" y2="82"/>
       </g>
       <!-- Door swings -->
-      <g stroke="#7A7E84" stroke-width="0.9" fill="none">
+      <g stroke="#C6A15A" stroke-opacity="0.55" stroke-width="0.9" fill="none">
         <path d="M166,94 A11,11 0 0,0 177,83"/>
         <path d="M138,114 A11,11 0 0,1 149,125"/>
       </g>
@@ -3976,36 +4032,38 @@ function cat_buildFloorplanSvg(model) {
       ${cat_winH(262, 48, 22)}
       ${cat_winH(68, 178, 28)}
       <!-- Labels -->
-      ${cat_lbl(112, 82, r.living, '40 m²')}
-      ${cat_lbl(81, 66, r.kitchen, '13 m²')}
-      ${cat_lbl(188, 82, r.bath, '10 m²')}
-      ${cat_lbl(231, 82, r.kids, '14 m²')}
-      ${cat_lbl(273, 82, r.master, '16 m²')}
-      ${cat_lbl(81, 148, r.kids, '14 m²')}
-      ${cat_lbl(137, 148, r.tech, '11 m²')}
+      ${cat_lbl(112, 82, r.living, `40 ${unit}`)}
+      ${cat_lbl(81, 66, r.kitchen, `13 ${unit}`)}
+      ${cat_lbl(188, 82, r.bath, `10 ${unit}`)}
+      ${cat_lbl(231, 82, r.kids, `14 ${unit}`)}
+      ${cat_lbl(273, 82, r.master, `16 ${unit}`)}
+      ${cat_lbl(81, 148, r.kids, `14 ${unit}`)}
+      ${cat_lbl(137, 148, r.tech, `11 ${unit}`)}
     </svg>`;
   }
 
   if (model.id === 'v185') {
     // Two-storey villa with attached garage (12.2 × 9.6 m + garage wing)
-    return `${cat_svgHeader(model.id, aria, model.dims, r.north)}
+    return `${cat_svgHeader(model.id, model.code, aria, model.dims, r.north)}
       ${cat_dimH(54, 298, 34, '12.2 m + gar.')}
       ${cat_dimV(30, 50, 152, '9.6 m')}
       <!-- Garage hatched slab -->
-      <rect x="218" y="50" width="80" height="102" fill="${hatchFill}" stroke="#18191B" stroke-width="3.2"/>
+      <rect x="218" y="50" width="80" height="102" fill="#151310"/>
+      <rect x="218" y="50" width="80" height="102" fill="${hatchFill}" stroke="#EAE3D5" stroke-width="3.0"/>
       <!-- Terrace -->
-      <rect x="54" y="152" width="164" height="32" fill="${deckFill}" stroke="#9E8C75" stroke-width="1" stroke-dasharray="3 2.5"/>
-      ${cat_lbl(136, 170, r.terrace, '28 m²')}
+      <rect x="54" y="152" width="164" height="32" fill="#171511"/>
+      <rect x="54" y="152" width="164" height="32" fill="${deckFill}" stroke="#C6A15A" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 2.5"/>
+      ${cat_lbl(136, 168, r.terrace, `28 ${unit}`)}
       <!-- Main two-storey block -->
-      <rect x="54" y="50" width="164" height="102" fill="#FFFFFF" stroke="#18191B" stroke-width="3.6"/>
+      <rect x="54" y="50" width="164" height="102" fill="#1A1814" stroke="#EAE3D5" stroke-width="3.4"/>
       <!-- Interior partitions & stair core -->
-      <g stroke="#52555A" stroke-width="1.5" fill="none">
+      <g stroke="#7E776B" stroke-width="1.4" fill="none">
         <line x1="150" y1="50" x2="150" y2="152"/>
         <line x1="150" y1="96" x2="218" y2="96"/>
         <line x1="54" y1="96" x2="108" y2="96"/>
       </g>
       <!-- Staircase treads -->
-      <g stroke="#18191B" stroke-width="0.9" fill="#EAE5DC" fill-opacity="0.45">
+      <g stroke="#C6A15A" stroke-opacity="0.5" stroke-width="0.85" fill="#242018" fill-opacity="0.7">
         <rect x="150" y="96" width="22" height="56"/>
         <line x1="150" y1="104" x2="172" y2="104"/>
         <line x1="150" y1="112" x2="172" y2="112"/>
@@ -4021,42 +4079,43 @@ function cat_buildFloorplanSvg(model) {
       ${cat_winH(230, 152, 56)}
       ${cat_winV(54, 108, 30)}
       <!-- Labels -->
-      ${cat_lbl(102, 126, r.living, '44 m²')}
-      ${cat_lbl(81, 74, r.kitchen, '15 m²')}
-      ${cat_lbl(129, 74, r.entry, '10 m²')}
-      ${cat_lbl(184, 74, r.study, '14 m²')}
-      ${cat_lbl(195, 126, r.tech, '9 m²')}
-      ${cat_lbl(258, 100, r.garage, '36 m²')}
-      <rect x="200" y="54" width="14" height="10" fill="#9E7324"/>
-      <text x="207" y="61.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.4" font-weight="600" fill="#FFFFFF">2F</text>
+      ${cat_lbl(102, 126, r.living, `44 ${unit}`)}
+      ${cat_lbl(81, 74, r.kitchen, `15 ${unit}`)}
+      ${cat_lbl(129, 74, r.entry, `10 ${unit}`)}
+      ${cat_lbl(184, 74, r.study, `14 ${unit}`)}
+      ${cat_lbl(195, 126, r.tech, `9 ${unit}`)}
+      ${cat_lbl(258, 100, r.garage, `36 ${unit}`)}
+      <rect x="198" y="55" width="16" height="10.5" rx="1" fill="#C6A15A"/>
+      <text x="206" y="62.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.4" font-weight="600" fill="#14110A">2F</text>
     </svg>`;
   }
 
   // Default / 'p215': Passive 2-storey residence with FVE array
-  return `${cat_svgHeader(model.id, aria, model.dims, r.north)}
+  return `${cat_svgHeader(model.id, model.code, aria, model.dims, r.north)}
     ${cat_dimH(52, 296, 34, '14.0 m')}
     ${cat_dimV(30, 48, 154, '10.2 m')}
     <!-- Cantilevered terrace -->
-    <rect x="52" y="154" width="194" height="32" fill="${deckFill}" stroke="#9E8C75" stroke-width="1" stroke-dasharray="3 2.5"/>
-    ${cat_lbl(149, 172, r.terrace, '34 m²')}
+    <rect x="52" y="154" width="194" height="32" fill="#171511"/>
+    <rect x="52" y="154" width="194" height="32" fill="${deckFill}" stroke="#C6A15A" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 2.5"/>
+    ${cat_lbl(149, 170, r.terrace, `34 ${unit}`)}
     <!-- Main passive thermal shell (thicker wall) -->
-    <rect x="52" y="48" width="244" height="106" fill="#FFFFFF" stroke="#18191B" stroke-width="4.4"/>
+    <rect x="52" y="48" width="244" height="106" fill="#1A1814" stroke="#EAE3D5" stroke-width="4.0"/>
     <!-- FVE solar array diagram on eastern roof wing -->
-    <g stroke="#2C3E35" stroke-width="0.9" fill="#2C3E35" fill-opacity="0.11">
-      <rect x="226" y="58" width="58" height="36"/>
-      <line x1="245" y1="58" x2="245" y2="94"/>
-      <line x1="264" y1="58" x2="264" y2="94"/>
-      <line x1="226" y1="76" x2="284" y2="76"/>
+    <g stroke="#C6A15A" stroke-opacity="0.65" stroke-width="0.85" fill="#C6A15A" fill-opacity="0.12">
+      <rect x="226" y="58" width="58" height="34"/>
+      <line x1="245" y1="58" x2="245" y2="92"/>
+      <line x1="264" y1="58" x2="264" y2="92"/>
+      <line x1="226" y1="75" x2="284" y2="75"/>
     </g>
     <!-- Partitions -->
-    <g stroke="#52555A" stroke-width="1.5" fill="none">
+    <g stroke="#7E776B" stroke-width="1.4" fill="none">
       <line x1="158" y1="48" x2="158" y2="154"/>
       <line x1="216" y1="48" x2="216" y2="154"/>
       <line x1="52" y1="98" x2="112" y2="98"/>
       <line x1="158" y1="102" x2="296" y2="102"/>
     </g>
     <!-- Void / gallery dashed X -->
-    <g stroke="#9E7324" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="3 2.5">
+    <g stroke="#C6A15A" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="3 2.5">
       <line x1="160" y1="104" x2="214" y2="152"/>
       <line x1="214" y1="104" x2="160" y2="152"/>
     </g>
@@ -4067,15 +4126,15 @@ function cat_buildFloorplanSvg(model) {
     ${cat_winH(66, 48, 32)}
     ${cat_winH(170, 48, 32)}
     <!-- Labels -->
-    ${cat_lbl(105, 128, r.living, '48 m²')}
-    ${cat_lbl(82, 74, r.kitchen, '18 m²')}
-    ${cat_lbl(135, 74, r.entry, '11 m²')}
-    ${cat_lbl(187, 76, r.bath, '12 m²')}
+    ${cat_lbl(105, 128, r.living, `48 ${unit}`)}
+    ${cat_lbl(82, 74, r.kitchen, `18 ${unit}`)}
+    ${cat_lbl(135, 74, r.entry, `11 ${unit}`)}
+    ${cat_lbl(187, 76, r.bath, `12 ${unit}`)}
     ${cat_lbl(187, 130, r.void, 'OPEN')}
-    ${cat_lbl(255, 128, r.master, '22 m²')}
-    <text x="255" y="100" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.4" fill="#2C3E35" font-weight="600">${cat_esc(r.fve)} · 10 kWp</text>
-    <rect x="276" y="106" width="14" height="10" fill="#2C3E35"/>
-    <text x="283" y="113.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.4" font-weight="600" fill="#FFFFFF">A+</text>
+    ${cat_lbl(255, 128, r.master, `22 ${unit}`)}
+    <text x="255" y="99.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.3" fill="#E4C98A" font-weight="600">${cat_esc(r.fve)} · 10 kWp</text>
+    <rect x="274" y="106" width="16" height="10.5" rx="1" fill="#C6A15A"/>
+    <text x="282" y="113.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.4" font-weight="600" fill="#14110A">A+</text>
   </svg>`;
 }
 
@@ -6189,19 +6248,57 @@ function app_wireScrollChrome() {
     mark(current);
   };
 
+  const syncHeaderChrome = () => {
+    if (!header) return;
+    header.classList.toggle('scrolled', window.scrollY > 24);
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    header.style.setProperty('--scroll-progress', progress.toFixed(4));
+  };
+
   let frame = 0;
   const onScroll = () => {
     if (frame) return;
     frame = window.requestAnimationFrame(() => {
       frame = 0;
       pickSection();
-      if (header) header.classList.toggle('scrolled', window.scrollY > 24);
+      syncHeaderChrome();
     });
   };
 
   pickSection();
-  if (header) header.classList.toggle('scrolled', window.scrollY > 24);
+  syncHeaderChrome();
   window.addEventListener('scroll', onScroll, { passive: true });
+}
+
+function app_wireProcessBudgetHighlight() {
+  const stageEls = Array.from(document.querySelectorAll('[data-budget-stage]'));
+  if (!stageEls.length) return;
+
+  const setActiveStage = (stageId) => {
+    stageEls.forEach((el) => {
+      el.classList.toggle('is-linked', stageId !== '' && el.getAttribute('data-budget-stage') === stageId);
+    });
+  };
+
+  stageEls.forEach((el) => {
+    const stageId = el.getAttribute('data-budget-stage') || '';
+    if (!stageId) return;
+    el.addEventListener('mouseenter', () => setActiveStage(stageId));
+    el.addEventListener('mouseleave', () => setActiveStage(''));
+    if (el.classList.contains('budget-seg') || el.classList.contains('budget-legend-item')) {
+      el.addEventListener('click', () => {
+        const card = document.querySelector(`.process-step[data-budget-stage="${stageId}"]`);
+        if (card) {
+          card.scrollIntoView({
+            behavior: app_prefersReducedMotion() ? 'auto' : 'smooth',
+            block: 'nearest',
+          });
+          setActiveStage(stageId);
+        }
+      });
+    }
+  });
 }
 
 function app_wireFaqAccordion() {
@@ -6377,6 +6474,28 @@ function app_wireDownloadBrief() {
   });
 }
 
+function app_wireCopyBrief() {
+  const copyBtn = document.getElementById('copy-brief-btn');
+  if (!copyBtn) return;
+
+  let copyTimer = null;
+  copyBtn.addEventListener('click', () => {
+    if (!app_lastSubmittedBrief) return;
+    const showDone = () => {
+      copyBtn.textContent = t('form_copied_brief');
+      if (copyTimer) window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        copyBtn.textContent = t('form_copy_brief');
+      }, 2000);
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(app_lastSubmittedBrief).then(showDone).catch(showDone);
+    } else {
+      showDone();
+    }
+  });
+}
+
 function app_wireOpenMail() {
   const mailBtn = document.getElementById('open-mail-btn');
   if (!mailBtn) return;
@@ -6443,6 +6562,7 @@ function app_wireContactForm() {
   });
 
   app_wireDownloadBrief();
+  app_wireCopyBrief();
   app_wireOpenMail();
 
   form.addEventListener('submit', (event) => {
@@ -6553,6 +6673,7 @@ function app_bootstrap() {
   app_wireTablistKeyboard('#portfolio-filters', '.filter-btn');
   app_wireMobileMenu();
   app_wireScrollChrome();
+  app_wireProcessBudgetHighlight();
   app_wireFaqAccordion();
   app_wireCalcPresets();
   app_wireTradeInquiries();

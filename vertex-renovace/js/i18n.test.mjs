@@ -54,7 +54,7 @@ describe('TRANSLATIONS key parity', () => {
     const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
     const keys = [
       ...new Set(
-        [...html.matchAll(/data-i18n(?:-placeholder|-aria-label)?="([^"]+)"/g)].map((m) => m[1]),
+        [...html.matchAll(/data-i18n(?:-placeholder|-aria-label|-alt)?="([^"]+)"/g)].map((m) => m[1]),
       ),
     ];
     assert.ok(keys.length > 200, `expected > 200 HTML i18n keys, got ${keys.length}`);

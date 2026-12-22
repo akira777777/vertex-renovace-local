@@ -135,7 +135,7 @@
 
         <div class="hero-media-col">
           <figure class="hero-media-frame">
-            <img id="hero-image" src="assets/projects/hero-house.jpg" alt="Vertex Renovace — современный дом под ключ" width="1344" height="756" fetchpriority="high" decoding="async">
+            <img id="hero-image" src="assets/projects/hero-house.jpg" alt="Vertex Renovace — современный энергоэффективный дом под ключ в Праге" data-i18n-alt="alt_hero_house" width="1344" height="756" fetchpriority="high" decoding="async">
             <figcaption class="hero-spec-strip">
               <div class="hero-spec-head">
                 <span class="hero-spec-kicker" data-i18n="hero_card_kicker">Реализованный объект · Praha 5</span>
@@ -143,7 +143,7 @@
               <dl class="hero-spec-metrics">
                 <div class="hero-spec-item">
                   <dt data-i18n="hero_card_area_label">Площадь</dt>
-                  <dd>185 m²</dd>
+                  <dd data-area-val="185">185 м²</dd>
                 </div>
                 <div class="hero-spec-item">
                   <dt data-i18n="hero_card_energy_label">Класс</dt>
@@ -348,34 +348,34 @@
         <!-- Horizontal Budget-Share Bar -->
         <div class="budget-bar-block reveal" aria-label="Распределение бюджета по этапам" data-i18n-aria-label="aria_budget_bar">
           <div class="budget-bar">
-            <div class="budget-seg budget-seg-1" style="flex-grow: 7;">
+            <div class="budget-seg budget-seg-1" data-budget-stage="1" style="flex-grow: 7;">
               <span class="budget-seg-val">7%</span>
             </div>
-            <div class="budget-seg budget-seg-2" style="flex-grow: 45;">
+            <div class="budget-seg budget-seg-2" data-budget-stage="2" style="flex-grow: 45;">
               <span class="budget-seg-val">45%</span>
             </div>
-            <div class="budget-seg budget-seg-3" style="flex-grow: 20;">
+            <div class="budget-seg budget-seg-3" data-budget-stage="3" style="flex-grow: 20;">
               <span class="budget-seg-val">20%</span>
             </div>
-            <div class="budget-seg budget-seg-4" style="flex-grow: 18;">
+            <div class="budget-seg budget-seg-4" data-budget-stage="4" style="flex-grow: 18;">
               <span class="budget-seg-val">18%</span>
             </div>
-            <div class="budget-seg budget-seg-5" style="flex-grow: 10;">
+            <div class="budget-seg budget-seg-5" data-budget-stage="5" style="flex-grow: 10;">
               <span class="budget-seg-val">10%</span>
             </div>
           </div>
           <div class="budget-legend">
-            <span class="budget-legend-item"><i class="swatch swatch-1"></i><span data-i18n="budget_leg_1">7% · Проект</span></span>
-            <span class="budget-legend-item"><i class="swatch swatch-2"></i><span data-i18n="budget_leg_2">45% · Фундамент и коробка</span></span>
-            <span class="budget-legend-item"><i class="swatch swatch-3"></i><span data-i18n="budget_leg_3">20% · Инженерия и TZB</span></span>
-            <span class="budget-legend-item"><i class="swatch swatch-4"></i><span data-i18n="budget_leg_4">18% · Отделка</span></span>
-            <span class="budget-legend-item"><i class="swatch swatch-5"></i><span data-i18n="budget_leg_5">10% · Экстерьер и сдача</span></span>
+            <span class="budget-legend-item" data-budget-stage="1"><i class="swatch swatch-1"></i><span data-i18n="budget_leg_1">7% · Проект</span></span>
+            <span class="budget-legend-item" data-budget-stage="2"><i class="swatch swatch-2"></i><span data-i18n="budget_leg_2">45% · Фундамент и коробка</span></span>
+            <span class="budget-legend-item" data-budget-stage="3"><i class="swatch swatch-3"></i><span data-i18n="budget_leg_3">20% · Инженерия и TZB</span></span>
+            <span class="budget-legend-item" data-budget-stage="4"><i class="swatch swatch-4"></i><span data-i18n="budget_leg_4">18% · Отделка</span></span>
+            <span class="budget-legend-item" data-budget-stage="5"><i class="swatch swatch-5"></i><span data-i18n="budget_leg_5">10% · Экстерьер и сдача</span></span>
           </div>
         </div>
 
         <!-- 6-Step Matrix -->
         <ol class="process-grid">
-          <li class="process-step reveal">
+          <li class="process-step reveal" data-budget-stage="1">
             <div class="process-step-head">
               <span class="process-num">01</span>
               <span class="process-share" data-i18n="proc_1_share">7%</span>
@@ -384,7 +384,7 @@
             <p class="process-desc" data-i18n="proc_1_desc">Геология, радоновый тест, архитектурное решение, проектная документация, согласование сетей и сопровождение stavební povolení.</p>
           </li>
 
-          <li class="process-step reveal">
+          <li class="process-step reveal" data-budget-stage="2">
             <div class="process-step-head">
               <span class="process-num">02</span>
               <span class="process-share" data-i18n="proc_2_share">45%</span>
@@ -393,7 +393,7 @@
             <p class="process-desc" data-i18n="proc_2_desc">Земляные работы, утеплённая фундаментная плита, несущие стены, перекрытия, стропила, кровельное покрытие и герметичный контур окон.</p>
           </li>
 
-          <li class="process-step reveal">
+          <li class="process-step reveal" data-budget-stage="3">
             <div class="process-step-head">
               <span class="process-num">03</span>
               <span class="process-share" data-i18n="proc_3_share">20%</span>
@@ -402,7 +402,7 @@
             <p class="process-desc" data-i18n="proc_3_desc">Электрика, водоснабжение и канализация, тепловой насос, водяной тёплый пол, рекуперация воздуха и подготовка под солнечные панели.</p>
           </li>
 
-          <li class="process-step reveal">
+          <li class="process-step reveal" data-budget-stage="4">
             <div class="process-step-head">
               <span class="process-num">04</span>
               <span class="process-share" data-i18n="proc_4_share">18%</span>
@@ -411,7 +411,7 @@
             <p class="process-desc" data-i18n="proc_4_desc">Штукатурки, стяжки, плитка, сантехника, напольные покрытия, межкомнатные двери, финальная малярная отделка и монтаж света.</p>
           </li>
 
-          <li class="process-step reveal">
+          <li class="process-step reveal" data-budget-stage="5">
             <div class="process-step-head">
               <span class="process-num">05</span>
               <span class="process-share" data-i18n="proc_5_share">10%</span>
@@ -469,9 +469,9 @@
           </div>
 
           <div id="ba-stage" class="ba-stage" style="--ba-pos: 50%;">
-            <img id="ba-after-img" class="ba-img ba-after-img" src="assets/projects/project-01.jpg" alt="После / под ключ" loading="lazy" decoding="async">
+            <img id="ba-after-img" class="ba-img ba-after-img" src="assets/projects/project-01.jpg" alt="После реконструкции — готовый дом под ключ" data-i18n-alt="alt_ba_after" loading="lazy" decoding="async">
             <div class="ba-before-layer">
-              <img id="ba-before-img" class="ba-img ba-before-img" src="assets/projects/project-04.jpg" alt="До / черновой этап" loading="lazy" decoding="async">
+              <img id="ba-before-img" class="ba-img ba-before-img" src="assets/projects/project-04.jpg" alt="До завершения — этап черновой коробки (hrubá stavba)" data-i18n-alt="alt_ba_before" loading="lazy" decoding="async">
             </div>
             <span class="ba-tag ba-tag-before" data-i18n="ba_label_before">До · Hrubá stavba</span>
             <span class="ba-tag ba-tag-after" data-i18n="ba_label_after">После · Под ключ</span>
@@ -709,7 +709,7 @@
                 <label for="calc-area-input" class="calc-label" data-i18n="calc_area_label">Полезная площадь</label>
                 <div class="area-input-wrap">
                   <input type="number" id="calc-area-input" min="40" max="350" value="130" inputmode="numeric">
-                  <span class="area-unit">m²</span>
+                  <span class="area-unit" data-area-unit>м²</span>
                 </div>
               </div>
               <input type="range" id="calc-area-range" class="calc-range" min="40" max="350" step="5" value="130" aria-label="Полезная площадь в квадратных метрах" data-i18n-aria-label="aria_calc_area_range">
@@ -986,7 +986,7 @@
           <p class="section-subtitle" data-i18n="contact_subtitle">Оставьте заявку — инженер-сметчик свяжется с вами в течение одного рабочего дня, уточнит параметры и предложит план первых шагов.</p>
 
           <div class="company-card">
-            <img src="assets/brand/brand-banner.jpg" alt="Vertex Renovace s.r.o. — Premium Renovation &amp; Construction" class="company-brand-banner" width="1280" height="682" loading="lazy" decoding="async">
+            <img src="assets/brand/brand-banner.jpg" alt="Vertex Renovace s.r.o. — Архитектурное строительство и реконструкция" data-i18n-alt="alt_company_banner" class="company-brand-banner" width="1280" height="682" loading="lazy" decoding="async">
             <div class="company-card-head">
               <div>
                 <span class="company-name">Vertex Renovace s.r.o.</span>
@@ -1091,8 +1091,11 @@
               <strong class="form-success-title" data-i18n="form_success_title">Запрос сохранён в браузере</strong>
               <p class="form-success-body" data-i18n="form_success_body">Мы не отправили заявку на сервер. Копия лежит в этом браузере. Скачайте её или откройте письмо, чтобы отправить его сами.</p>
               <p id="contact-success-detail" class="form-success-detail"></p>
-              <button type="button" id="download-brief-btn" class="btn-outline btn-sm" data-i18n="form_download_brief">Скачать копию заявки</button>
-              <button type="button" id="open-mail-btn" class="btn-outline btn-sm" data-i18n="form_mailto">Открыть письмо</button>
+              <div class="form-success-actions">
+                <button type="button" id="download-brief-btn" class="btn-outline btn-sm" data-i18n="form_download_brief">Скачать копию заявки</button>
+                <button type="button" id="copy-brief-btn" class="btn-outline btn-sm" data-i18n="form_copy_brief">Скопировать текст</button>
+                <button type="button" id="open-mail-btn" class="btn-outline btn-sm" data-i18n="form_mailto">Открыть письмо</button>
+              </div>
             </div>
           </form>
         </div>

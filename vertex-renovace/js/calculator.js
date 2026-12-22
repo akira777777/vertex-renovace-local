@@ -78,7 +78,7 @@ const CALC_TIERS = {
       maxMonths: 13,
       shares: { shell: 45, engineering: 20, interior: 18, exterior: 10, project: 7 },
       title: {
-        ru: 'Под ключ — Standard',
+        ru: 'Под ключ\u00a0— Standard',
         cs: 'Dům na klíč Standard',
         en: 'Turnkey Standard',
       },
@@ -114,9 +114,9 @@ const CALC_TIERS = {
       maxMonths: 16,
       shares: { shell: 41, engineering: 26, interior: 17, exterior: 9, project: 7 },
       title: {
-        ru: 'Premium / Pasivní',
-        cs: 'Premium / Pasivní',
-        en: 'Premium / Passive',
+        ru: 'Premium\u00a0/ Pasivní',
+        cs: 'Premium\u00a0/ Pasivní',
+        en: 'Premium\u00a0/ Passive',
       },
       desc: {
         ru: 'Пассивный дом, FVE, умный дом',
@@ -188,7 +188,7 @@ const CALC_TIERS = {
       maxMonths: 10,
       shares: { shell: 38, engineering: 25, interior: 24, exterior: 6, project: 7 },
       title: {
-        ru: 'Капитальная / сложная',
+        ru: 'Капитальная\u00a0/ сложная',
         cs: 'Náročná rekonstrukce',
         en: 'Heavy Structural',
       },
@@ -977,6 +977,8 @@ function calc_renderCompareTray() {
   const txt = calc_getText();
   const lang = state.lang;
   const unit = getAreaUnit();
+  const curEst = calc_computeEstimate();
+  const activeSig = `${curEst.mode}|${curEst.area}|${curEst.tier.id}|${curEst.plot}|${curEst.wall}|${[...curEst.selectedAddons].sort().join(',')}`;
   const fragment = document.createDocumentFragment();
 
   calc_compareItems.forEach((item) => {
@@ -997,7 +999,7 @@ function calc_renderCompareTray() {
     );
 
     const card = document.createElement('article');
-    card.className = 'compare-card';
+    card.className = item.sig === activeSig ? 'compare-card is-current' : 'compare-card';
     card.setAttribute('data-compare-id', item.id);
 
     const header = document.createElement('div');
@@ -1563,6 +1565,9 @@ export function recalculate() {
   calc_renderBreakdown(estimate.breakdown);
   calc_renderNzu(estimate.nzu);
   calc_renderMortgage(estimate.mortgage);
+  if (calc_compareItems.length > 0) {
+    calc_renderCompareTray();
+  }
 
   if (calc_state.hasAppliedSummary) {
     const summaryBanner = document.getElementById('contact-calc-summary');
