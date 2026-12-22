@@ -26,9 +26,6 @@ export const HOUSE_MODELS = [
     tier: 'standard',
     defaultWall: 'ytong',
     defaultAddons: [],
-    minCzk: 4620000,
-    maxCzk: 5720000,
-    duration: '9–11',
     dims: '13.4 × 9.2 m',
   },
   {
@@ -55,9 +52,6 @@ export const HOUSE_MODELS = [
     tier: 'comfort',
     defaultWall: 'ceramic',
     defaultAddons: ['energy'],
-    minCzk: 7176000,
-    maxCzk: 8970000,
-    duration: '10–13',
     dims: '15.6 × 11.4 m',
   },
   {
@@ -84,9 +78,6 @@ export const HOUSE_MODELS = [
     tier: 'comfort',
     defaultWall: 'ceramic',
     defaultAddons: ['energy', 'exterior'],
-    minCzk: 9620000,
-    maxCzk: 12025000,
-    duration: '12–14',
     dims: '12.2 × 9.6 m',
   },
   {
@@ -113,9 +104,6 @@ export const HOUSE_MODELS = [
     tier: 'passive',
     defaultWall: 'monolith',
     defaultAddons: ['energy', 'exterior'],
-    minCzk: 13975000,
-    maxCzk: 17200000,
-    duration: '13–16',
     dims: '14.0 × 10.2 m',
   },
 ];
@@ -373,8 +361,8 @@ function cat_buildFloorplanSvg(model) {
       ${cat_winH(262, 48, 22)}
       ${cat_winH(68, 178, 28)}
       <!-- Labels -->
-      ${cat_lbl(112, 82, r.living, `40 ${unit}`)}
-      ${cat_lbl(81, 66, r.kitchen, `13 ${unit}`)}
+      ${cat_lbl(114, 95, r.living, `40 ${unit}`)}
+      ${cat_lbl(81, 63, r.kitchen, `13 ${unit}`)}
       ${cat_lbl(188, 82, r.bath, `10 ${unit}`)}
       ${cat_lbl(231, 82, r.kids, `14 ${unit}`)}
       ${cat_lbl(273, 82, r.master, `16 ${unit}`)}
@@ -405,13 +393,13 @@ function cat_buildFloorplanSvg(model) {
       </g>
       <!-- Staircase treads -->
       <g stroke="#C6A15A" stroke-opacity="0.5" stroke-width="0.85" fill="#242018" fill-opacity="0.7">
-        <rect x="150" y="96" width="22" height="56"/>
-        <line x1="150" y1="104" x2="172" y2="104"/>
-        <line x1="150" y1="112" x2="172" y2="112"/>
-        <line x1="150" y1="120" x2="172" y2="120"/>
-        <line x1="150" y1="128" x2="172" y2="128"/>
-        <line x1="150" y1="136" x2="172" y2="136"/>
-        <line x1="150" y1="144" x2="172" y2="144"/>
+        <rect x="150" y="96" width="18" height="56"/>
+        <line x1="150" y1="104" x2="168" y2="104"/>
+        <line x1="150" y1="112" x2="168" y2="112"/>
+        <line x1="150" y1="120" x2="168" y2="120"/>
+        <line x1="150" y1="128" x2="168" y2="128"/>
+        <line x1="150" y1="136" x2="168" y2="136"/>
+        <line x1="150" y1="144" x2="168" y2="144"/>
       </g>
       <!-- Windows & wide garage door -->
       ${cat_winH(68, 152, 66)}
@@ -424,7 +412,7 @@ function cat_buildFloorplanSvg(model) {
       ${cat_lbl(81, 74, r.kitchen, `15 ${unit}`)}
       ${cat_lbl(129, 74, r.entry, `10 ${unit}`)}
       ${cat_lbl(184, 74, r.study, `14 ${unit}`)}
-      ${cat_lbl(195, 126, r.tech, `9 ${unit}`)}
+      ${cat_lbl(193, 126, r.tech, `9 ${unit}`)}
       ${cat_lbl(258, 100, r.garage, `36 ${unit}`)}
       <rect x="198" y="55" width="16" height="10.5" rx="1" fill="#C6A15A"/>
       <text x="206" y="62.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.4" font-weight="600" fill="#14110A">2F</text>
@@ -529,6 +517,7 @@ export function renderCatalog() {
     title.className = 'catalog-title';
     title.textContent = cat_loc(model.name);
 
+    const modelEst = getModelEstimate(model);
     const specs = document.createElement('dl');
     specs.className = 'catalog-specs catalog-meta';
 
@@ -538,7 +527,7 @@ export function renderCatalog() {
       [t('catalog_floors'), model.floors === 1 ? r.floorSuffix1 : r.floorSuffix2],
       [t('catalog_min_plot'), `${model.minPlotM2} ${unit}`],
       [t('catalog_energy'), cat_loc(model.energyClass)],
-      [t('hero_card_turn_label'), `${model.duration} ${r.monthsUnit}`],
+      [t('hero_card_turn_label'), `${modelEst.minMonths}–${modelEst.maxMonths} ${r.monthsUnit}`],
     ];
 
     specItems.forEach(([label, val]) => {
@@ -556,7 +545,6 @@ export function renderCatalog() {
     const footer = document.createElement('div');
     footer.className = 'catalog-footer';
 
-    const modelEst = getModelEstimate(model);
     const priceWrap = document.createElement('div');
     priceWrap.className = 'catalog-price';
     priceWrap.textContent = formatRange(modelEst.totalMin, modelEst.totalMax);

@@ -243,6 +243,7 @@ const CALC_ADDONS = {
 const CALC_TEXT = {
   ru: {
     monthsUnit: 'мес.',
+    yearsUnit: 'лет',
     perMonthSuffix: '/мес.',
     vatNote: 'В расчёт включена сниженная ставка DPH 12 % для жилых домов до 350 м². Не включены: земельный участок, кухня и отдельная мебель, административные пошлины.',
     breakdownAria: 'Структура бюджета по этапам строительства',
@@ -291,7 +292,10 @@ const CALC_TEXT = {
     estRefLabel: 'Номер расчёта',
     estDateLabel: 'Дата',
     estSpecHeading: 'Выбранные параметры',
-    estScheduleHeading: 'График поэтапного финансирования (5 этапов)',
+    estScheduleHeading: (count) => {
+      const word = count === 1 ? 'этап' : (count >= 2 && count <= 4 ? 'этапа' : 'этапов');
+      return `График поэтапного финансирования (${count} ${word})`;
+    },
     estColStage: 'Этап',
     estColShare: 'Доля',
     estColAmount: 'Ориентир суммы',
@@ -322,6 +326,7 @@ const CALC_TEXT = {
   },
   cs: {
     monthsUnit: 'měs.',
+    yearsUnit: 'let',
     perMonthSuffix: '/měs.',
     vatNote: 'V odhadu je zahrnuta snížená sazba DPH 12 % pro rodinné domy do 350 m². Nezahrnuje pozemek, kuchyňskou linku, volný nábytek ani správní poplatky.',
     breakdownAria: 'Struktura rozpočtu po etapách stavby',
@@ -370,7 +375,10 @@ const CALC_TEXT = {
     estRefLabel: 'Číslo odhadu',
     estDateLabel: 'Datum',
     estSpecHeading: 'Zvolené parametry',
-    estScheduleHeading: 'Etapový platební harmonogram (5 etap)',
+    estScheduleHeading: (count) => {
+      const word = count === 1 ? 'etapa' : (count >= 2 && count <= 4 ? 'etapy' : 'etap');
+      return `Etapový platební harmonogram (${count} ${word})`;
+    },
     estColStage: 'Etapa',
     estColShare: 'Podíl',
     estColAmount: 'Orientační částka',
@@ -401,6 +409,7 @@ const CALC_TEXT = {
   },
   en: {
     monthsUnit: 'mo',
+    yearsUnit: 'yr',
     perMonthSuffix: '/mo',
     vatNote: 'Includes reduced 12% residential VAT (DPH 12 %) for houses up to 350 m². Excludes land plot, kitchen cabinetry, loose furniture, and municipal permit fees.',
     breakdownAria: 'Estimated budget breakdown by construction stage',
@@ -449,7 +458,7 @@ const CALC_TEXT = {
     estRefLabel: 'Reference',
     estDateLabel: 'Date',
     estSpecHeading: 'Selected specification',
-    estScheduleHeading: 'Stage payment schedule (5 stages)',
+    estScheduleHeading: (count) => `Stage payment schedule (${count} ${count === 1 ? 'stage' : 'stages'})`,
     estColStage: 'Stage',
     estColShare: 'Share',
     estColAmount: 'Estimated range',
@@ -1171,7 +1180,7 @@ function calc_buildEstimateSheetMarkup(estimate, options = {}) {
     { label: txt.estRowNzu, val: estimate.nzu.min > 0 ? formatRange(estimate.nzu.min, estimate.nzu.max) : txt.compareNone },
     {
       label: txt.estRowMortgage,
-      val: `${formatMoney(estimate.mortgage.monthlyCzk)}${txt.perMonthSuffix} (LTV ${calc_state.mortgage.ltv}%, ${calc_state.mortgage.years}y, ${calc_state.mortgage.rate.toFixed(1)}%)`,
+      val: `${formatMoney(estimate.mortgage.monthlyCzk)}${txt.perMonthSuffix} (LTV ${calc_state.mortgage.ltv}%, ${calc_state.mortgage.years}\u00a0${txt.yearsUnit}, ${calc_state.mortgage.rate.toFixed(1)}%)`,
     }
   );
 
@@ -1221,7 +1230,7 @@ function calc_buildEstimateSheetMarkup(estimate, options = {}) {
     <table class="estimate-table">
       <tbody>${specRowsHtml}</tbody>
     </table>
-    <h4 class="estimate-section-heading">${calc_esc(txt.estScheduleHeading)}</h4>
+    <h4 class="estimate-section-heading">${calc_esc(typeof txt.estScheduleHeading === 'function' ? txt.estScheduleHeading(estimate.breakdown.length) : txt.estScheduleHeading)}</h4>
     <table class="estimate-table">
       <thead>
         <tr>
@@ -1247,12 +1256,11 @@ function calc_openEstimateModal() {
   const modal = document.getElementById('estimate-sheet-modal');
   if (!modal) return;
   calc_state.estLastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  calc_state.estPrevBodyOverflow = document.body.style.overflow;
   calc_renderEstimateSheetModal();
   modal.classList.remove('hidden');
   modal.setAttribute('aria-hidden', 'false');
   calc_state.estModalOpen = true;
-  document.body.style.overflow = 'hidden';
+  document.body.classList.add('modal-open');
   const closeBtn = document.getElementById('estimate-sheet-close');
   if (closeBtn) closeBtn.focus();
 }
@@ -1263,7 +1271,7 @@ function calc_closeEstimateModal() {
   modal.classList.add('hidden');
   modal.setAttribute('aria-hidden', 'true');
   calc_state.estModalOpen = false;
-  document.body.style.overflow = calc_state.estPrevBodyOverflow;
+  document.body.classList.toggle('modal-open', Boolean(document.querySelector('.modal:not(.hidden)')));
   if (calc_state.estLastFocused && calc_state.estLastFocused.isConnected) {
     calc_state.estLastFocused.focus();
   }

@@ -307,7 +307,7 @@ export const TRANSLATIONS = {
     srv_opt_callout: 'Сантехник или электрик по вызову',
     srv_opt_finish: 'Ламинат или покраска',
     form_msg_label: 'Коротко о проекте',
-    form_msg_ph: 'Локация, площадь, наличие участка или проекта, желаемые сроки...',
+    form_msg_ph: 'Локация, площадь, наличие участка или проекта, желаемые сроки…',
     form_submit: 'Отправить заявку',
     form_success_title: 'Запрос сохранён в браузере',
     form_success_body: 'Мы не отправили заявку на сервер. Копия лежит в этом браузере. Скачайте её или откройте письмо, чтобы отправить его сами.',
@@ -322,6 +322,8 @@ export const TRANSLATIONS = {
     compare_load: 'Загрузить',
     slot_delete_btn: 'Удалить слот',
     slot_deleted_toast: 'Слот удалён:',
+    portfolio_empty_title: 'В этой категории пока нет проектов.',
+    portfolio_empty_reset: 'Показать все объекты',
 
     // ARIA labels
     aria_home: 'Vertex Renovace — На главную',
@@ -633,7 +635,7 @@ export const TRANSLATIONS = {
     srv_opt_callout: 'Instalatér nebo elektrikář',
     srv_opt_finish: 'Podlaha nebo malování',
     form_msg_label: 'Stručný popis projektu',
-    form_msg_ph: 'Lokalita, plocha, stav projektu nebo pozemku, plánovaný termín...',
+    form_msg_ph: 'Lokalita, plocha, stav projektu nebo pozemku, plánovaný termín…',
     form_submit: 'Odeslat poptávku',
     form_success_title: 'Poptávka je uložená v prohlížeči',
     form_success_body: 'Poptávku jsme neodeslali na server. Kopie zůstává v tomto prohlížeči. Stáhněte ji, nebo otevřete e-mail a odešlete ho sami.',
@@ -648,6 +650,8 @@ export const TRANSLATIONS = {
     compare_load: 'Načíst',
     slot_delete_btn: 'Smazat slot',
     slot_deleted_toast: 'Slot smazán:',
+    portfolio_empty_title: 'V této kategorii zatím nejsou žádné projekty.',
+    portfolio_empty_reset: 'Zobrazit všechny projekty',
 
     // ARIA labels
     aria_home: 'Vertex Renovace — Domů',
@@ -959,7 +963,7 @@ export const TRANSLATIONS = {
     srv_opt_callout: 'Plumber or electrician call-out',
     srv_opt_finish: 'Flooring or painting',
     form_msg_label: 'Project summary',
-    form_msg_ph: 'Location, floor area, plot or permit status, target schedule...',
+    form_msg_ph: 'Location, floor area, plot or permit status, target schedule…',
     form_submit: 'Send inquiry',
     form_success_title: 'Request saved in this browser',
     form_success_body: 'We did not send this request to a server. The copy stays in this browser. Download it, or open an email and send it yourself.',
@@ -974,6 +978,8 @@ export const TRANSLATIONS = {
     compare_load: 'Load',
     slot_delete_btn: 'Delete slot',
     slot_deleted_toast: 'Slot deleted:',
+    portfolio_empty_title: 'No projects in this category yet.',
+    portfolio_empty_reset: 'Show all projects',
 
     // ARIA labels
     aria_home: 'Vertex Renovace — Back to top',

@@ -673,6 +673,10 @@ function pf_updatePhotoManagerControls() {
   document.querySelectorAll('.btn-edit-slot').forEach((btn) => {
     btn.classList.toggle('hidden', !pf_photoManagerActive);
   });
+  document.querySelectorAll('.project-drop-overlay').forEach((overlay) => {
+    overlay.setAttribute('tabindex', pf_photoManagerActive ? '0' : '-1');
+    overlay.setAttribute('aria-hidden', String(!pf_photoManagerActive));
+  });
 }
 
 function pf_showPortfolioToast(message, isError = false) {
@@ -704,10 +708,12 @@ function pf_showPortfolioToast(message, isError = false) {
     document.body.appendChild(toast);
   }
 
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   toast.textContent = message;
   toast.style.background = isError ? '#8B2E1E' : '#161719';
   toast.style.color = '#F6F4EF';
-  toast.style.borderLeft = isError ? '3px solid #F3B3A6' : '3px solid #B88933';
+  toast.style.borderLeft = isError ? '3px solid #F3B3A6' : '3px solid #C6A15A';
+  toast.style.transition = prefersReduced ? 'none' : 'opacity 0.2s ease, transform 0.2s ease';
   toast.style.opacity = '1';
   toast.style.transform = 'translateY(0)';
 
@@ -799,11 +805,10 @@ async function pf_handleSlotPhotoUpload(slot, file) {
 }
 
 function pf_syncBodyOverflow() {
-  if (pf_activeModalSlotId !== null || pf_editingSlotId !== null) {
-    document.body.style.overflow = 'hidden';
-  } else {
-    document.body.style.overflow = pf_previousBodyOverflow;
-  }
+  const anyModalOpen = pf_activeModalSlotId !== null
+    || pf_editingSlotId !== null
+    || Boolean(document.querySelector('.modal:not(.hidden)'));
+  document.body.classList.toggle('modal-open', anyModalOpen);
 }
 
 function pf_trapModalFocus(event, modal) {
@@ -929,10 +934,27 @@ function pf_closeProjectModal(restoreFocus = true) {
   pf_lastFocusedElement = null;
 }
 
+function pf_clearSlotEditValidation() {
+  const errEl = document.getElementById('slot-edit-error');
+  if (errEl) {
+    errEl.textContent = '';
+    errEl.classList.add('hidden');
+  }
+  ['edit-slot-title', 'edit-slot-area', 'edit-slot-duration', 'edit-slot-min', 'edit-slot-max'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+    }
+  });
+}
+
 function pf_openSlotEditModal(slotId) {
   const modal = document.getElementById('slot-edit-modal');
   const slot = pf_getSlotById(slotId);
   if (!modal || !slot) return;
+
+  pf_clearSlotEditValidation();
 
   const lang = pf_getLang();
   const titleInput = document.getElementById('edit-slot-title');
@@ -1012,6 +1034,9 @@ function pf_createCardHtml(slot) {
 
   const energySpecHtml = energyText ? `<span>${pf_escapeHtml(energyText)}</span>` : '';
 
+  const overlayTabIndex = pf_photoManagerActive ? '0' : '-1';
+  const overlayAriaHidden = String(!pf_photoManagerActive);
+
   return `
     <article class="project-card" data-slot-id="${pf_escapeHtml(slot.id)}">
       <div class="project-media">
@@ -1021,7 +1046,7 @@ function pf_createCardHtml(slot) {
           <span class="slot-status">${pf_escapeHtml(badge)}</span>
           ${customBadgeHtml}
         </div>
-        <div class="project-drop-overlay" role="button" tabindex="0" aria-label="${pf_escapeHtml(ui.uploadPhoto)} — ${pf_escapeHtml(slotChip)}">
+        <div class="project-drop-overlay" role="button" tabindex="${overlayTabIndex}" aria-hidden="${overlayAriaHidden}" aria-label="${pf_escapeHtml(ui.uploadPhoto)} — ${pf_escapeHtml(slotChip)}">
           <div class="drop-overlay-inner">
             <span class="drop-overlay-prompt">${pf_escapeHtml(ui.dropPrompt)}</span>
             <span class="drop-overlay-spec">${pf_escapeHtml(ui.recommendedPrefix)} ${pf_escapeHtml(slot.recommendedSize)}</span>
@@ -1192,6 +1217,25 @@ export function renderPortfolio() {
   const filtered = pf_activeFilter === 'all'
     ? allSlots
     : allSlots.filter((slot) => slot.category === pf_activeFilter);
+
+  if (!filtered.length) {
+    const emptyMsg = pf_t('portfolio_empty_title', 'No projects in this category yet.');
+    const resetLabel = pf_t('portfolio_empty_reset', 'Show all projects');
+    grid.innerHTML = `
+      <div class="portfolio-empty-state">
+        <p>${pf_escapeHtml(emptyMsg)}</p>
+        <button type="button" class="btn-outline btn-sm" data-reset-filter="all">${pf_escapeHtml(resetLabel)}</button>
+      </div>
+    `;
+    const resetBtn = grid.querySelector('[data-reset-filter="all"]');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        pf_setActiveFilter('all');
+        renderPortfolio();
+      });
+    }
+    return;
+  }
 
   grid.innerHTML = filtered.map((slot) => pf_createCardHtml(slot)).join('');
 
@@ -1445,9 +1489,26 @@ function pf_wireSlotEditModal() {
   });
 
   if (form) {
+    ['edit-slot-title', 'edit-slot-area', 'edit-slot-duration', 'edit-slot-min', 'edit-slot-max'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', () => {
+          el.removeAttribute('aria-invalid');
+          el.removeAttribute('aria-describedby');
+          const errEl = document.getElementById('slot-edit-error');
+          if (errEl && !errEl.classList.contains('hidden')) {
+            errEl.textContent = '';
+            errEl.classList.add('hidden');
+          }
+        });
+      }
+    });
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!pf_editingSlotId) return;
+
+      pf_clearSlotEditValidation();
 
       const ui = pf_getUi();
       const lang = pf_getLang();
@@ -1459,6 +1520,7 @@ function pf_wireSlotEditModal() {
       const energyInput = document.getElementById('edit-slot-energy');
       const minInput = document.getElementById('edit-slot-min');
       const maxInput = document.getElementById('edit-slot-max');
+      const errEl = document.getElementById('slot-edit-error');
 
       const nextTitle = titleInput ? titleInput.value.trim() : '';
       const nextLocation = locInput ? locInput.value.trim() : '';
@@ -1470,13 +1532,23 @@ function pf_wireSlotEditModal() {
       const nextMin = minInput ? Number(minInput.value) : NaN;
       const nextMax = maxInput ? Number(maxInput.value) : NaN;
 
-      if (
-        !nextTitle
-        || !Number.isFinite(nextArea) || nextArea <= 0
-        || !Number.isFinite(nextDuration) || nextDuration <= 0
-        || !Number.isFinite(nextMin) || nextMin < 0
-        || !Number.isFinite(nextMax) || nextMax < nextMin
-      ) {
+      const invalidInputs = [];
+      if (!nextTitle && titleInput) invalidInputs.push(titleInput);
+      if ((!Number.isFinite(nextArea) || nextArea <= 0) && areaInput) invalidInputs.push(areaInput);
+      if ((!Number.isFinite(nextDuration) || nextDuration <= 0) && durInput) invalidInputs.push(durInput);
+      if ((!Number.isFinite(nextMin) || nextMin < 0) && minInput) invalidInputs.push(minInput);
+      if ((!Number.isFinite(nextMax) || nextMax < nextMin) && maxInput) invalidInputs.push(maxInput);
+
+      if (invalidInputs.length > 0) {
+        invalidInputs.forEach((input) => {
+          input.setAttribute('aria-invalid', 'true');
+          if (errEl) input.setAttribute('aria-describedby', 'slot-edit-error');
+        });
+        if (errEl) {
+          errEl.textContent = ui.toastEditInvalid;
+          errEl.classList.remove('hidden');
+        }
+        invalidInputs[0].focus();
         pf_showPortfolioToast(ui.toastEditInvalid, true);
         return;
       }

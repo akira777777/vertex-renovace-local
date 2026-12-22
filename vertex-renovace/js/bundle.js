@@ -311,7 +311,7 @@ const TRANSLATIONS = {
     srv_opt_callout: 'Сантехник или электрик по вызову',
     srv_opt_finish: 'Ламинат или покраска',
     form_msg_label: 'Коротко о проекте',
-    form_msg_ph: 'Локация, площадь, наличие участка или проекта, желаемые сроки...',
+    form_msg_ph: 'Локация, площадь, наличие участка или проекта, желаемые сроки…',
     form_submit: 'Отправить заявку',
     form_success_title: 'Запрос сохранён в браузере',
     form_success_body: 'Мы не отправили заявку на сервер. Копия лежит в этом браузере. Скачайте её или откройте письмо, чтобы отправить его сами.',
@@ -326,6 +326,8 @@ const TRANSLATIONS = {
     compare_load: 'Загрузить',
     slot_delete_btn: 'Удалить слот',
     slot_deleted_toast: 'Слот удалён:',
+    portfolio_empty_title: 'В этой категории пока нет проектов.',
+    portfolio_empty_reset: 'Показать все объекты',
 
     // ARIA labels
     aria_home: 'Vertex Renovace — На главную',
@@ -637,7 +639,7 @@ const TRANSLATIONS = {
     srv_opt_callout: 'Instalatér nebo elektrikář',
     srv_opt_finish: 'Podlaha nebo malování',
     form_msg_label: 'Stručný popis projektu',
-    form_msg_ph: 'Lokalita, plocha, stav projektu nebo pozemku, plánovaný termín...',
+    form_msg_ph: 'Lokalita, plocha, stav projektu nebo pozemku, plánovaný termín…',
     form_submit: 'Odeslat poptávku',
     form_success_title: 'Poptávka je uložená v prohlížeči',
     form_success_body: 'Poptávku jsme neodeslali na server. Kopie zůstává v tomto prohlížeči. Stáhněte ji, nebo otevřete e-mail a odešlete ho sami.',
@@ -652,6 +654,8 @@ const TRANSLATIONS = {
     compare_load: 'Načíst',
     slot_delete_btn: 'Smazat slot',
     slot_deleted_toast: 'Slot smazán:',
+    portfolio_empty_title: 'V této kategorii zatím nejsou žádné projekty.',
+    portfolio_empty_reset: 'Zobrazit všechny projekty',
 
     // ARIA labels
     aria_home: 'Vertex Renovace — Domů',
@@ -963,7 +967,7 @@ const TRANSLATIONS = {
     srv_opt_callout: 'Plumber or electrician call-out',
     srv_opt_finish: 'Flooring or painting',
     form_msg_label: 'Project summary',
-    form_msg_ph: 'Location, floor area, plot or permit status, target schedule...',
+    form_msg_ph: 'Location, floor area, plot or permit status, target schedule…',
     form_submit: 'Send inquiry',
     form_success_title: 'Request saved in this browser',
     form_success_body: 'We did not send this request to a server. The copy stays in this browser. Download it, or open an email and send it yourself.',
@@ -978,6 +982,8 @@ const TRANSLATIONS = {
     compare_load: 'Load',
     slot_delete_btn: 'Delete slot',
     slot_deleted_toast: 'Slot deleted:',
+    portfolio_empty_title: 'No projects in this category yet.',
+    portfolio_empty_reset: 'Show all projects',
 
     // ARIA labels
     aria_home: 'Vertex Renovace — Back to top',
@@ -2099,6 +2105,7 @@ const CALC_ADDONS = {
 const CALC_TEXT = {
   ru: {
     monthsUnit: 'мес.',
+    yearsUnit: 'лет',
     perMonthSuffix: '/мес.',
     vatNote: 'В расчёт включена сниженная ставка DPH 12 % для жилых домов до 350 м². Не включены: земельный участок, кухня и отдельная мебель, административные пошлины.',
     breakdownAria: 'Структура бюджета по этапам строительства',
@@ -2147,7 +2154,10 @@ const CALC_TEXT = {
     estRefLabel: 'Номер расчёта',
     estDateLabel: 'Дата',
     estSpecHeading: 'Выбранные параметры',
-    estScheduleHeading: 'График поэтапного финансирования (5 этапов)',
+    estScheduleHeading: (count) => {
+      const word = count === 1 ? 'этап' : (count >= 2 && count <= 4 ? 'этапа' : 'этапов');
+      return `График поэтапного финансирования (${count} ${word})`;
+    },
     estColStage: 'Этап',
     estColShare: 'Доля',
     estColAmount: 'Ориентир суммы',
@@ -2178,6 +2188,7 @@ const CALC_TEXT = {
   },
   cs: {
     monthsUnit: 'měs.',
+    yearsUnit: 'let',
     perMonthSuffix: '/měs.',
     vatNote: 'V odhadu je zahrnuta snížená sazba DPH 12 % pro rodinné domy do 350 m². Nezahrnuje pozemek, kuchyňskou linku, volný nábytek ani správní poplatky.',
     breakdownAria: 'Struktura rozpočtu po etapách stavby',
@@ -2226,7 +2237,10 @@ const CALC_TEXT = {
     estRefLabel: 'Číslo odhadu',
     estDateLabel: 'Datum',
     estSpecHeading: 'Zvolené parametry',
-    estScheduleHeading: 'Etapový platební harmonogram (5 etap)',
+    estScheduleHeading: (count) => {
+      const word = count === 1 ? 'etapa' : (count >= 2 && count <= 4 ? 'etapy' : 'etap');
+      return `Etapový platební harmonogram (${count} ${word})`;
+    },
     estColStage: 'Etapa',
     estColShare: 'Podíl',
     estColAmount: 'Orientační částka',
@@ -2257,6 +2271,7 @@ const CALC_TEXT = {
   },
   en: {
     monthsUnit: 'mo',
+    yearsUnit: 'yr',
     perMonthSuffix: '/mo',
     vatNote: 'Includes reduced 12% residential VAT (DPH 12 %) for houses up to 350 m². Excludes land plot, kitchen cabinetry, loose furniture, and municipal permit fees.',
     breakdownAria: 'Estimated budget breakdown by construction stage',
@@ -2305,7 +2320,7 @@ const CALC_TEXT = {
     estRefLabel: 'Reference',
     estDateLabel: 'Date',
     estSpecHeading: 'Selected specification',
-    estScheduleHeading: 'Stage payment schedule (5 stages)',
+    estScheduleHeading: (count) => `Stage payment schedule (${count} ${count === 1 ? 'stage' : 'stages'})`,
     estColStage: 'Stage',
     estColShare: 'Share',
     estColAmount: 'Estimated range',
@@ -3027,7 +3042,7 @@ function calc_buildEstimateSheetMarkup(estimate, options = {}) {
     { label: txt.estRowNzu, val: estimate.nzu.min > 0 ? formatRange(estimate.nzu.min, estimate.nzu.max) : txt.compareNone },
     {
       label: txt.estRowMortgage,
-      val: `${formatMoney(estimate.mortgage.monthlyCzk)}${txt.perMonthSuffix} (LTV ${calc_state.mortgage.ltv}%, ${calc_state.mortgage.years}y, ${calc_state.mortgage.rate.toFixed(1)}%)`,
+      val: `${formatMoney(estimate.mortgage.monthlyCzk)}${txt.perMonthSuffix} (LTV ${calc_state.mortgage.ltv}%, ${calc_state.mortgage.years}\u00a0${txt.yearsUnit}, ${calc_state.mortgage.rate.toFixed(1)}%)`,
     }
   );
 
@@ -3077,7 +3092,7 @@ function calc_buildEstimateSheetMarkup(estimate, options = {}) {
     <table class="estimate-table">
       <tbody>${specRowsHtml}</tbody>
     </table>
-    <h4 class="estimate-section-heading">${calc_esc(txt.estScheduleHeading)}</h4>
+    <h4 class="estimate-section-heading">${calc_esc(typeof txt.estScheduleHeading === 'function' ? txt.estScheduleHeading(estimate.breakdown.length) : txt.estScheduleHeading)}</h4>
     <table class="estimate-table">
       <thead>
         <tr>
@@ -3103,12 +3118,11 @@ function calc_openEstimateModal() {
   const modal = document.getElementById('estimate-sheet-modal');
   if (!modal) return;
   calc_state.estLastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  calc_state.estPrevBodyOverflow = document.body.style.overflow;
   calc_renderEstimateSheetModal();
   modal.classList.remove('hidden');
   modal.setAttribute('aria-hidden', 'false');
   calc_state.estModalOpen = true;
-  document.body.style.overflow = 'hidden';
+  document.body.classList.add('modal-open');
   const closeBtn = document.getElementById('estimate-sheet-close');
   if (closeBtn) closeBtn.focus();
 }
@@ -3119,7 +3133,7 @@ function calc_closeEstimateModal() {
   modal.classList.add('hidden');
   modal.setAttribute('aria-hidden', 'true');
   calc_state.estModalOpen = false;
-  document.body.style.overflow = calc_state.estPrevBodyOverflow;
+  document.body.classList.toggle('modal-open', Boolean(document.querySelector('.modal:not(.hidden)')));
   if (calc_state.estLastFocused && calc_state.estLastFocused.isConnected) {
     calc_state.estLastFocused.focus();
   }
@@ -3685,9 +3699,6 @@ const HOUSE_MODELS = [
     tier: 'standard',
     defaultWall: 'ytong',
     defaultAddons: [],
-    minCzk: 4620000,
-    maxCzk: 5720000,
-    duration: '9–11',
     dims: '13.4 × 9.2 m',
   },
   {
@@ -3714,9 +3725,6 @@ const HOUSE_MODELS = [
     tier: 'comfort',
     defaultWall: 'ceramic',
     defaultAddons: ['energy'],
-    minCzk: 7176000,
-    maxCzk: 8970000,
-    duration: '10–13',
     dims: '15.6 × 11.4 m',
   },
   {
@@ -3743,9 +3751,6 @@ const HOUSE_MODELS = [
     tier: 'comfort',
     defaultWall: 'ceramic',
     defaultAddons: ['energy', 'exterior'],
-    minCzk: 9620000,
-    maxCzk: 12025000,
-    duration: '12–14',
     dims: '12.2 × 9.6 m',
   },
   {
@@ -3772,9 +3777,6 @@ const HOUSE_MODELS = [
     tier: 'passive',
     defaultWall: 'monolith',
     defaultAddons: ['energy', 'exterior'],
-    minCzk: 13975000,
-    maxCzk: 17200000,
-    duration: '13–16',
     dims: '14.0 × 10.2 m',
   },
 ];
@@ -4032,8 +4034,8 @@ function cat_buildFloorplanSvg(model) {
       ${cat_winH(262, 48, 22)}
       ${cat_winH(68, 178, 28)}
       <!-- Labels -->
-      ${cat_lbl(112, 82, r.living, `40 ${unit}`)}
-      ${cat_lbl(81, 66, r.kitchen, `13 ${unit}`)}
+      ${cat_lbl(114, 95, r.living, `40 ${unit}`)}
+      ${cat_lbl(81, 63, r.kitchen, `13 ${unit}`)}
       ${cat_lbl(188, 82, r.bath, `10 ${unit}`)}
       ${cat_lbl(231, 82, r.kids, `14 ${unit}`)}
       ${cat_lbl(273, 82, r.master, `16 ${unit}`)}
@@ -4064,13 +4066,13 @@ function cat_buildFloorplanSvg(model) {
       </g>
       <!-- Staircase treads -->
       <g stroke="#C6A15A" stroke-opacity="0.5" stroke-width="0.85" fill="#242018" fill-opacity="0.7">
-        <rect x="150" y="96" width="22" height="56"/>
-        <line x1="150" y1="104" x2="172" y2="104"/>
-        <line x1="150" y1="112" x2="172" y2="112"/>
-        <line x1="150" y1="120" x2="172" y2="120"/>
-        <line x1="150" y1="128" x2="172" y2="128"/>
-        <line x1="150" y1="136" x2="172" y2="136"/>
-        <line x1="150" y1="144" x2="172" y2="144"/>
+        <rect x="150" y="96" width="18" height="56"/>
+        <line x1="150" y1="104" x2="168" y2="104"/>
+        <line x1="150" y1="112" x2="168" y2="112"/>
+        <line x1="150" y1="120" x2="168" y2="120"/>
+        <line x1="150" y1="128" x2="168" y2="128"/>
+        <line x1="150" y1="136" x2="168" y2="136"/>
+        <line x1="150" y1="144" x2="168" y2="144"/>
       </g>
       <!-- Windows & wide garage door -->
       ${cat_winH(68, 152, 66)}
@@ -4083,7 +4085,7 @@ function cat_buildFloorplanSvg(model) {
       ${cat_lbl(81, 74, r.kitchen, `15 ${unit}`)}
       ${cat_lbl(129, 74, r.entry, `10 ${unit}`)}
       ${cat_lbl(184, 74, r.study, `14 ${unit}`)}
-      ${cat_lbl(195, 126, r.tech, `9 ${unit}`)}
+      ${cat_lbl(193, 126, r.tech, `9 ${unit}`)}
       ${cat_lbl(258, 100, r.garage, `36 ${unit}`)}
       <rect x="198" y="55" width="16" height="10.5" rx="1" fill="#C6A15A"/>
       <text x="206" y="62.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.4" font-weight="600" fill="#14110A">2F</text>
@@ -4188,6 +4190,7 @@ function renderCatalog() {
     title.className = 'catalog-title';
     title.textContent = cat_loc(model.name);
 
+    const modelEst = getModelEstimate(model);
     const specs = document.createElement('dl');
     specs.className = 'catalog-specs catalog-meta';
 
@@ -4197,7 +4200,7 @@ function renderCatalog() {
       [t('catalog_floors'), model.floors === 1 ? r.floorSuffix1 : r.floorSuffix2],
       [t('catalog_min_plot'), `${model.minPlotM2} ${unit}`],
       [t('catalog_energy'), cat_loc(model.energyClass)],
-      [t('hero_card_turn_label'), `${model.duration} ${r.monthsUnit}`],
+      [t('hero_card_turn_label'), `${modelEst.minMonths}–${modelEst.maxMonths} ${r.monthsUnit}`],
     ];
 
     specItems.forEach(([label, val]) => {
@@ -4215,7 +4218,6 @@ function renderCatalog() {
     const footer = document.createElement('div');
     footer.className = 'catalog-footer';
 
-    const modelEst = getModelEstimate(model);
     const priceWrap = document.createElement('div');
     priceWrap.className = 'catalog-price';
     priceWrap.textContent = formatRange(modelEst.totalMin, modelEst.totalMax);
@@ -4937,6 +4939,10 @@ function pf_updatePhotoManagerControls() {
   document.querySelectorAll('.btn-edit-slot').forEach((btn) => {
     btn.classList.toggle('hidden', !pf_photoManagerActive);
   });
+  document.querySelectorAll('.project-drop-overlay').forEach((overlay) => {
+    overlay.setAttribute('tabindex', pf_photoManagerActive ? '0' : '-1');
+    overlay.setAttribute('aria-hidden', String(!pf_photoManagerActive));
+  });
 }
 
 function pf_showPortfolioToast(message, isError = false) {
@@ -4968,10 +4974,12 @@ function pf_showPortfolioToast(message, isError = false) {
     document.body.appendChild(toast);
   }
 
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   toast.textContent = message;
   toast.style.background = isError ? '#8B2E1E' : '#161719';
   toast.style.color = '#F6F4EF';
-  toast.style.borderLeft = isError ? '3px solid #F3B3A6' : '3px solid #B88933';
+  toast.style.borderLeft = isError ? '3px solid #F3B3A6' : '3px solid #C6A15A';
+  toast.style.transition = prefersReduced ? 'none' : 'opacity 0.2s ease, transform 0.2s ease';
   toast.style.opacity = '1';
   toast.style.transform = 'translateY(0)';
 
@@ -5063,11 +5071,10 @@ async function pf_handleSlotPhotoUpload(slot, file) {
 }
 
 function pf_syncBodyOverflow() {
-  if (pf_activeModalSlotId !== null || pf_editingSlotId !== null) {
-    document.body.style.overflow = 'hidden';
-  } else {
-    document.body.style.overflow = pf_previousBodyOverflow;
-  }
+  const anyModalOpen = pf_activeModalSlotId !== null
+    || pf_editingSlotId !== null
+    || Boolean(document.querySelector('.modal:not(.hidden)'));
+  document.body.classList.toggle('modal-open', anyModalOpen);
 }
 
 function pf_trapModalFocus(event, modal) {
@@ -5193,10 +5200,27 @@ function pf_closeProjectModal(restoreFocus = true) {
   pf_lastFocusedElement = null;
 }
 
+function pf_clearSlotEditValidation() {
+  const errEl = document.getElementById('slot-edit-error');
+  if (errEl) {
+    errEl.textContent = '';
+    errEl.classList.add('hidden');
+  }
+  ['edit-slot-title', 'edit-slot-area', 'edit-slot-duration', 'edit-slot-min', 'edit-slot-max'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
+    }
+  });
+}
+
 function pf_openSlotEditModal(slotId) {
   const modal = document.getElementById('slot-edit-modal');
   const slot = pf_getSlotById(slotId);
   if (!modal || !slot) return;
+
+  pf_clearSlotEditValidation();
 
   const lang = pf_getLang();
   const titleInput = document.getElementById('edit-slot-title');
@@ -5276,6 +5300,9 @@ function pf_createCardHtml(slot) {
 
   const energySpecHtml = energyText ? `<span>${pf_escapeHtml(energyText)}</span>` : '';
 
+  const overlayTabIndex = pf_photoManagerActive ? '0' : '-1';
+  const overlayAriaHidden = String(!pf_photoManagerActive);
+
   return `
     <article class="project-card" data-slot-id="${pf_escapeHtml(slot.id)}">
       <div class="project-media">
@@ -5285,7 +5312,7 @@ function pf_createCardHtml(slot) {
           <span class="slot-status">${pf_escapeHtml(badge)}</span>
           ${customBadgeHtml}
         </div>
-        <div class="project-drop-overlay" role="button" tabindex="0" aria-label="${pf_escapeHtml(ui.uploadPhoto)} — ${pf_escapeHtml(slotChip)}">
+        <div class="project-drop-overlay" role="button" tabindex="${overlayTabIndex}" aria-hidden="${overlayAriaHidden}" aria-label="${pf_escapeHtml(ui.uploadPhoto)} — ${pf_escapeHtml(slotChip)}">
           <div class="drop-overlay-inner">
             <span class="drop-overlay-prompt">${pf_escapeHtml(ui.dropPrompt)}</span>
             <span class="drop-overlay-spec">${pf_escapeHtml(ui.recommendedPrefix)} ${pf_escapeHtml(slot.recommendedSize)}</span>
@@ -5456,6 +5483,25 @@ function renderPortfolio() {
   const filtered = pf_activeFilter === 'all'
     ? allSlots
     : allSlots.filter((slot) => slot.category === pf_activeFilter);
+
+  if (!filtered.length) {
+    const emptyMsg = pf_t('portfolio_empty_title', 'No projects in this category yet.');
+    const resetLabel = pf_t('portfolio_empty_reset', 'Show all projects');
+    grid.innerHTML = `
+      <div class="portfolio-empty-state">
+        <p>${pf_escapeHtml(emptyMsg)}</p>
+        <button type="button" class="btn-outline btn-sm" data-reset-filter="all">${pf_escapeHtml(resetLabel)}</button>
+      </div>
+    `;
+    const resetBtn = grid.querySelector('[data-reset-filter="all"]');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        pf_setActiveFilter('all');
+        renderPortfolio();
+      });
+    }
+    return;
+  }
 
   grid.innerHTML = filtered.map((slot) => pf_createCardHtml(slot)).join('');
 
@@ -5709,9 +5755,26 @@ function pf_wireSlotEditModal() {
   });
 
   if (form) {
+    ['edit-slot-title', 'edit-slot-area', 'edit-slot-duration', 'edit-slot-min', 'edit-slot-max'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', () => {
+          el.removeAttribute('aria-invalid');
+          el.removeAttribute('aria-describedby');
+          const errEl = document.getElementById('slot-edit-error');
+          if (errEl && !errEl.classList.contains('hidden')) {
+            errEl.textContent = '';
+            errEl.classList.add('hidden');
+          }
+        });
+      }
+    });
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!pf_editingSlotId) return;
+
+      pf_clearSlotEditValidation();
 
       const ui = pf_getUi();
       const lang = pf_getLang();
@@ -5723,6 +5786,7 @@ function pf_wireSlotEditModal() {
       const energyInput = document.getElementById('edit-slot-energy');
       const minInput = document.getElementById('edit-slot-min');
       const maxInput = document.getElementById('edit-slot-max');
+      const errEl = document.getElementById('slot-edit-error');
 
       const nextTitle = titleInput ? titleInput.value.trim() : '';
       const nextLocation = locInput ? locInput.value.trim() : '';
@@ -5734,13 +5798,23 @@ function pf_wireSlotEditModal() {
       const nextMin = minInput ? Number(minInput.value) : NaN;
       const nextMax = maxInput ? Number(maxInput.value) : NaN;
 
-      if (
-        !nextTitle
-        || !Number.isFinite(nextArea) || nextArea <= 0
-        || !Number.isFinite(nextDuration) || nextDuration <= 0
-        || !Number.isFinite(nextMin) || nextMin < 0
-        || !Number.isFinite(nextMax) || nextMax < nextMin
-      ) {
+      const invalidInputs = [];
+      if (!nextTitle && titleInput) invalidInputs.push(titleInput);
+      if ((!Number.isFinite(nextArea) || nextArea <= 0) && areaInput) invalidInputs.push(areaInput);
+      if ((!Number.isFinite(nextDuration) || nextDuration <= 0) && durInput) invalidInputs.push(durInput);
+      if ((!Number.isFinite(nextMin) || nextMin < 0) && minInput) invalidInputs.push(minInput);
+      if ((!Number.isFinite(nextMax) || nextMax < nextMin) && maxInput) invalidInputs.push(maxInput);
+
+      if (invalidInputs.length > 0) {
+        invalidInputs.forEach((input) => {
+          input.setAttribute('aria-invalid', 'true');
+          if (errEl) input.setAttribute('aria-describedby', 'slot-edit-error');
+        });
+        if (errEl) {
+          errEl.textContent = ui.toastEditInvalid;
+          errEl.classList.remove('hidden');
+        }
+        invalidInputs[0].focus();
         pf_showPortfolioToast(ui.toastEditInvalid, true);
         return;
       }
@@ -6238,22 +6312,23 @@ function app_wireScrollChrome() {
     });
   };
 
-  const pickSection = () => {
-    if (!sections.length) return;
-    const line = window.scrollY + 140;
+  const updateChrome = () => {
+    // Batch all DOM reads before writes to prevent forced synchronous reflows on scroll.
+    const scrollY = window.scrollY;
+    const line = scrollY + 140;
     let current = '';
     sections.forEach((section) => {
       if (section.offsetTop <= line) current = section.id;
     });
-    mark(current);
-  };
 
-  const syncHeaderChrome = () => {
-    if (!header) return;
-    header.classList.toggle('scrolled', window.scrollY > 24);
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-    header.style.setProperty('--scroll-progress', progress.toFixed(4));
+    const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+
+    mark(current);
+    if (header) {
+      header.classList.toggle('scrolled', scrollY > 24);
+      header.style.setProperty('--scroll-progress', progress.toFixed(4));
+    }
   };
 
   let frame = 0;
@@ -6261,13 +6336,11 @@ function app_wireScrollChrome() {
     if (frame) return;
     frame = window.requestAnimationFrame(() => {
       frame = 0;
-      pickSection();
-      syncHeaderChrome();
+      updateChrome();
     });
   };
 
-  pickSection();
-  syncHeaderChrome();
+  updateChrome();
   window.addEventListener('scroll', onScroll, { passive: true });
 }
 
@@ -6286,6 +6359,8 @@ function app_wireProcessBudgetHighlight() {
     if (!stageId) return;
     el.addEventListener('mouseenter', () => setActiveStage(stageId));
     el.addEventListener('mouseleave', () => setActiveStage(''));
+    el.addEventListener('focus', () => setActiveStage(stageId));
+    el.addEventListener('blur', () => setActiveStage(''));
     if (el.classList.contains('budget-seg') || el.classList.contains('budget-legend-item')) {
       el.addEventListener('click', () => {
         const card = document.querySelector(`.process-step[data-budget-stage="${stageId}"]`);
@@ -6474,24 +6549,54 @@ function app_wireDownloadBrief() {
   });
 }
 
+function app_fallbackCopyText(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return Boolean(ok);
+  } catch {
+    return false;
+  }
+}
+
 function app_wireCopyBrief() {
   const copyBtn = document.getElementById('copy-brief-btn');
   if (!copyBtn) return;
 
   let copyTimer = null;
+  const showDone = () => {
+    copyBtn.textContent = t('form_copied_brief');
+    if (copyTimer) window.clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(() => {
+      copyTimer = null;
+      copyBtn.textContent = t('form_copy_brief');
+    }, 2000);
+  };
+
   copyBtn.addEventListener('click', () => {
     if (!app_lastSubmittedBrief) return;
-    const showDone = () => {
-      copyBtn.textContent = t('form_copied_brief');
-      if (copyTimer) window.clearTimeout(copyTimer);
-      copyTimer = window.setTimeout(() => {
-        copyBtn.textContent = t('form_copy_brief');
-      }, 2000);
-    };
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      navigator.clipboard.writeText(app_lastSubmittedBrief).then(showDone).catch(showDone);
-    } else {
+      navigator.clipboard
+        .writeText(app_lastSubmittedBrief)
+        .then(showDone)
+        .catch(() => {
+          if (app_fallbackCopyText(app_lastSubmittedBrief)) showDone();
+        });
+    } else if (app_fallbackCopyText(app_lastSubmittedBrief)) {
       showDone();
+    }
+  });
+
+  window.addEventListener('vertex:localechange', () => {
+    if (!copyTimer) {
+      copyBtn.textContent = t('form_copy_brief');
     }
   });
 }

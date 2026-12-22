@@ -346,30 +346,30 @@
         </div>
 
         <!-- Horizontal Budget-Share Bar -->
-        <div class="budget-bar-block reveal" aria-label="Распределение бюджета по этапам" data-i18n-aria-label="aria_budget_bar">
+        <div class="budget-bar-block reveal" role="group" aria-label="Распределение бюджета по этапам" data-i18n-aria-label="aria_budget_bar">
           <div class="budget-bar">
-            <div class="budget-seg budget-seg-1" data-budget-stage="1" style="flex-grow: 7;">
+            <button type="button" class="budget-seg budget-seg-1" data-budget-stage="1" style="flex-grow: 7;" aria-label="7% · Проект" data-i18n-aria-label="budget_leg_1">
               <span class="budget-seg-val">7%</span>
-            </div>
-            <div class="budget-seg budget-seg-2" data-budget-stage="2" style="flex-grow: 45;">
+            </button>
+            <button type="button" class="budget-seg budget-seg-2" data-budget-stage="2" style="flex-grow: 45;" aria-label="45% · Фундамент и коробка" data-i18n-aria-label="budget_leg_2">
               <span class="budget-seg-val">45%</span>
-            </div>
-            <div class="budget-seg budget-seg-3" data-budget-stage="3" style="flex-grow: 20;">
+            </button>
+            <button type="button" class="budget-seg budget-seg-3" data-budget-stage="3" style="flex-grow: 20;" aria-label="20% · Инженерия и TZB" data-i18n-aria-label="budget_leg_3">
               <span class="budget-seg-val">20%</span>
-            </div>
-            <div class="budget-seg budget-seg-4" data-budget-stage="4" style="flex-grow: 18;">
+            </button>
+            <button type="button" class="budget-seg budget-seg-4" data-budget-stage="4" style="flex-grow: 18;" aria-label="18% · Отделка" data-i18n-aria-label="budget_leg_4">
               <span class="budget-seg-val">18%</span>
-            </div>
-            <div class="budget-seg budget-seg-5" data-budget-stage="5" style="flex-grow: 10;">
+            </button>
+            <button type="button" class="budget-seg budget-seg-5" data-budget-stage="5" style="flex-grow: 10;" aria-label="10% · Экстерьер и сдача" data-i18n-aria-label="budget_leg_5">
               <span class="budget-seg-val">10%</span>
-            </div>
+            </button>
           </div>
           <div class="budget-legend">
-            <span class="budget-legend-item" data-budget-stage="1"><i class="swatch swatch-1"></i><span data-i18n="budget_leg_1">7% · Проект</span></span>
-            <span class="budget-legend-item" data-budget-stage="2"><i class="swatch swatch-2"></i><span data-i18n="budget_leg_2">45% · Фундамент и коробка</span></span>
-            <span class="budget-legend-item" data-budget-stage="3"><i class="swatch swatch-3"></i><span data-i18n="budget_leg_3">20% · Инженерия и TZB</span></span>
-            <span class="budget-legend-item" data-budget-stage="4"><i class="swatch swatch-4"></i><span data-i18n="budget_leg_4">18% · Отделка</span></span>
-            <span class="budget-legend-item" data-budget-stage="5"><i class="swatch swatch-5"></i><span data-i18n="budget_leg_5">10% · Экстерьер и сдача</span></span>
+            <button type="button" class="budget-legend-item" data-budget-stage="1"><i class="swatch swatch-1" aria-hidden="true"></i><span data-i18n="budget_leg_1">7% · Проект</span></button>
+            <button type="button" class="budget-legend-item" data-budget-stage="2"><i class="swatch swatch-2" aria-hidden="true"></i><span data-i18n="budget_leg_2">45% · Фундамент и коробка</span></button>
+            <button type="button" class="budget-legend-item" data-budget-stage="3"><i class="swatch swatch-3" aria-hidden="true"></i><span data-i18n="budget_leg_3">20% · Инженерия и TZB</span></button>
+            <button type="button" class="budget-legend-item" data-budget-stage="4"><i class="swatch swatch-4" aria-hidden="true"></i><span data-i18n="budget_leg_4">18% · Отделка</span></button>
+            <button type="button" class="budget-legend-item" data-budget-stage="5"><i class="swatch swatch-5" aria-hidden="true"></i><span data-i18n="budget_leg_5">10% · Экстерьер и сдача</span></button>
           </div>
         </div>
 
@@ -520,7 +520,7 @@
       </div>
 
       <!-- Project Detail Modal -->
-      <div id="project-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div id="project-modal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
         <div class="modal-backdrop"></div>
         <div class="modal-dialog">
           <button type="button" id="modal-close" class="modal-close" aria-label="Закрыть" data-i18n-aria-label="modal_close_label">
@@ -546,7 +546,7 @@
       </div>
 
       <!-- Slot Edit Modal -->
-      <div id="slot-edit-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="slot-edit-title-heading">
+      <div id="slot-edit-modal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="slot-edit-title-heading">
         <div class="modal-backdrop"></div>
         <div class="modal-dialog modal-dialog-sm">
           <button type="button" id="slot-edit-close" class="modal-close" aria-label="Закрыть" data-i18n-aria-label="modal_close_label">
@@ -558,18 +558,18 @@
             <form id="slot-edit-form" class="slot-edit-form" novalidate>
               <div class="form-field">
                 <label for="edit-slot-title" data-i18n="slot_edit_name_label">Название проекта</label>
-                <input type="text" id="edit-slot-title" required>
+                <input type="text" id="edit-slot-title" name="slotTitle" required>
               </div>
 
               <div class="form-grid-2">
                 <div class="form-field">
                   <label for="edit-slot-location" data-i18n="slot_edit_loc_label">Локация</label>
-                  <input type="text" id="edit-slot-location" required>
+                  <input type="text" id="edit-slot-location" name="slotLocation" required>
                 </div>
 
                 <div class="form-field">
                   <label for="edit-slot-category" data-i18n="slot_edit_cat_label">Категория</label>
-                  <select id="edit-slot-category">
+                  <select id="edit-slot-category" name="slotCategory">
                     <option value="new-build" data-i18n="filter_new">Новое строительство</option>
                     <option value="renovation" data-i18n="filter_reno">Реконструкция</option>
                     <option value="in-progress" data-i18n="filter_progress">В процессе</option>
@@ -580,31 +580,33 @@
               <div class="form-grid-3">
                 <div class="form-field">
                   <label for="edit-slot-area" data-i18n="slot_edit_area_label">Площадь (м²)</label>
-                  <input type="number" id="edit-slot-area" min="20" max="1000" step="1" required>
+                  <input type="number" id="edit-slot-area" name="slotArea" min="20" max="1000" step="1" inputmode="numeric" required>
                 </div>
 
                 <div class="form-field">
                   <label for="edit-slot-duration" data-i18n="slot_edit_dur_label">Срок (мес.)</label>
-                  <input type="number" id="edit-slot-duration" min="1" max="48" step="1" required>
+                  <input type="number" id="edit-slot-duration" name="slotDuration" min="1" max="48" step="1" inputmode="numeric" required>
                 </div>
 
                 <div class="form-field">
                   <label for="edit-slot-energy" data-i18n="slot_edit_energy_label">Энергокласс / статус</label>
-                  <input type="text" id="edit-slot-energy" placeholder="PENB A">
+                  <input type="text" id="edit-slot-energy" name="slotEnergy" placeholder="PENB A">
                 </div>
               </div>
 
               <div class="form-grid-2">
                 <div class="form-field">
                   <label for="edit-slot-min" data-i18n="slot_edit_min_label">Бюджет от (Kč)</label>
-                  <input type="number" id="edit-slot-min" min="0" step="50000" required>
+                  <input type="number" id="edit-slot-min" name="slotMinBudget" min="0" step="50000" inputmode="numeric" required>
                 </div>
 
                 <div class="form-field">
                   <label for="edit-slot-max" data-i18n="slot_edit_max_label">Бюджет до (Kč)</label>
-                  <input type="number" id="edit-slot-max" min="0" step="50000" required>
+                  <input type="number" id="edit-slot-max" name="slotMaxBudget" min="0" step="50000" inputmode="numeric" required>
                 </div>
               </div>
+
+              <div id="slot-edit-error" class="form-error hidden" role="alert"></div>
 
               <div class="slot-edit-actions">
                 <button type="submit" class="btn-primary" data-i18n="slot_edit_save">Сохранить изменения</button>
@@ -714,10 +716,10 @@
               </div>
               <input type="range" id="calc-area-range" class="calc-range" min="40" max="350" step="5" value="130" aria-label="Полезная площадь в квадратных метрах" data-i18n-aria-label="aria_calc_area_range">
               <div class="area-presets" role="group" aria-label="Быстрый выбор площади" data-i18n-aria-label="aria_calc_area_presets">
-                <button type="button" class="area-preset-btn" data-area-preset="90">90 m²</button>
-                <button type="button" class="area-preset-btn active" data-area-preset="130">130 m²</button>
-                <button type="button" class="area-preset-btn" data-area-preset="180">180 m²</button>
-                <button type="button" class="area-preset-btn" data-area-preset="240">240 m²</button>
+                <button type="button" class="area-preset-btn" data-area-preset="90">90 м²</button>
+                <button type="button" class="area-preset-btn active" data-area-preset="130">130 м²</button>
+                <button type="button" class="area-preset-btn" data-area-preset="180">180 м²</button>
+                <button type="button" class="area-preset-btn" data-area-preset="240">240 м²</button>
               </div>
             </div>
 
@@ -861,7 +863,7 @@
               </div>
             </div>
 
-            <p id="calc-vat-note" class="calc-vat-note">Расчёт ориентировочный, включает сниженную ставку DPH 12 % для жилых домов площадью до 350 m². Участок и мебель не включены.</p>
+            <p id="calc-vat-note" class="calc-vat-note">Расчёт ориентировочный, включает сниженную ставку DPH 12 % для жилых домов площадью до 350 м². Участок и мебель не включены.</p>
 
             <button type="button" id="calc-apply-to-form" class="btn-primary full-width" data-i18n="calc_apply_btn">Перенести расчёт в заявку</button>
 
@@ -884,7 +886,7 @@
       </div>
 
       <!-- Estimate Sheet Modal (Printable / Downloadable) -->
-      <div id="estimate-sheet-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="estimate-modal-title">
+      <div id="estimate-sheet-modal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="estimate-modal-title">
         <div class="modal-backdrop"></div>
         <div class="modal-dialog modal-dialog-estimate">
           <button type="button" id="estimate-sheet-close" class="modal-close" aria-label="Закрыть" data-i18n-aria-label="modal_close_label">
@@ -1041,7 +1043,7 @@
             <div class="form-grid-2">
               <div class="form-field">
                 <label for="contact-email" data-i18n="form_email_label">E-mail</label>
-                <input type="email" id="contact-email" name="email" data-i18n-placeholder="form_email_ph" placeholder="name@example.cz" autocomplete="email" required>
+                <input type="email" id="contact-email" name="email" data-i18n-placeholder="form_email_ph" placeholder="name@example.cz" autocomplete="email" spellcheck="false" required>
               </div>
 
               <div class="form-field">
@@ -1063,7 +1065,7 @@
             <div class="form-grid-2">
               <div class="form-field">
                 <label for="contact-location" data-i18n="form_loc_label">Локация участка / объекта</label>
-                <input type="text" id="contact-location" name="location" data-i18n-placeholder="form_loc_ph" placeholder="Например, Praha-západ, Říčany">
+                <input type="text" id="contact-location" name="location" data-i18n-placeholder="form_loc_ph" placeholder="Например, Praha-západ, Říčany" autocomplete="off">
               </div>
 
               <div class="form-field">
@@ -1079,7 +1081,7 @@
 
             <div class="form-field">
               <label for="contact-message" data-i18n="form_msg_label">Коротко о проекте</label>
-              <textarea id="contact-message" name="message" rows="4" data-i18n-placeholder="form_msg_ph" placeholder="Локация, площадь, наличие участка или проекта, желаемые сроки..."></textarea>
+              <textarea id="contact-message" name="message" rows="4" data-i18n-placeholder="form_msg_ph" placeholder="Локация, площадь, наличие участка или проекта, желаемые сроки…"></textarea>
             </div>
 
             <div id="contact-error" class="form-error hidden" role="alert"></div>

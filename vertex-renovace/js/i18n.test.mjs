@@ -63,6 +63,15 @@ describe('TRANSLATIONS key parity', () => {
       assert.deepEqual(missing, [], `HTML keys missing in ${lang}: ${JSON.stringify(missing)}`);
     }
   });
+
+  it('all translation values across ru, cs, and en are non-empty strings', () => {
+    for (const lang of ['ru', 'cs', 'en']) {
+      const emptyKeys = Object.entries(TRANSLATIONS[lang])
+        .filter(([, val]) => typeof val !== 'string' || val.trim().length === 0)
+        .map(([k]) => k);
+      assert.deepEqual(emptyKeys, [], `empty translation values in ${lang}: ${JSON.stringify(emptyKeys)}`);
+    }
+  });
 });
 
 describe('bundle.js integrity', () => {

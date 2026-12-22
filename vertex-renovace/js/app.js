@@ -205,22 +205,23 @@ function app_wireScrollChrome() {
     });
   };
 
-  const pickSection = () => {
-    if (!sections.length) return;
-    const line = window.scrollY + 140;
+  const updateChrome = () => {
+    // Batch all DOM reads before writes to prevent forced synchronous reflows on scroll.
+    const scrollY = window.scrollY;
+    const line = scrollY + 140;
     let current = '';
     sections.forEach((section) => {
       if (section.offsetTop <= line) current = section.id;
     });
-    mark(current);
-  };
 
-  const syncHeaderChrome = () => {
-    if (!header) return;
-    header.classList.toggle('scrolled', window.scrollY > 24);
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-    header.style.setProperty('--scroll-progress', progress.toFixed(4));
+    const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+
+    mark(current);
+    if (header) {
+      header.classList.toggle('scrolled', scrollY > 24);
+      header.style.setProperty('--scroll-progress', progress.toFixed(4));
+    }
   };
 
   let frame = 0;
@@ -228,13 +229,11 @@ function app_wireScrollChrome() {
     if (frame) return;
     frame = window.requestAnimationFrame(() => {
       frame = 0;
-      pickSection();
-      syncHeaderChrome();
+      updateChrome();
     });
   };
 
-  pickSection();
-  syncHeaderChrome();
+  updateChrome();
   window.addEventListener('scroll', onScroll, { passive: true });
 }
 
@@ -253,6 +252,8 @@ function app_wireProcessBudgetHighlight() {
     if (!stageId) return;
     el.addEventListener('mouseenter', () => setActiveStage(stageId));
     el.addEventListener('mouseleave', () => setActiveStage(''));
+    el.addEventListener('focus', () => setActiveStage(stageId));
+    el.addEventListener('blur', () => setActiveStage(''));
     if (el.classList.contains('budget-seg') || el.classList.contains('budget-legend-item')) {
       el.addEventListener('click', () => {
         const card = document.querySelector(`.process-step[data-budget-stage="${stageId}"]`);
@@ -441,24 +442,54 @@ function app_wireDownloadBrief() {
   });
 }
 
+function app_fallbackCopyText(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return Boolean(ok);
+  } catch {
+    return false;
+  }
+}
+
 function app_wireCopyBrief() {
   const copyBtn = document.getElementById('copy-brief-btn');
   if (!copyBtn) return;
 
   let copyTimer = null;
+  const showDone = () => {
+    copyBtn.textContent = t('form_copied_brief');
+    if (copyTimer) window.clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(() => {
+      copyTimer = null;
+      copyBtn.textContent = t('form_copy_brief');
+    }, 2000);
+  };
+
   copyBtn.addEventListener('click', () => {
     if (!app_lastSubmittedBrief) return;
-    const showDone = () => {
-      copyBtn.textContent = t('form_copied_brief');
-      if (copyTimer) window.clearTimeout(copyTimer);
-      copyTimer = window.setTimeout(() => {
-        copyBtn.textContent = t('form_copy_brief');
-      }, 2000);
-    };
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      navigator.clipboard.writeText(app_lastSubmittedBrief).then(showDone).catch(showDone);
-    } else {
+      navigator.clipboard
+        .writeText(app_lastSubmittedBrief)
+        .then(showDone)
+        .catch(() => {
+          if (app_fallbackCopyText(app_lastSubmittedBrief)) showDone();
+        });
+    } else if (app_fallbackCopyText(app_lastSubmittedBrief)) {
       showDone();
+    }
+  });
+
+  window.addEventListener('vertex:localechange', () => {
+    if (!copyTimer) {
+      copyBtn.textContent = t('form_copy_brief');
     }
   });
 }

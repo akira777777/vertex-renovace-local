@@ -116,7 +116,32 @@ describe('catalog and calculator parity', () => {
       });
       assert.equal(catEst.totalMin, directEst.totalMin, `${model.id} min mismatch`);
       assert.equal(catEst.totalMax, directEst.totalMax, `${model.id} max mismatch`);
+      assert.equal(catEst.minMonths, directEst.minMonths, `${model.id} minMonths mismatch`);
+      assert.equal(catEst.maxMonths, directEst.maxMonths, `${model.id} maxMonths mismatch`);
       assert.ok(catEst.totalMin > 0 && catEst.totalMax >= catEst.totalMin);
+      assert.ok(catEst.minMonths > 0 && catEst.maxMonths >= catEst.minMonths);
+      const pctSum = catEst.breakdown.reduce((sum, b) => sum + b.pct, 0);
+      assert.equal(pctSum, 100, `${model.id} breakdown pct must sum to 100`);
+    }
+  });
+
+  test('breakdown shares always sum to 100 across every tier and mode', () => {
+    const scenarios = [
+      { mode: 'new-build', tierId: 'shell', addons: [] },
+      { mode: 'new-build', tierId: 'finish_ready', addons: ['project'] },
+      { mode: 'new-build', tierId: 'standard', addons: ['utilities', 'exterior'] },
+      { mode: 'new-build', tierId: 'comfort', addons: ['energy'] },
+      { mode: 'new-build', tierId: 'passive', addons: ['project', 'utilities', 'energy', 'exterior'] },
+      { mode: 'renovation', tierId: 'cosmetic', addons: [] },
+      { mode: 'renovation', tierId: 'medium', addons: ['energy'] },
+      { mode: 'renovation', tierId: 'complete', addons: ['project', 'exterior'] },
+      { mode: 'renovation', tierId: 'heavy', addons: ['utilities', 'energy'] },
+    ];
+    for (const sc of scenarios) {
+      const est = computeEstimate({ area: 140, plot: 'flat', wall: 'ceramic', ...sc });
+      const sum = est.breakdown.reduce((acc, b) => acc + b.pct, 0);
+      assert.equal(sum, 100, `${sc.mode}/${sc.tierId} breakdown sum was ${sum}`);
+      assert.ok(est.breakdown.length >= 3 && est.breakdown.length <= 5);
     }
   });
 });
