@@ -1,0 +1,682 @@
+import { SITE_CONFIG, formatMoney, formatSecondaryMoney, buildMessengerLink } from './config.js';
+import { TRANSLATIONS } from './i18n.js';
+
+const SERVICE_IMAGES = {
+  mobile: './assets/mobile-city.jpg',
+  groups: './assets/group-training.jpg',
+  hotel: './assets/mini-hotel.jpg',
+};
+
+const MESSENGER_LABELS = {
+  telegram: 'Telegram',
+  whatsapp: 'WhatsApp',
+  viber: 'Viber',
+};
+
+const state = {
+  lang: detectInitialLang(),
+  currency: localStorage.getItem('terrak9_currency') || 'RSD',
+  activeService: 'mobile',
+  activeScheduleIdx: 0,
+  quizStep: 0,
+  quizData: {
+    service: '',
+    location: '',
+    dog: '',
+    tasks: [],
+    name: '',
+    note: '',
+  },
+  openFaqIdx: 0,
+};
+
+function detectInitialLang() {
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get('lang');
+  if (urlLang && TRANSLATIONS[urlLang]) return urlLang;
+  const saved = localStorage.getItem('terrak9_lang');
+  if (saved && TRANSLATIONS[saved]) return saved;
+  return 'ru';
+}
+
+function getT() {
+  return TRANSLATIONS[state.lang] || TRANSLATIONS.ru;
+}
+
+function resolvePath(obj, path) {
+  return path.split('.').reduce((acc, key) => (acc ? acc[key] : undefined), obj);
+}
+
+function renderStaticI18n() {
+  const t = getT();
+  document.documentElement.lang = state.lang;
+  document.title = t.meta.title;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', t.meta.description);
+
+  document.querySelectorAll('[data-brand-name]').forEach((el) => {
+    el.textContent = SITE_CONFIG.brandName;
+  });
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const val = resolvePath(t, el.dataset.i18n);
+    if (typeof val === 'string') el.textContent = val;
+  });
+
+  document.querySelectorAll('[data-price]').forEach((el) => {
+    const key = el.dataset.price;
+    if (SITE_CONFIG.prices[key] !== undefined) {
+      el.textContent = formatMoney(SITE_CONFIG.prices[key], state.currency);
+    }
+  });
+
+  // Sync segmented switches
+  document.querySelectorAll('[data-lang]').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.lang === state.lang);
+  });
+  document.querySelectorAll('[data-currency]').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.currency === state.currency);
+  });
+
+  // Contacts & links
+  const primaryChannel = SITE_CONFIG.messengerOrderByLang[state.lang][0];
+  const heroDirectBtn = document.getElementById('heroDirectMessengerBtn');
+  if (heroDirectBtn) {
+    heroDirectBtn.href = buildMessengerLink(primaryChannel, t.quiz.msgHeader);
+    heroDirectBtn.target = '_blank';
+    heroDirectBtn.rel = 'noopener noreferrer';
+  }
+
+  const telHref = `tel:+${SITE_CONFIG.phoneRaw}`;
+  const directPhone = document.getElementById('directPhoneLink');
+  if (directPhone) {
+    directPhone.textContent = SITE_CONFIG.phoneDisplay;
+    directPhone.href = telHref;
+  }
+  const directInsta = document.getElementById('directInstaLink');
+  if (directInsta) {
+    directInsta.textContent = SITE_CONFIG.instagramHandle;
+    directInsta.href = SITE_CONFIG.instagramUrl;
+  }
+  const footerPhone = document.getElementById('footerPhone');
+  if (footerPhone) {
+    footerPhone.textContent = SITE_CONFIG.phoneDisplay;
+    footerPhone.href = telHref;
+  }
+  const footerInsta = document.getElementById('footerInstagram');
+  if (footerInsta) footerInsta.href = SITE_CONFIG.instagramUrl;
+  const footerMaps = document.getElementById('footerMaps');
+  if (footerMaps) footerMaps.href = SITE_CONFIG.googleMapsUrl;
+  const gMapsLink = document.getElementById('googleMapsLink');
+  if (gMapsLink) gMapsLink.href = SITE_CONFIG.googleMapsUrl;
+  const yearEl = document.getElementById('footerYear');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+}
+
+function renderHeroFunnels() {
+  const t = getT();
+  const container = document.getElementById('heroFunnels');
+  if (!container) return;
+
+  container.innerHTML = t.hero.funnels
+    .map(
+      (f) => `
+      <button type="button" class="funnel-card" data-jump-service="${f.id}">
+        <span class="funnel-num">${f.num}</span>
+        <span>
+          <span class="funnel-title">${f.title}</span>
+          <span class="funnel-sub">${f.sub}</span>
+        </span>
+      </button>
+    `
+    )
+    .join('');
+
+  container.querySelectorAll('[data-jump-service]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeService = btn.dataset.jumpService;
+      renderServices();
+      document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+}
+
+function renderStats() {
+  const t = getT();
+  const container = document.getElementById('statsGrid');
+  if (!container) return;
+
+  container.innerHTML = t.stats
+    .map(
+      (s) => `
+      <div class="stat-item">
+        <div class="stat-value">${s.value}</div>
+        <div class="stat-label">${s.label}</div>
+      </div>
+    `
+    )
+    .join('');
+}
+
+function renderServices() {
+  const t = getT();
+  const tabsEl = document.getElementById('serviceTabs');
+  if (!tabsEl) return;
+
+  tabsEl.innerHTML = t.services.tabs
+    .map(
+      (tab) => `
+      <button type="button" role="tab" aria-selected="${tab.id === state.activeService}" class="service-tab ${tab.id === state.activeService ? 'is-active' : ''}" data-service-tab="${tab.id}">
+        ${tab.label}
+      </button>
+    `
+    )
+    .join('');
+
+  tabsEl.querySelectorAll('[data-service-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeService = btn.dataset.serviceTab;
+      renderServices();
+    });
+  });
+
+  const item = t.services.items[state.activeService];
+  const img = document.getElementById('serviceImage');
+  if (img) {
+    img.src = SERVICE_IMAGES[state.activeService];
+    img.alt = item.imageAlt;
+  }
+
+  document.getElementById('serviceMetricLabel').textContent = item.metricLabel;
+  document.getElementById('serviceMetricValue').textContent = item.metricValue;
+  document.getElementById('serviceTag').textContent = item.tag;
+  document.getElementById('serviceTitle').textContent = item.title;
+  document.getElementById('serviceDesc').textContent = item.desc;
+
+  const formattedPriceNote = item.priceNote
+    .replace('{single}', formatMoney(SITE_CONFIG.prices.singleSession, state.currency))
+    .replace('{base}', formatMoney(SITE_CONFIG.prices.basePack5, state.currency))
+    .replace('{groupSingle}', formatMoney(SITE_CONFIG.prices.groupSingle, state.currency))
+    .replace('{groupPack}', formatMoney(SITE_CONFIG.prices.groupPack8, state.currency))
+    .replace('{hotel14}', formatMoney(SITE_CONFIG.prices.hotelSport14, state.currency))
+    .replace('{hotel28}', formatMoney(SITE_CONFIG.prices.hotelSport28, state.currency));
+
+  document.getElementById('servicePriceNote').textContent = formattedPriceNote;
+
+  document.getElementById('serviceBullets').innerHTML = item.bullets
+    .map((b) => `<li>${b}</li>`)
+    .join('');
+
+  const ctaBtn = document.getElementById('serviceCtaBtn');
+  ctaBtn.textContent = item.cta;
+  ctaBtn.onclick = () => jumpToQuizWithService(state.activeService);
+}
+
+function renderHotelDeep() {
+  const t = getT();
+  const timelineEl = document.getElementById('hotelTimeline');
+  if (timelineEl) {
+    timelineEl.innerHTML = t.hotelDeep.schedule
+      .map(
+        (slot, idx) => `
+        <button type="button" class="timeline-item ${idx === state.activeScheduleIdx ? 'is-active' : ''}" data-schedule-idx="${idx}">
+          <div class="timeline-top">
+            <span class="timeline-time">${slot.time}</span>
+            <span class="timeline-title">${slot.title}</span>
+          </div>
+          <p class="timeline-detail">${slot.detail}</p>
+        </button>
+      `
+      )
+      .join('');
+
+    timelineEl.querySelectorAll('[data-schedule-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeScheduleIdx = Number(btn.dataset.scheduleIdx);
+        renderHotelDeep();
+      });
+    });
+  }
+
+  const pillarsEl = document.getElementById('hotelPillars');
+  if (pillarsEl) {
+    pillarsEl.innerHTML = t.hotelDeep.pillars
+      .map(
+        (p) => `
+        <div class="pillar-card">
+          <span class="pillar-badge">${p.badge}</span>
+          <h4>${p.title}</h4>
+          <p>${p.text}</p>
+        </div>
+      `
+      )
+      .join('');
+  }
+}
+
+function renderMethod() {
+  const t = getT();
+  document.getElementById('methodDoList').innerHTML = t.method.doList
+    .map((x) => `<li>${x}</li>`)
+    .join('');
+  document.getElementById('methodDontList').innerHTML = t.method.dontList
+    .map((x) => `<li>${x}</li>`)
+    .join('');
+}
+
+function renderPricing() {
+  const t = getT();
+  const grid = document.getElementById('pricingGrid');
+  if (!grid) return;
+
+  grid.innerHTML = t.pricing.cards
+    .map((card) => {
+      const rsd = SITE_CONFIG.prices[card.priceKey];
+      const mainMoney = formatMoney(rsd, state.currency);
+      const secMoney = formatSecondaryMoney(rsd, state.currency);
+      const extraHtml = card.extraNoteKey
+        ? `<div class="price-extra">${card.extraNotePrefix} ${formatMoney(SITE_CONFIG.prices[card.extraNoteKey], state.currency)}${card.extraNoteSuffix || ''}</div>`
+        : '';
+
+      return `
+        <article class="price-card ${card.featured ? 'is-featured' : ''}">
+          ${card.featured ? `<span class="price-badge">${t.pricing.popularBadge}</span>` : ''}
+          <h3>${card.name}</h3>
+          <p class="price-subtitle">${card.subtitle}</p>
+          <div class="price-amount-block">
+            <div class="price-main">${mainMoney}</div>
+            <div class="price-meta">
+              <span>${secMoney}</span>
+              <span>${card.unit}</span>
+            </div>
+            ${extraHtml}
+          </div>
+          <ul class="price-features">
+            ${card.features.map((f) => `<li>${f}</li>`).join('')}
+          </ul>
+          <button type="button" class="btn ${card.featured ? 'btn-primary' : 'btn-outline'}" data-price-cta="${card.quizService}">
+            ${card.cta}
+          </button>
+        </article>
+      `;
+    })
+    .join('');
+
+  grid.querySelectorAll('[data-price-cta]').forEach((btn) => {
+    btn.addEventListener('click', () => jumpToQuizWithService(btn.dataset.priceCta));
+  });
+}
+
+function renderCoverageAndReviews() {
+  const t = getT();
+  document.getElementById('zonesList').innerHTML = t.coverage.zones
+    .map(
+      (z) => `
+      <div class="zone-card">
+        <div class="zone-top">
+          <h3>${z.city}</h3>
+          <span class="zone-note">${z.note}</span>
+        </div>
+        <p>${z.areas}</p>
+      </div>
+    `
+    )
+    .join('');
+
+  document.getElementById('reviewsGrid').innerHTML = t.coverage.reviews
+    .map(
+      (r) => `
+      <article class="review-card">
+        <div>
+          <div class="review-stars">
+            <span aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="review-lang">${r.lang}</span>
+          </div>
+          <p class="review-text" style="margin-top: 12px;">«${r.text}»</p>
+        </div>
+        <div class="review-author">
+          <strong>${r.author}</strong>
+          <span>${r.dog}</span>
+        </div>
+      </article>
+    `
+    )
+    .join('');
+}
+
+function buildQuizSummaryText() {
+  const t = getT();
+  const f = t.quiz.msgFields;
+  const d = state.quizData;
+  const lines = [t.quiz.msgHeader];
+  if (d.service) lines.push(`• ${f.service}: ${d.service}`);
+  if (d.location) lines.push(`• ${f.location}: ${d.location}`);
+  if (d.dog) lines.push(`• ${f.dog}: ${d.dog}`);
+  if (d.tasks.length) lines.push(`• ${f.tasks}: ${d.tasks.join(', ')}`);
+  if (d.name) lines.push(`• ${f.name}: ${d.name}`);
+  if (d.note) lines.push(`• ${f.note}: ${d.note}`);
+  lines.push(`• ${f.lang}: ${state.lang.toUpperCase()}`);
+  return lines.join('\n');
+}
+
+function jumpToQuizWithService(serviceId) {
+  const t = getT();
+  const mapIdx = { mobile: 0, groups: 1, hotel: 2 };
+  const opt = t.quiz.steps[0].options[mapIdx[serviceId] ?? 0];
+  if (opt) {
+    state.quizData.service = opt.value;
+    state.quizStep = 1;
+    renderQuiz();
+  }
+  document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+function renderQuiz() {
+  const t = getT();
+  const stepIdx = state.quizStep;
+  const totalSteps = t.quiz.steps.length;
+  const step = t.quiz.steps[stepIdx];
+
+  document.getElementById('quizStepCounter').textContent = `${t.quiz.stepLabel} ${stepIdx + 1} ${t.quiz.ofLabel} ${totalSteps}`;
+  document.getElementById('quizProgressFill').style.width = `${((stepIdx + 1) / totalSteps) * 100}%`;
+
+  const body = document.getElementById('quizBody');
+  const backBtn = document.getElementById('quizBackBtn');
+  const nextBtn = document.getElementById('quizNextBtn');
+
+  backBtn.textContent = t.quiz.backBtn;
+  backBtn.hidden = stepIdx === 0;
+  backBtn.onclick = () => {
+    state.quizStep = Math.max(0, state.quizStep - 1);
+    renderQuiz();
+  };
+
+  if (stepIdx === 0 || stepIdx === 1) {
+    const field = stepIdx === 0 ? 'service' : 'location';
+    body.innerHTML = `
+      <h3 class="quiz-question">${step.question}</h3>
+      <div class="quiz-options">
+        ${step.options
+          .map(
+            (opt) => `
+            <button type="button" class="quiz-opt ${state.quizData[field] === opt.value ? 'is-selected' : ''}" data-quiz-opt="${encodeURIComponent(opt.value)}">
+              <strong>${opt.label}</strong>
+              <span>${opt.desc}</span>
+            </button>
+          `
+          )
+          .join('')}
+      </div>
+    `;
+
+    body.querySelectorAll('[data-quiz-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.quizData[field] = decodeURIComponent(btn.dataset.quizOpt);
+        state.quizStep = Math.min(totalSteps - 1, state.quizStep + 1);
+        renderQuiz();
+      });
+    });
+
+    nextBtn.hidden = false;
+    nextBtn.textContent = t.quiz.nextBtn;
+    nextBtn.onclick = () => {
+      if (!state.quizData[field]) {
+        state.quizData[field] = step.options[0].value;
+      }
+      state.quizStep = Math.min(totalSteps - 1, state.quizStep + 1);
+      renderQuiz();
+    };
+  } else if (stepIdx === 2) {
+    body.innerHTML = `
+      <h3 class="quiz-question">${step.question}</h3>
+      <input type="text" class="quiz-input" id="quizDogInput" placeholder="${step.breedPlaceholder}" value="${escapeHtml(state.quizData.dog)}" />
+      <div class="task-chips-label">${step.tasksLabel}</div>
+      <div class="task-chips">
+        ${step.tasks
+          .map(
+            (task) => `
+            <button type="button" class="task-chip ${state.quizData.tasks.includes(task) ? 'is-selected' : ''}" data-task-chip="${encodeURIComponent(task)}">
+              ${task}
+            </button>
+          `
+          )
+          .join('')}
+      </div>
+    `;
+
+    document.getElementById('quizDogInput').addEventListener('input', (e) => {
+      state.quizData.dog = e.target.value;
+    });
+
+    body.querySelectorAll('[data-task-chip]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = decodeURIComponent(btn.dataset.taskChip);
+        if (state.quizData.tasks.includes(val)) {
+          state.quizData.tasks = state.quizData.tasks.filter((x) => x !== val);
+        } else {
+          state.quizData.tasks = [...state.quizData.tasks, val];
+        }
+        renderQuiz();
+      });
+    });
+
+    nextBtn.hidden = false;
+    nextBtn.textContent = t.quiz.nextBtn;
+    nextBtn.onclick = () => {
+      state.quizStep = 3;
+      renderQuiz();
+    };
+  } else {
+    const channels = SITE_CONFIG.messengerOrderByLang[state.lang];
+    const msgText = buildQuizSummaryText();
+
+    body.innerHTML = `
+      <h3 class="quiz-question">${step.question}</h3>
+      <input type="text" class="quiz-input" id="quizNameInput" placeholder="${step.namePlaceholder}" value="${escapeHtml(state.quizData.name)}" />
+      <textarea class="quiz-textarea" id="quizNoteInput" rows="2" placeholder="${step.notePlaceholder}">${escapeHtml(state.quizData.note)}</textarea>
+      <div class="task-chips-label">${step.previewTitle}</div>
+      <div class="msg-preview" id="quizMsgPreview">${escapeHtml(msgText)}</div>
+      <div class="task-chips-label">${step.sendHint}</div>
+      <div class="messenger-grid" id="quizMessengerGrid">
+        ${channels
+          .map(
+            (ch) => `
+            <a class="msg-btn msg-btn-${ch}" data-msg-channel="${ch}" href="${buildMessengerLink(ch, msgText)}" target="_blank" rel="noopener noreferrer">
+              ${MESSENGER_LABELS[ch]}
+            </a>
+          `
+          )
+          .join('')}
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="copyQuizBtn">${step.copyBtn}</button>
+    `;
+
+    const refreshPreview = () => {
+      const updated = buildQuizSummaryText();
+      const preview = document.getElementById('quizMsgPreview');
+      if (preview) preview.textContent = updated;
+      body.querySelectorAll('[data-msg-channel]').forEach((a) => {
+        a.href = buildMessengerLink(a.dataset.msgChannel, updated);
+      });
+    };
+
+    document.getElementById('quizNameInput').addEventListener('input', (e) => {
+      state.quizData.name = e.target.value;
+      refreshPreview();
+    });
+    document.getElementById('quizNoteInput').addEventListener('input', (e) => {
+      state.quizData.note = e.target.value;
+      refreshPreview();
+    });
+
+    const copyBtn = document.getElementById('copyQuizBtn');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildQuizSummaryText());
+        copyBtn.textContent = step.copiedBtn;
+        setTimeout(() => {
+          copyBtn.textContent = step.copyBtn;
+        }, 2000);
+      } catch {
+        // fallback ignored
+      }
+    });
+
+    nextBtn.hidden = false;
+    nextBtn.textContent = t.quiz.resetBtn;
+    nextBtn.onclick = () => {
+      state.quizStep = 0;
+      state.quizData = { service: '', location: '', dog: '', tasks: [], name: '', note: '' };
+      renderQuiz();
+    };
+  }
+}
+
+function renderFaq() {
+  const t = getT();
+  const list = document.getElementById('faqList');
+  if (!list) return;
+
+  list.innerHTML = t.faq.items
+    .map(
+      (item, idx) => `
+      <div class="faq-item ${idx === state.openFaqIdx ? 'is-open' : ''}">
+        <button type="button" class="faq-trigger" aria-expanded="${idx === state.openFaqIdx}" data-faq-idx="${idx}">
+          <span>${item.q}</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
+        </button>
+        ${idx === state.openFaqIdx ? `<p class="faq-answer">${item.a}</p>` : ''}
+      </div>
+    `
+    )
+    .join('');
+
+  list.querySelectorAll('[data-faq-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.faqIdx);
+      state.openFaqIdx = state.openFaqIdx === idx ? -1 : idx;
+      renderFaq();
+    });
+  });
+}
+
+function renderMessengerBars() {
+  const t = getT();
+  const channels = SITE_CONFIG.messengerOrderByLang[state.lang];
+  const defaultMsg = t.quiz.msgHeader;
+
+  const floatingBar = document.getElementById('floatingBar');
+  if (floatingBar) {
+    floatingBar.innerHTML = `
+      <span class="floating-label">${t.floatingBar.label}</span>
+      ${channels
+        .map(
+          (ch) => `
+          <a class="floating-chip msg-btn-${ch}" href="${buildMessengerLink(ch, defaultMsg)}" target="_blank" rel="noopener noreferrer">
+            ${MESSENGER_LABELS[ch]}
+          </a>
+        `
+        )
+        .join('')}
+    `;
+  }
+
+  const footerMessengers = document.getElementById('footerMessengers');
+  if (footerMessengers) {
+    footerMessengers.innerHTML = channels
+      .map(
+        (ch) => `
+        <a href="${buildMessengerLink(ch, defaultMsg)}" target="_blank" rel="noopener noreferrer">${MESSENGER_LABELS[ch]}</a>
+      `
+      )
+      .join('');
+  }
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderAll() {
+  renderStaticI18n();
+  renderHeroFunnels();
+  renderStats();
+  renderServices();
+  renderHotelDeep();
+  renderMethod();
+  renderPricing();
+  renderCoverageAndReviews();
+  renderQuiz();
+  renderFaq();
+  renderMessengerBars();
+}
+
+function bindGlobalControls() {
+  document.querySelectorAll('[data-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.lang;
+      if (!TRANSLATIONS[lang]) return;
+      state.lang = lang;
+      localStorage.setItem('terrak9_lang', lang);
+      // Reset translated quiz selections so preview text matches active language
+      state.quizData.service = '';
+      state.quizData.location = '';
+      state.quizData.tasks = [];
+      state.quizStep = 0;
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll('[data-currency]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.currency = btn.dataset.currency;
+      localStorage.setItem('terrak9_currency', state.currency);
+      renderAll();
+    });
+  });
+
+  const menuToggle = document.getElementById('mobileMenuToggle');
+  const drawer = document.getElementById('mobileDrawer');
+  if (menuToggle && drawer) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = !drawer.hidden;
+      drawer.hidden = isOpen;
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        drawer.hidden = true;
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+}
+
+function initScrollReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+  );
+  els.forEach((el) => io.observe(el));
+}
+
+renderAll();
+bindGlobalControls();
+initScrollReveal();
