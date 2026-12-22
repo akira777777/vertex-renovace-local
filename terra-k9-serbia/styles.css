@@ -42,7 +42,6 @@ body {
   padding-bottom: 68px;
 }
 
-/* Tactile print-paper subtle grain */
 .paper-grain {
   position: fixed;
   inset: 0;
@@ -91,7 +90,7 @@ button, input, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
   min-height: 74px;
 }
 
@@ -101,8 +100,8 @@ button, input, textarea {
   gap: 10px;
   color: var(--ink-forest);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  font-size: 0.95rem;
+  letter-spacing: 0.07em;
+  font-size: 0.92rem;
   white-space: nowrap;
 }
 
@@ -115,15 +114,15 @@ button, input, textarea {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .main-nav a {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--ink-muted);
   transition: color 0.2s ease;
-  position: relative;
+  white-space: nowrap;
 }
 
 .main-nav a:hover {
@@ -133,7 +132,7 @@ button, input, textarea {
 .header-controls {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .segmented {
@@ -187,7 +186,6 @@ button, input, textarea {
   width: 18px;
   height: 1.5px;
   background: var(--ink-forest);
-  transition: transform 0.2s ease;
 }
 
 .mobile-drawer {
@@ -292,7 +290,7 @@ button, input, textarea {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.04fr 0.96fr;
+  grid-template-columns: 1.06fr 0.94fr;
   gap: 44px;
   align-items: center;
 }
@@ -302,8 +300,8 @@ button, input, textarea {
   align-items: center;
   gap: 9px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.03em;
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
   color: var(--ink-forest);
   background: var(--bg-sand);
   border: 1px solid var(--line);
@@ -324,8 +322,8 @@ button, input, textarea {
 .hero-title {
   margin: 0 0 20px;
   font-family: var(--font-display);
-  font-size: clamp(2.85rem, 5.2vw, 4.7rem);
-  line-height: 0.98;
+  font-size: clamp(2.65rem, 4.9vw, 4.45rem);
+  line-height: 0.99;
   font-weight: 600;
   color: var(--ink-forest);
   letter-spacing: -0.015em;
@@ -340,9 +338,9 @@ button, input, textarea {
 
 .hero-subtitle {
   margin: 0 0 30px;
-  font-size: 1.04rem;
+  font-size: 1.02rem;
   color: var(--ink-muted);
-  max-width: 560px;
+  max-width: 575px;
 }
 
 .hero-actions {
@@ -440,7 +438,6 @@ button, input, textarea {
   color: var(--ink-muted);
 }
 
-/* 3 Hero Funnel Cards */
 .hero-funnels {
   margin-top: 38px;
   display: grid;
@@ -529,6 +526,71 @@ button, input, textarea {
   line-height: 1.45;
 }
 
+/* ---------------- ABOUT INSTRUCTOR ---------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.about-lead {
+  font-size: 1.06rem;
+  font-weight: 500;
+  color: var(--ink-forest);
+  margin: 0 0 16px;
+}
+
+.about-story {
+  margin: 0 0 26px;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.credentials-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.credential-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.credential-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-terra);
+  margin-bottom: 6px;
+}
+
+.credential-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  line-height: 1.15;
+  color: var(--ink-forest);
+}
+
+.credential-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
 /* ---------------- SECTIONS ---------------- */
 .section {
   padding: 84px 0;
@@ -547,7 +609,7 @@ button, input, textarea {
 
 .section-head {
   max-width: 720px;
-  margin-bottom: 42px;
+  margin-bottom: 40px;
 }
 
 .section-head-split {
@@ -742,6 +804,98 @@ button, input, textarea {
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
+}
+
+/* ---------------- INSTAGRAM SHOWCASE ---------------- */
+.insta-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.insta-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.insta-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.insta-card-head {
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.insta-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-terra);
+  margin-bottom: 6px;
+}
+
+.insta-card-title {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.38;
+  font-weight: 600;
+  color: var(--ink-forest);
+}
+
+.insta-embed-wrap {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.insta-embed-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.insta-card-foot {
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-paper);
+}
+
+.insta-card-foot a {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent-terra);
+}
+
+.insta-card-foot a:hover {
+  text-decoration: underline;
+}
+
+.insta-handle-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
 }
 
 /* ---------------- MINI-HOTEL DARK SECTION ---------------- */
@@ -1310,6 +1464,10 @@ button, input, textarea {
   color: var(--ink-forest);
 }
 
+.direct-value:hover {
+  color: var(--accent-terra);
+}
+
 .quiz-card {
   background: var(--bg-card);
   border: 1px solid var(--line);
@@ -1455,7 +1613,7 @@ button, input, textarea {
 
 .messenger-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 10px;
   margin-bottom: 12px;
 }
@@ -1481,6 +1639,7 @@ button, input, textarea {
 }
 
 .msg-btn-telegram { background: #229ED9; }
+.msg-btn-instagram { background: linear-gradient(135deg, #D62976 0%, #C13584 55%, #833AB4 100%); }
 .msg-btn-whatsapp { background: #20A354; }
 .msg-btn-viber { background: #7360F2; }
 
@@ -1642,31 +1801,31 @@ button, input, textarea {
 /* ---------------- FLOATING QUICK MESSENGER BAR ---------------- */
 .floating-bar {
   position: fixed;
-  right: 20px;
-  bottom: 18px;
+  right: 18px;
+  bottom: 16px;
   z-index: 90;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px 8px 16px;
+  gap: 7px;
+  padding: 7px 9px 7px 14px;
   border-radius: 999px;
   background: rgba(23, 37, 29, 0.94);
   backdrop-filter: blur(12px);
   color: var(--bg-paper);
   border: 1px solid rgba(246, 243, 236, 0.16);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
 }
 
 .floating-label {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: rgba(246, 243, 236, 0.78);
-  margin-right: 4px;
+  margin-right: 2px;
 }
 
 .floating-chip {
-  padding: 7px 12px;
+  padding: 6px 12px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: #fff;
   transition: transform 0.15s ease;
@@ -1700,15 +1859,17 @@ button, input, textarea {
 }
 
 /* ---------------- RESPONSIVE ---------------- */
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
   .main-nav { display: none; }
   .header-cta { display: none; }
   .mobile-menu-toggle { display: inline-flex; }
   .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+  .insta-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 900px) {
   .hero-grid,
+  .about-grid,
   .service-panel,
   .hotel-layout,
   .method-grid,
@@ -1726,7 +1887,8 @@ button, input, textarea {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .reviews-grid {
+  .reviews-grid,
+  .insta-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1753,8 +1915,7 @@ button, input, textarea {
   }
 
   .pricing-grid,
-  .quiz-options,
-  .messenger-grid {
+  .quiz-options {
     grid-template-columns: 1fr;
   }
 
@@ -1770,6 +1931,10 @@ button, input, textarea {
 
   .timeline-detail {
     margin-left: 0;
+  }
+
+  .insta-embed-wrap {
+    height: 430px;
   }
 
   .floating-bar {

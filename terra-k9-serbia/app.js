@@ -1,4 +1,10 @@
-import { SITE_CONFIG, formatMoney, formatSecondaryMoney, buildMessengerLink } from './config.js';
+import {
+  SITE_CONFIG,
+  getActiveMessengers,
+  formatMoney,
+  formatSecondaryMoney,
+  buildMessengerLink,
+} from './config.js';
 import { TRANSLATIONS } from './i18n.js';
 
 const SERVICE_IMAGES = {
@@ -8,7 +14,15 @@ const SERVICE_IMAGES = {
 };
 
 const MESSENGER_LABELS = {
+  telegram: 'Telegram @Leonic66',
+  instagram: 'Instagram',
+  whatsapp: 'WhatsApp',
+  viber: 'Viber',
+};
+
+const MESSENGER_SHORT = {
   telegram: 'Telegram',
+  instagram: 'Instagram',
   whatsapp: 'WhatsApp',
   viber: 'Viber',
 };
@@ -17,6 +31,7 @@ const state = {
   lang: detectInitialLang(),
   currency: localStorage.getItem('terrak9_currency') || 'RSD',
   activeService: 'mobile',
+  activeInstaFilter: 'all',
   activeScheduleIdx: 0,
   quizStep: 0,
   quizData: {
@@ -70,7 +85,6 @@ function renderStaticI18n() {
     }
   });
 
-  // Sync segmented switches
   document.querySelectorAll('[data-lang]').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.lang === state.lang);
   });
@@ -78,39 +92,72 @@ function renderStaticI18n() {
     btn.classList.toggle('is-active', btn.dataset.currency === state.currency);
   });
 
-  // Contacts & links
-  const primaryChannel = SITE_CONFIG.messengerOrderByLang[state.lang][0];
+  const primaryChannel = getActiveMessengers(state.lang)[0];
   const heroDirectBtn = document.getElementById('heroDirectMessengerBtn');
   if (heroDirectBtn) {
     heroDirectBtn.href = buildMessengerLink(primaryChannel, t.quiz.msgHeader);
-    heroDirectBtn.target = '_blank';
-    heroDirectBtn.rel = 'noopener noreferrer';
   }
 
-  const telHref = `tel:+${SITE_CONFIG.phoneRaw}`;
-  const directPhone = document.getElementById('directPhoneLink');
-  if (directPhone) {
-    directPhone.textContent = SITE_CONFIG.phoneDisplay;
-    directPhone.href = telHref;
-  }
-  const directInsta = document.getElementById('directInstaLink');
-  if (directInsta) {
-    directInsta.textContent = SITE_CONFIG.instagramHandle;
-    directInsta.href = SITE_CONFIG.instagramUrl;
-  }
-  const footerPhone = document.getElementById('footerPhone');
-  if (footerPhone) {
-    footerPhone.textContent = SITE_CONFIG.phoneDisplay;
-    footerPhone.href = telHref;
-  }
-  const footerInsta = document.getElementById('footerInstagram');
-  if (footerInsta) footerInsta.href = SITE_CONFIG.instagramUrl;
-  const footerMaps = document.getElementById('footerMaps');
-  if (footerMaps) footerMaps.href = SITE_CONFIG.googleMapsUrl;
-  const gMapsLink = document.getElementById('googleMapsLink');
-  if (gMapsLink) gMapsLink.href = SITE_CONFIG.googleMapsUrl;
+  const aboutInsta = document.getElementById('aboutInstaBtn');
+  if (aboutInsta) aboutInsta.href = SITE_CONFIG.instagramUrl;
+  const aboutTg = document.getElementById('aboutTgBtn');
+  if (aboutTg) aboutTg.href = buildMessengerLink('telegram', t.quiz.msgHeader);
+  const instaFollow = document.getElementById('instaSectionFollowBtn');
+  if (instaFollow) instaFollow.href = SITE_CONFIG.instagramUrl;
+  const instaFb = document.getElementById('instaSectionFbBtn');
+  if (instaFb) instaFb.href = SITE_CONFIG.facebookGroupUrl;
+  const reviewsLink = document.getElementById('reviewsSocialLink');
+  if (reviewsLink) reviewsLink.href = SITE_CONFIG.instagramUrl;
+
   const yearEl = document.getElementById('footerYear');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  renderDirectContacts();
+}
+
+function renderDirectContacts() {
+  const hasPhone = Boolean(SITE_CONFIG.phoneRaw && SITE_CONFIG.phoneDisplay);
+  const card = document.getElementById('directContactsCard');
+  if (card) {
+    const rows = [
+      `<div class="direct-row">
+        <span class="mono-label">Telegram</span>
+        <a href="${buildMessengerLink('telegram', getT().quiz.msgHeader)}" class="direct-value" target="_blank" rel="noopener noreferrer">@${SITE_CONFIG.telegramUsername}</a>
+      </div>`,
+      `<div class="direct-row">
+        <span class="mono-label">Instagram</span>
+        <a href="${SITE_CONFIG.instagramUrl}" class="direct-value" target="_blank" rel="noopener noreferrer">${SITE_CONFIG.instagramHandle}</a>
+      </div>`,
+    ];
+    if (hasPhone) {
+      rows.push(`<div class="direct-row">
+        <span class="mono-label">Phone / Viber / WhatsApp</span>
+        <a href="tel:+${SITE_CONFIG.phoneRaw}" class="direct-value">${SITE_CONFIG.phoneDisplay}</a>
+      </div>`);
+    }
+    rows.push(`<div class="direct-row">
+      <span class="mono-label">Facebook</span>
+      <a href="${SITE_CONFIG.facebookGroupUrl}" class="direct-value" target="_blank" rel="noopener noreferrer">Facebook Group →</a>
+    </div>`);
+    rows.push(`<div class="direct-row">
+      <span class="mono-label">Languages</span>
+      <span class="direct-value">Русский · Srpski · English</span>
+    </div>`);
+    card.innerHTML = rows.join('');
+  }
+
+  const footerList = document.getElementById('footerContactList');
+  if (footerList) {
+    const items = [
+      `<li><a href="${buildMessengerLink('telegram', getT().quiz.msgHeader)}" target="_blank" rel="noopener noreferrer">Telegram: @${SITE_CONFIG.telegramUsername}</a></li>`,
+      `<li><a href="${SITE_CONFIG.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram: ${SITE_CONFIG.instagramHandle}</a></li>`,
+      `<li><a href="${SITE_CONFIG.facebookGroupUrl}" target="_blank" rel="noopener noreferrer">Facebook Group</a></li>`,
+    ];
+    if (hasPhone) {
+      items.unshift(`<li><a href="tel:+${SITE_CONFIG.phoneRaw}">${SITE_CONFIG.phoneDisplay}</a></li>`);
+    }
+    footerList.innerHTML = items.join('');
+  }
 }
 
 function renderHeroFunnels() {
@@ -153,6 +200,24 @@ function renderStats() {
         <div class="stat-value">${s.value}</div>
         <div class="stat-label">${s.label}</div>
       </div>
+    `
+    )
+    .join('');
+}
+
+function renderAbout() {
+  const t = getT();
+  const stack = document.getElementById('credentialsStack');
+  if (!stack) return;
+
+  stack.innerHTML = t.about.credentials
+    .map(
+      (c) => `
+      <article class="credential-card">
+        <span class="credential-tag">${c.tag}</span>
+        <h3>${c.title}</h3>
+        <p>${c.text}</p>
+      </article>
     `
     )
     .join('');
@@ -210,6 +275,62 @@ function renderServices() {
   const ctaBtn = document.getElementById('serviceCtaBtn');
   ctaBtn.textContent = item.cta;
   ctaBtn.onclick = () => jumpToQuizWithService(state.activeService);
+}
+
+function renderInstagram() {
+  const t = getT();
+  const filtersEl = document.getElementById('instaFilters');
+  const gridEl = document.getElementById('instaGrid');
+  if (!filtersEl || !gridEl) return;
+
+  filtersEl.innerHTML = t.instagram.filters
+    .map(
+      (f) => `
+      <button type="button" role="tab" aria-selected="${f.id === state.activeInstaFilter}" class="service-tab ${f.id === state.activeInstaFilter ? 'is-active' : ''}" data-insta-filter="${f.id}">
+        ${f.label}
+      </button>
+    `
+    )
+    .join('');
+
+  filtersEl.querySelectorAll('[data-insta-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeInstaFilter = btn.dataset.instaFilter;
+      renderInstagram();
+    });
+  });
+
+  const posts =
+    state.activeInstaFilter === 'all'
+      ? SITE_CONFIG.instagramPosts
+      : SITE_CONFIG.instagramPosts.filter((p) => p.category === state.activeInstaFilter);
+
+  gridEl.innerHTML = posts
+    .map(
+      (post) => `
+      <article class="insta-card">
+        <div class="insta-card-head">
+          <span class="insta-tag">${post.tag[state.lang] || post.tag.ru}</span>
+          <h3 class="insta-card-title">${post.title[state.lang] || post.title.ru}</h3>
+        </div>
+        <div class="insta-embed-wrap">
+          <iframe
+            src="${post.embedUrl}"
+            title="${escapeHtml(post.title[state.lang] || post.title.ru)}"
+            loading="lazy"
+            allowtransparency="true"
+            allowfullscreen="true"
+            scrolling="no"
+          ></iframe>
+        </div>
+        <div class="insta-card-foot">
+          <span class="insta-handle-chip">${SITE_CONFIG.instagramHandle}</span>
+          <a href="${post.url}" target="_blank" rel="noopener noreferrer">${t.instagram.openPost}</a>
+        </div>
+      </article>
+    `
+    )
+    .join('');
 }
 
 function renderHotelDeep() {
@@ -467,7 +588,7 @@ function renderQuiz() {
       renderQuiz();
     };
   } else {
-    const channels = SITE_CONFIG.messengerOrderByLang[state.lang];
+    const channels = getActiveMessengers(state.lang);
     const msgText = buildQuizSummaryText();
 
     body.innerHTML = `
@@ -562,7 +683,7 @@ function renderFaq() {
 
 function renderMessengerBars() {
   const t = getT();
-  const channels = SITE_CONFIG.messengerOrderByLang[state.lang];
+  const channels = getActiveMessengers(state.lang);
   const defaultMsg = t.quiz.msgHeader;
 
   const floatingBar = document.getElementById('floatingBar');
@@ -573,7 +694,7 @@ function renderMessengerBars() {
         .map(
           (ch) => `
           <a class="floating-chip msg-btn-${ch}" href="${buildMessengerLink(ch, defaultMsg)}" target="_blank" rel="noopener noreferrer">
-            ${MESSENGER_LABELS[ch]}
+            ${MESSENGER_SHORT[ch]}
           </a>
         `
         )
@@ -586,7 +707,7 @@ function renderMessengerBars() {
     footerMessengers.innerHTML = channels
       .map(
         (ch) => `
-        <a href="${buildMessengerLink(ch, defaultMsg)}" target="_blank" rel="noopener noreferrer">${MESSENGER_LABELS[ch]}</a>
+        <a href="${buildMessengerLink(ch, defaultMsg)}" target="_blank" rel="noopener noreferrer">${MESSENGER_SHORT[ch]}</a>
       `
       )
       .join('');
@@ -605,7 +726,9 @@ function renderAll() {
   renderStaticI18n();
   renderHeroFunnels();
   renderStats();
+  renderAbout();
   renderServices();
+  renderInstagram();
   renderHotelDeep();
   renderMethod();
   renderPricing();
@@ -622,7 +745,6 @@ function bindGlobalControls() {
       if (!TRANSLATIONS[lang]) return;
       state.lang = lang;
       localStorage.setItem('terrak9_lang', lang);
-      // Reset translated quiz selections so preview text matches active language
       state.quizData.service = '';
       state.quizData.location = '';
       state.quizData.tasks = [];
