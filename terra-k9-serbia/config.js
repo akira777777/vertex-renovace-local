@@ -7,6 +7,14 @@
 export const SITE_CONFIG = {
   brandName: 'LEONID VAKALOV',
   brandShort: 'LV · K9',
+  siteUrl: 'https://leonid-vakalov.vercel.app',
+
+  // Аналитика (вставьте ID, чтобы автоматически включить трекинг Lead / Contact для Meta Ads и GA4)
+  analytics: {
+    metaPixelId: '',      // например: '123456789012345'
+    ga4MeasurementId: '', // например: 'G-XXXXXXXXXX'
+  },
+
   // Реальные контакты
   telegramUsername: 'Leonic66',
   telegramGroupHandle: '@montedog',
@@ -14,9 +22,10 @@ export const SITE_CONFIG = {
   instagramHandle: '@vakalovleonid',
   instagramUrl: 'https://www.instagram.com/vakalovleonid/',
   facebookGroupUrl: 'https://m.facebook.com/groups/1815558478721666/?ref=share',
-  googleMapsUrl: 'https://maps.google.com/?q=Belgrade+Novi+Sad+Serbia',
+  googleMapsUrl: '', // Вставьте ссылку на реальную карточку Google Business Profile
 
-  // Оставьте пустым, пока не добавите реальный номер — тогда на сайте не будет фейкового номера
+  // Вставьте реальный сербский номер (например: phoneDisplay: '+381 60 123 45 67', phoneRaw: '381601234567'),
+  // и кнопки Viber + WhatsApp автоматически включатся на всех трёх языках
   phoneDisplay: '',
   phoneRaw: '',
 
@@ -39,7 +48,7 @@ export const SITE_CONFIG = {
       id: 'DeoR5bniHsL',
       type: 'p',
       category: 'sport',
-      image: './assets/real/plyusha-frisbee-enhanced.jpg',
+      image: '/assets/real/plyusha-frisbee-enhanced.jpg',
       date: { ru: 'Пост · Окт 2026', sr: 'Objava · Okt 2026', en: 'Post · Oct 2026' },
       url: 'https://www.instagram.com/vakalovleonid/p/DeoR5bniHsL/',
       tag: { ru: 'Дог-фризби · Открытый парк', sr: 'Dog frizbi · Otvoreni park', en: 'Disc Dog · Open Park' },
@@ -59,7 +68,7 @@ export const SITE_CONFIG = {
       id: 'Cxt-ZP0qEN6',
       type: 'p',
       category: 'method',
-      image: './assets/real/leonid-tug-doberman.jpg',
+      image: '/assets/real/leonid-tug-doberman.jpg',
       date: { ru: 'Закреплено · 181 лайк', sr: 'Zakačeno · 181 lajk', en: 'Pinned · 181 likes' },
       url: 'https://www.instagram.com/vakalovleonid/p/Cxt-ZP0qEN6/',
       tag: { ru: 'Инструктор · FCI / UKU', sr: 'Instruktor · FCI / UKU', en: 'Instructor · FCI / UKU' },
@@ -79,7 +88,7 @@ export const SITE_CONFIG = {
       id: 'Cx8dYmdK2x2',
       type: 'p',
       category: 'method',
-      image: './assets/real/fast-track-drug.jpg',
+      image: '/assets/real/fast-track-drug.jpg',
       date: { ru: 'Закреплено · Журнал «ДРУГ»', sr: 'Zakačeno · Časopis DRUG', en: 'Pinned · DRUG Magazine' },
       url: 'https://www.instagram.com/vakalovleonid/p/Cx8dYmdK2x2/',
       tag: { ru: 'Авторский спорт', sr: 'Autorski sport', en: 'Sport Founder' },
@@ -99,7 +108,7 @@ export const SITE_CONFIG = {
       id: 'Df4KRrLiDN1',
       type: 'p',
       category: 'method',
-      image: './assets/real/shepherd-park.jpg',
+      image: '/assets/real/shepherd-park.jpg',
       date: { ru: 'Пост · Ноя 2026', sr: 'Objava · Nov 2026', en: 'Post · Nov 2026' },
       url: 'https://www.instagram.com/vakalovleonid/p/Df4KRrLiDN1/',
       tag: { ru: 'Порода и контакт', sr: 'Rasa i kontakt', en: 'Breed & Bond' },
@@ -119,7 +128,7 @@ export const SITE_CONFIG = {
       id: 'DeOn8Ujiwsz',
       type: 'reel',
       category: 'sport',
-      image: './assets/real/leonid-doberman.jpg',
+      image: '/assets/real/leonid-doberman.jpg',
       date: { ru: 'Reel · Окт 2026', sr: 'Reel · Okt 2026', en: 'Reel · Oct 2026' },
       url: 'https://www.instagram.com/vakalovleonid/reel/DeOn8Ujiwsz/',
       tag: { ru: 'Комплексная работа · ВНД', sr: 'Kompleksan rad · VND', en: 'Focus & Drive · VND' },

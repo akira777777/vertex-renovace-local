@@ -8,9 +8,9 @@ import {
 import { TRANSLATIONS } from './i18n.js';
 
 const SERVICE_IMAGES = {
-  mobile: './assets/real/shepherd-park.jpg',
-  groups: './assets/real/plyusha-frisbee-enhanced.jpg',
-  hotel: './assets/mini-hotel.jpg',
+  mobile: '/assets/real/shepherd-park.jpg',
+  groups: '/assets/real/plyusha-frisbee-enhanced.jpg',
+  hotel: '/assets/mini-hotel.jpg',
 };
 
 const MESSENGER_LABELS = {
@@ -46,12 +46,71 @@ const state = {
 };
 
 function detectInitialLang() {
+  const path = window.location.pathname.toLowerCase();
+  if (path === '/sr' || path.startsWith('/sr/')) return 'sr';
+  if (path === '/en' || path.startsWith('/en/')) return 'en';
   const params = new URLSearchParams(window.location.search);
   const urlLang = params.get('lang');
   if (urlLang && TRANSLATIONS[urlLang]) return urlLang;
   const saved = localStorage.getItem('terrak9_lang');
   if (saved && TRANSLATIONS[saved]) return saved;
   return 'ru';
+}
+
+function initAnalytics() {
+  const { metaPixelId, ga4MeasurementId } = SITE_CONFIG.analytics || {};
+  if (metaPixelId && !window.fbq) {
+    !(function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = '2.0';
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = true;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', metaPixelId);
+    window.fbq('track', 'PageView');
+  }
+  if (ga4MeasurementId && !window.gtag) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4MeasurementId)}`;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', ga4MeasurementId);
+  }
+}
+
+function trackEvent(eventName, params = {}) {
+  const payload = { lang: state.lang, ...params };
+  if (typeof window.fbq === 'function') {
+    const fbMap = {
+      quiz_complete: 'Lead',
+      messenger_click: 'Contact',
+      select_service: 'ViewContent',
+    };
+    const fbEvent = fbMap[eventName];
+    if (fbEvent) {
+      window.fbq('track', fbEvent, payload);
+    } else {
+      window.fbq('trackCustom', eventName, payload);
+    }
+  }
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', eventName, payload);
+  }
 }
 
 function getT() {
@@ -493,6 +552,7 @@ function buildQuizSummaryText() {
 }
 
 function jumpToQuizWithService(serviceId) {
+  trackEvent('select_service', { service: serviceId });
   const t = getT();
   const mapIdx = { mobile: 0, groups: 1, hotel: 2 };
   const opt = t.quiz.steps[0].options[mapIdx[serviceId] ?? 0];
@@ -642,8 +702,22 @@ function renderQuiz() {
       refreshPreview();
     });
 
+    body.querySelectorAll('[data-msg-channel]').forEach((a) => {
+      a.addEventListener('click', () => {
+        trackEvent('quiz_complete', {
+          channel: a.dataset.msgChannel,
+          service: state.quizData.service || 'unspecified',
+          location: state.quizData.location || 'unspecified',
+        });
+      });
+    });
+
     const copyBtn = document.getElementById('copyQuizBtn');
     copyBtn.addEventListener('click', async () => {
+      trackEvent('quiz_complete', {
+        channel: 'clipboard',
+        service: state.quizData.service || 'unspecified',
+      });
       try {
         await navigator.clipboard.writeText(buildQuizSummaryText());
         copyBtn.textContent = step.copiedBtn;
@@ -757,12 +831,26 @@ function bindGlobalControls() {
       if (!TRANSLATIONS[lang]) return;
       state.lang = lang;
       localStorage.setItem('terrak9_lang', lang);
+      const targetPath = lang === 'ru' ? '/' : `/${lang}/`;
+      if (window.location.pathname !== targetPath && window.history?.replaceState) {
+        window.history.replaceState(null, '', targetPath + window.location.hash);
+      }
       state.quizData.service = '';
       state.quizData.location = '';
       state.quizData.tasks = [];
       state.quizStep = 0;
       renderAll();
     });
+  });
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (href.includes('t.me/')) trackEvent('messenger_click', { channel: 'telegram' });
+    else if (href.includes('wa.me/')) trackEvent('messenger_click', { channel: 'whatsapp' });
+    else if (href.startsWith('viber://')) trackEvent('messenger_click', { channel: 'viber' });
+    else if (href.includes('instagram.com/')) trackEvent('messenger_click', { channel: 'instagram' });
   });
 
   document.querySelectorAll('[data-currency]').forEach((btn) => {
@@ -811,6 +899,7 @@ function initScrollReveal() {
   els.forEach((el) => io.observe(el));
 }
 
+initAnalytics();
 renderAll();
 bindGlobalControls();
 initScrollReveal();
