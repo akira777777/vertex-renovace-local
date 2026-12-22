@@ -30,9 +30,9 @@ export const TRANSLATIONS = {
       badgeLimit: 'Белград & Нови-Сад',
       imageCaption: 'Открытый парк и живая городская среда · Практическая и спортивная кинология',
       funnels: [
-        { id: 'mobile', num: '01', title: 'Выездной тренер', sub: 'Белград & Нови-Сад · 3 000 RSD' },
-        { id: 'groups', num: '02', title: 'Группы спортивного совершенствования', sub: 'BH · Академ. трек · Эстафета · Фри-джилити' },
-        { id: 'hotel', num: '03', title: 'Мини-гостиница + спорт', sub: 'Камерное проживание + ежедневный тренинг' },
+        { id: 'mobile', num: '01', title: 'Послушание · Выездной тренер', sub: 'Основной старт · Белград & Нови-Сад · 3 000 RSD' },
+        { id: 'groups', num: '02', title: 'Группы спортивного совершенствования', sub: 'После курса послушания · BH · Трек · Эстафета · Фри-джилити' },
+        { id: 'hotel', num: '03', title: 'Мини-гостиница с дрессировкой', sub: 'Передержка + ежедневные занятия и видеоотчёты' },
       ],
     },
     stats: [
@@ -64,47 +64,47 @@ export const TRANSLATIONS = {
       ],
       items: {
         mobile: {
-          tag: 'Индивидуально · Белград & Нови-Сад',
-          title: 'Выездные индивидуальные занятия',
-          desc: 'Работаем в реальной среде — в вашем районе, на городских улицах и в открытом парке. Выстраиваем понятную систему сигналов, надёжный контакт и комфортную прогулку. Рекомендуемый формат старта — база из 5 занятий.',
+          tag: 'Основной старт · Индивидуально · Белград & Нови-Сад',
+          title: 'Послушание и комфортная жизнь с собакой',
+          desc: 'Сюда приходит большинство владельцев: спокойно гулять без рывков поводка, уверенно подзывать собаку и понимать друг друга в городе и дома. Работаем в вашем районе и ближайшем парке. Оптимальный старт — базовый курс из 5 занятий.',
           priceNote: '1 занятие — {single} · Базовый пакет (5 занятий) — {base}',
           bullets: [
-            'Провисший поводок, уверенный подзыв и выдержка при городских раздражителях',
-            'Грамотный старт со щенком, импринтинг среды (город, автомобиль, люди)',
-            'Постановка пищевой и игровой мотивации под характер и тип ВНД вашей собаки',
-            'Чёткое домашнее задание после каждой встречи и обратная связь в Telegram',
+            'Спокойная прогулка на провисшем поводке, надёжный подзыв и выдержка рядом с людьми и собаками',
+            'Грамотный старт со щенком: адаптация к городу, машине, режиму и правилам дома',
+            'Подбор понятной мотивации (лакомство и игра) под характер именно вашей собаки',
+            'Домашнее задание после каждой встречи, видеоразбор и поддержка в Telegram',
           ],
-          cta: 'Записаться на выезд',
+          cta: 'Записаться на послушание',
           imageAlt: 'Индивидуальная городская тренировка собаки на провисшем поводке',
           metricLabel: 'База · 5 занятий',
           metricValue: '15 000 RSD',
         },
         groups: {
-          tag: '«Разговорный клуб» · Мини-группы 4–6 собак в парке',
+          tag: 'После курса послушания · «Разговорный клуб» · 4–6 собак',
           title: 'Группы спортивного совершенствования',
-          desc: 'Группа спортивного совершенствования позволяет сохранять и улучшать навыки, полученные на индивидуальных занятиях, в спортивно-игровом формате («разговорный клуб»). Занятия проходят на открытом участке парка среди живых раздражителей.',
+          desc: 'Группа спортивного совершенствования позволяет сохранять и улучшать навыки, полученные на индивидуальных занятиях, в спортивно-игровом формате («разговорный клуб»). Для владельцев, которые уже прошли базу послушания и хотят двигаться дальше.',
           priceNote: 'Разовый визит — {groupSingle} · Абонемент 8 занятий — {groupPack}',
           bullets: [
-            'Четыре спортивных направления: BH (городское и нормативное послушание), академический трек, академическая эстафета и фри-джилити (динамичная работа в движении и игре)',
+            'Четыре спортивных направления: BH, академический трек, академическая эстафета, фри-джилити',
             'Поддержание и развитие навыков после индивидуального курса в живой компании собак и владельцев',
-            'Точность команд, игровой драйв и устойчивый контакт с проводником в реальной среде парка',
-            'Комплексная работа для сильных типов ВНД (ВЕО, овчарки, малинуа, доберманы) и любых мотивированных пород',
+            'Работа на открытом участке парка среди реальных раздражителей, точность команд и игровой драйв',
+            'Подходит и для сильных активных пород (ВЕО, овчарки, малинуа, доберманы), и для мотивированных мини-пород',
           ],
           cta: 'Выбрать группу в парке',
           imageAlt: 'Группа спортивного совершенствования собак в открытом парке',
-          metricLabel: 'Формат',
+          metricLabel: 'Следующий шаг',
           metricValue: '«Разговорный клуб»',
         },
         hotel: {
-          tag: 'Камерное проживание + спорт · 4–6 мест',
-          title: 'Мини-гостиница со спортивной дрессировкой',
-          desc: 'Спокойное камерное проживание без вольерного стресса + 2–3 структурированные спортивные сессии в день + ежедневные видеоотчёты и 2–3 очных урока передачи навыков владельцу.',
-          priceNote: '14 дней со спортом — от {hotel14} · 28 дней — от {hotel28}',
+          tag: 'Передержка с пользой · 4–6 мест',
+          title: 'Мини-гостиница с ежедневной дрессировкой',
+          desc: 'Если вы уезжаете в отпуск или командировку и хотите не просто передержку, а заметный прогресс: спокойное камерное проживание без стресса, 2–3 понятные тренировки в день, вечерние видеоотчёты и 2–3 очных урока с вами по возвращении.',
+          priceNote: '14 дней с обучением — от {hotel14} · 28 дней — от {hotel28}',
           bullets: [
-            'Камерная загрузка (4–6 собак) — спокойный режим «нагрузка → восстановление»',
-            'Ежедневная спортивная работа: послушание, драйв, баланс, элементы BH, трека и фри-джилити',
-            'Каждый вечер — видеоотчёт с живым комментарием инструктора о прогрессе',
-            '2–3 очных занятия с владельцем по окончании курса, чтобы навыки работали дома',
+            'Камерный формат (4–6 собак) — тишина, привычный рацион и режим «занятие → отдых»',
+            'Ежедневная работа: бытовое послушание, подзыв, контакт, спортивные игры и ментальная нагрузка',
+            'Каждый вечер — видеоотчёт о тренировке, аппетите и настроении собаки',
+            '2–3 очных занятия с владельцем по окончании курса, чтобы навыки закрепились дома',
           ],
           cta: 'Узнать свободные даты',
           imageAlt: 'Спокойный чистый номер в камерной мини-гостинице для собак',
@@ -371,9 +371,9 @@ export const TRANSLATIONS = {
       badgeLimit: 'Beograd & Novi Sad',
       imageCaption: 'Otvoreni park i realno gradsko okruženje · Praktična i sportska kinologija',
       funnels: [
-        { id: 'mobile', num: '01', title: 'Dolazak na adresu', sub: 'Beograd & Novi Sad · 3.000 RSD' },
-        { id: 'groups', num: '02', title: 'Grupe sportskog usavršavanja', sub: 'BH · Akademski trek · Štafeta · Fri-džiliti' },
-        { id: 'hotel', num: '03', title: 'Mini-pansion + sport', sub: 'Kamerni boravak + svakodnevni trening' },
+        { id: 'mobile', num: '01', title: 'Poslušnost · Dolazak na adresu', sub: 'Glavni start · Beograd & Novi Sad · 3.000 RSD' },
+        { id: 'groups', num: '02', title: 'Grupe sportskog usavršavanja', sub: 'Posle kursa poslušnosti · BH · Trek · Štafeta · Fri-džiliti' },
+        { id: 'hotel', num: '03', title: 'Mini-pansion sa dresurom', sub: 'Čuvanje + svakodnevni treninzi i video-izveštaji' },
       ],
     },
     stats: [
@@ -405,9 +405,9 @@ export const TRANSLATIONS = {
       ],
       items: {
         mobile: {
-          tag: 'Individualno · Beograd & Novi Sad',
-          title: 'Privatni časovi na vašoj adresi',
-          desc: 'Radimo u realnom okruženju — u vašem kraju, na gradskim ulicama i u otvorenom parku. Postavljamo jasan sistem signala, pouzdan kontakt i mirnu šetnju. Preporučeni početak je osnovni paket od 5 časova.',
+          tag: 'Glavni start · Individualno · Beograd & Novi Sad',
+          title: 'Poslušnost i mirna svakodnevica sa psom',
+          desc: 'Većina vlasnika kreće upravo odavde: mirna šetnja bez vučenja povoca, pouzdan opoziv i jasno razumevanje kod kuće i u gradu. Radimo u vašem kraju i obližnjem parku. Preporučeni početak je osnovni paket od 5 časova.',
           priceNote: '1 čas — {single} · Osnovni paket (5 časova) — {base}',
           bullets: [
             'Hodanje na opuštenom povocu, siguran opoziv i mirnoća uz gradske distrakcije',
@@ -421,9 +421,9 @@ export const TRANSLATIONS = {
           metricValue: '15.000 RSD',
         },
         groups: {
-          tag: '„Konverzacijski klub“ · Mini-grupe 4–6 pasa u parku',
+          tag: 'Posle kursa poslušnosti · „Konverzacijski klub“ · 4–6 pasa',
           title: 'Grupe sportskog usavršavanja',
-          desc: 'Grupa sportskog usavršavanja omogućava očuvanje i unapređenje veština stečenih na individualnim časovima u sportsko-igračkom formatu („konverzacijski klub“). Treninzi se održavaju na otvorenom prostoru parka uz stvarne distrakcije.',
+          desc: 'Grupa sportskog usavršavanja omogućava očuvanje i unapređenje veština stečenih na individualnim časovima u sportsko-igračkom formatu („konverzacijski klub“). Za vlasnike koji su već prošli bazu poslušnosti i žele korak dalje.',
           priceNote: 'Pojedinačni dolazak — {groupSingle} · Članarina 8 časova — {groupPack}',
           bullets: [
             'Četiri sportske discipline: BH, akademski trek, akademska štafeta, fri-džiliti',
@@ -712,9 +712,9 @@ export const TRANSLATIONS = {
       badgeLimit: 'Belgrade & Novi Sad',
       imageCaption: 'Open park & real urban environment · Practical & sport cynology',
       funnels: [
-        { id: 'mobile', num: '01', title: 'Mobile Private Coach', sub: 'Belgrade & Novi Sad · 3,000 RSD' },
-        { id: 'groups', num: '02', title: 'Sport Refinement Groups', sub: 'BH · Academic Track · Relay · Free-Gility' },
-        { id: 'hotel', num: '03', title: 'Sport Mini-Hotel', sub: 'Boutique stay + daily sport training' },
+        { id: 'mobile', num: '01', title: 'Obedience · Mobile Coaching', sub: 'Main Start · Belgrade & Novi Sad · 3,000 RSD' },
+        { id: 'groups', num: '02', title: 'Sport Refinement Groups', sub: 'After obedience basics · BH · Track · Relay · Free-Gility' },
+        { id: 'hotel', num: '03', title: 'Mini-Hotel with Training', sub: 'Boutique stay + daily coaching & evening videos' },
       ],
     },
     stats: [
@@ -746,9 +746,9 @@ export const TRANSLATIONS = {
       ],
       items: {
         mobile: {
-          tag: '1-on-1 · Belgrade & Novi Sad',
-          title: 'Private Mobile Coaching',
-          desc: 'We train where real life happens: your neighborhood, city streets, and open parks. We establish clear communication, solid engagement, and effortless daily walks. Recommended start: the 5-session base pack.',
+          tag: 'Main Start · 1-on-1 · Belgrade & Novi Sad',
+          title: 'Everyday Obedience & Calm Walks',
+          desc: 'This is where most owners start: relaxed loose-leash walks, dependable recall, and clear everyday communication at home and in the city. We train right in your neighborhood. Recommended start: the 5-session base pack.',
           priceNote: 'Single session — {single} · Base 5-session pack — {base}',
           bullets: [
             'Loose-leash walking, reliable recall, and composure around urban distractions',
@@ -762,9 +762,9 @@ export const TRANSLATIONS = {
           metricValue: '15,000 RSD',
         },
         groups: {
-          tag: '“Speaking Club” · Small Groups (4–6 Dogs) in the Park',
+          tag: 'After Obedience Basics · “Speaking Club” · 4–6 Dogs',
           title: 'Sport Refinement Groups',
-          desc: 'Sport refinement groups let you maintain and sharpen the skills gained in private lessons in a fun sport-and-play format (“speaking club”). Sessions run in an open park among real-life distractions.',
+          desc: 'Sport refinement groups let you maintain and sharpen the skills gained in private lessons in a fun sport-and-play format (“speaking club”). Built for owners who have completed obedience foundations and want to progress further.',
           priceNote: 'Drop-in — {groupSingle} · 8-session pass — {groupPack}',
           bullets: [
             'Four sport disciplines: BH, Academic Track, Academic Relay, and Free-Gility',
