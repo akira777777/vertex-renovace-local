@@ -22,7 +22,6 @@ export const SITE_CONFIG = {
 
   // Валюта и базовые тарифы
   rsdPerEur: 117,
-  weeklyCapacity: 10,
 
   prices: {
     singleSession: 3000,   // 1 индивидуальное занятие
@@ -63,17 +62,17 @@ export const SITE_CONFIG = {
       image: './assets/real/leonid-tug-doberman.jpg',
       date: { ru: 'Закреплено · 181 лайк', sr: 'Zakačeno · 181 lajk', en: 'Pinned · 181 likes' },
       url: 'https://www.instagram.com/vakalovleonid/p/Cxt-ZP0qEN6/',
-      tag: { ru: '30+ лет практики · FCI / UKU', sr: '30+ god. prakse · FCI / UKU', en: '30+ Years · FCI / UKU' },
+      tag: { ru: 'Инструктор · FCI / UKU', sr: 'Instruktor · FCI / UKU', en: 'Instructor · FCI / UKU' },
       subject: { ru: 'О профессии и драйве', sr: 'O profesiji i motivaciji', en: 'Craft & Drive' },
       title: {
-        ru: '«Это странное слово КИНОЛОГ»: инструктор, фигурант и судья',
-        sr: '„Ta čudna reč KINOLOG“: instruktor, figurant i sudija',
-        en: '“That Strange Word Cynologist”: instructor, helper & judge',
+        ru: '«Это странное слово КИНОЛОГ»: инструктор по дрессировке и спорту',
+        sr: '„Ta čudna reč KINOLOG“: instruktor za dresuru i sport',
+        en: '“That Strange Word Cynologist”: dog training & sport instructor',
       },
       excerpt: {
-        ru: 'Почему практическая дрессировка и спорт со служебными собаками — это ремесло, подкреплённое школой МГКСС, Московского зоопарка и дипломами FCI / UKU.',
-        sr: 'Zašto su praktična dresura i sport sa radnim psima zanat zasnovan na školi MGKSS, Moskovskog zoo-vrta i diplomama FCI / UKU.',
-        en: 'Why working-dog training and sport is a real craft backed by MGKSS, Moscow Zoo mentorship, and FCI / UKU credentials.',
+        ru: 'Почему практическая дрессировка и спорт с собаками — это живое ремесло, опирающееся на понимание поведения, мотивации и породных особенностей (FCI / UKU).',
+        sr: 'Zašto su praktična dresura i sport sa psima živi zanat zasnovan na razumevanju ponašanja, motivacije i osobina rase (FCI / UKU).',
+        en: 'Why practical dog training and sport is a real craft built on understanding behavior, motivation, and breed traits (FCI / UKU).',
       },
     },
     {
@@ -91,9 +90,9 @@ export const SITE_CONFIG = {
         en: '“Fast Means Quick”: creating the Fast-Track discipline',
       },
       excerpt: {
-        ru: 'Доступная спортивная альтернатива профессиональному аджилити, объединившая полосу препятствий, зону выдержки и прикладную работу.',
-        sr: 'Pristupačna sportska alternativa profesionalnom agilitiju koja spaja prepreke, zonu poslušnosti i praktičan rad.',
-        en: 'An accessible sport alternative to classic agility combining obstacles, stay-control zones, and practical working elements.',
+        ru: 'Доступная спортивная альтернатива профессиональному аджилити, объединившая полосу препятствий, зону выдержки и прикладное послушание.',
+        sr: 'Pristupačna sportska alternativa profesionalnom agilitiju koja spaja prepreke, zonu poslušnosti i praktičnu kontrolu.',
+        en: 'An accessible sport alternative to classic agility combining obstacles, stay-control zones, and practical obedience.',
       },
     },
     {
@@ -123,12 +122,12 @@ export const SITE_CONFIG = {
       image: './assets/real/leonid-doberman.jpg',
       date: { ru: 'Reel · Окт 2026', sr: 'Reel · Okt 2026', en: 'Reel · Oct 2026' },
       url: 'https://www.instagram.com/vakalovleonid/reel/DeOn8Ujiwsz/',
-      tag: { ru: 'Комплексная работа · ВНД', sr: 'Kompleksan rad · VND', en: 'Working Drive · VND' },
+      tag: { ru: 'Комплексная работа · ВНД', sr: 'Kompleksan rad · VND', en: 'Focus & Drive · VND' },
       subject: { ru: 'ВЕО Тай · Сильный ВНД', sr: 'VEO Taj · Jak VND', en: 'VEO Tai · High Drive' },
       title: {
         ru: 'ВЕО Тай: комплексная работа (сильный тип ВНД)',
         sr: 'VEO Taj: kompleksan rad (snažan tip nervnog sistema)',
-        en: 'East European Shepherd Tai: working-temperament session',
+        en: 'East European Shepherd Tai: focus & temperament session',
       },
       excerpt: {
         ru: 'Живая работа с кобелём восточно-европейской овчарки: контакт, выдержка и управление собакой с сильным типом нервной системы.',

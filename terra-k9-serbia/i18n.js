@@ -1,7 +1,7 @@
 /**
  * Полноценная локализация RU / SR / EN под реальный профиль Леонида Вакалова
- * (@vakalovleonid / @Leonic66): 30+ лет практики, коуч NoseWork, основатель «Фаст-трек»,
- * инструктор МГКСС, кинолог Московского зоопарка, Белград и Нови-Сад.
+ * (@vakalovleonid / @Leonic66 / @montedog): инструктор по дрессировке и спорту с собаками,
+ * коуч NoseWork, основатель «Фаст-трек», судья FCI/UKU, Белград и Нови-Сад.
  */
 export const TRANSLATIONS = {
   ru: {
@@ -22,12 +22,12 @@ export const TRANSLATIONS = {
       eyebrow: 'Леонид Вакалов · Белград & Нови-Сад · Открытый парк & выезд · RU / SR / EN',
       titleLine1: 'Управляемая собака в городе',
       titleLine2: 'и партнёр в спорте',
-      subtitle: 'Инструктор по дрессировке и спорту со служебными собаками, коуч NoseWork, 30+ лет в практике. Выездные занятия, группы совершенствования в парке на неогороженном участке и камерная мини-гостиница со спортивной дрессировкой. Не более 10 индивидуальных занятий в неделю.',
+      subtitle: 'Инструктор по дрессировке и спорту с собаками, коуч NoseWork. Выездные занятия, группы совершенствования в парке на неогороженном участке и камерная мини-гостиница со спортивной дрессировкой.',
       ctaPrimary: 'Подобрать программу',
       ctaSecondary: 'Написать в Telegram',
       badgePriceLabel: 'База · 5 занятий',
       badgeSingleLabel: '1 занятие',
-      badgeLimit: 'До 10 занятий / нед',
+      badgeLimit: 'Белград & Нови-Сад',
       imageCaption: 'Открытый парк и живая городская среда · Практическая и спортивная кинология',
       funnels: [
         { id: 'mobile', num: '01', title: 'Выездной тренер', sub: 'Белград & Нови-Сад · 3 000 RSD' },
@@ -36,23 +36,23 @@ export const TRANSLATIONS = {
       ],
     },
     stats: [
-      { value: '30+ лет', label: 'Практической работы со служебными и спортивными собаками с 1994 года' },
-      { value: '10 / нед', label: 'Жёсткий лимит индивидуальных занятий — работаю на результат, не на поток' },
+      { value: '15 000 RSD', label: 'Базовый курс из 5 индивидуальных занятий (3 000 RSD за занятие)' },
       { value: '3 языка', label: 'Занятия, разборы и отчёты на русском, сербском и английском' },
       { value: 'Без забора', label: 'Группы в открытом парке — настоящий контакт при реальных раздражителях' },
+      { value: 'Handover', label: 'Обязательная передача навыков владельцу после мини-гостиницы' },
     ],
     about: {
-      eyebrow: 'Инструктор и школа',
-      title: 'Леонид Вакалов — практик с 30-летней школой',
-      lead: 'Я принципиально называю себя не «универсальным кинологом обо всём», а инструктором по дрессировке и спорту со служебными собаками и коучем NoseWork. Работаю ради живого процесса, честного контакта и измеримого результата.',
-      story: 'Профессиональный путь начался с питомника Московского зоопарка (САО и КО) и инструкторской школы МГКСС. В 1994 году открыл собственную школу-питомник «Из Никитское» (дрессировка, соревнования, передержка), создал спортивную дисциплину «Фаст-трек» (публикации в журнале «ДРУГ»), получил дипломы судьи по породам FCI / UKU. С 2017 года тренировал владельцев и организовывал соревнования на Балканах, сейчас живу и работаю в Белграде и Нови-Саде.',
+      eyebrow: 'Инструктор и подход',
+      title: 'Леонид Вакалов — инструктор по дрессировке и спорту с собаками',
+      lead: 'Я принципиально называю себя не «универсальным кинологом обо всём», а инструктором по дрессировке и спорту с собаками и коучем NoseWork. Работаю ради живого процесса, честного контакта и измеримого результата.',
+      story: 'Основатель спортивной дисциплины «Фаст-трек» (публикации в журнале «ДРУГ»), коуч NoseWork, обладатель дипломов судьи по породам FCI / UKU. Веду индивидуальные выездные занятия, открытые парковые группы и спортивную подготовку собак в Белграде и Нови-Саде.',
       ctaInsta: 'Instagram @vakalovleonid',
       ctaTgGroup: 'Telegram-группа @montedog',
       ctaTg: 'Личка @Leonic66',
       credentials: [
-        { tag: 'Школа и опыт', title: 'Московский зоопарк и МГКСС', text: 'Классическая практическая база работы с сильными типами ВНД, служебными и спортивными собаками.' },
-        { tag: 'Авторский спорт', title: 'Основатель «Фаст-трек» и коуч NW', text: 'Автор доступной спортивной дисциплины Фаст-трек, тренер по NoseWork, BH, мини-аджилити и дог-фризби.' },
-        { tag: 'Экспертиза', title: 'Судья по породам FCI / UKU · Питомник с 1994 г.', text: 'Глубокое понимание породных особенностей — от ВЕО, малинуа и доберманов до мотивированных мини-пород.' },
+        { tag: 'Современный спорт', title: 'Коуч NoseWork и основатель «Фаст-трек»', text: 'Поисковая работа носом (NW), авторская дисциплина Фаст-трек, подготовка к BH/VT, мини-аджилити и дог-фризби.' },
+        { tag: 'Понимание собаки', title: 'Работа с типом ВНД и мотивацией', text: 'Подбираю нагрузку и коммуникацию под характер конкретной собаки — от активных овчарок и доберманов до мини-пород.' },
+        { tag: 'Экспертиза', title: 'Судья по породам FCI / UKU', text: 'Глубокое знание породных особенностей и поведения, помогающее выстроить устойчивое партнёрство в городе и спорте.' },
       ],
     },
     services: {
@@ -100,7 +100,7 @@ export const TRANSLATIONS = {
         hotel: {
           tag: 'Камерный Board & Train · 4–6 мест',
           title: 'Мини-гостиница со спортивной дрессировкой',
-          desc: 'Формат, проверенный ещё со времён школы «Из Никитское»: спокойное камерное проживание без вольерного стресса + 2–3 структурированные спортивные сессии в день + ежедневные видеоотчёты и обязательные очные уроки передачи управления владельцу.',
+          desc: 'Спокойное камерное проживание без вольерного стресса + 2–3 структурированные спортивные сессии в день + ежедневные видеоотчёты и обязательные очные уроки передачи управления владельцу.',
           priceNote: '14 дней со спортом — от {hotel14} · 28 дней — от {hotel28}',
           bullets: [
             'Камерная загрузка (4–6 собак) — спокойный режим «нагрузка → восстановление»',
@@ -150,14 +150,14 @@ export const TRANSLATIONS = {
     method: {
       eyebrow: 'Честные границы · Как в Instagram',
       title: 'С кем я работаю — и за что НЕ берусь',
-      lead: 'За 30+ лет я выработал простое правило: тренировка должна приносить удовольствие и результат обеим сторонам. Поэтому о границах говорю открыто до первой встречи.',
+      lead: 'Моё правило простое: тренировка должна приносить удовольствие и результат обеим сторонам. Поэтому о границах говорю открыто до первой встречи.',
       doTitle: 'С кем работаем на максимум',
       dontTitle: 'За что я не берусь',
       doList: [
         'Владельцы, готовые включаться сами и заниматься с собакой между уроками',
         'Городское послушание, контакт, импринтинг щенка и системная база из 5 занятий',
         'Спортивное партнёрство: NoseWork (NW), BH/VT, Фаст-трек, мини-аджилити, дог-фризби',
-        'Служебные и активные породы с сильным ВНД — а также любые мотивированные собаки (даже чихуахуа)',
+        'Активные породы с сильным ВНД — а также любые мотивированные собаки (даже чихуахуа)',
       ],
       dontList: [
         'Коррекция агрессии любого вида — этим направлением я не занимаюсь',
@@ -170,7 +170,7 @@ export const TRANSLATIONS = {
       eyebrow: 'Открытый прайс · Без «цен в директ»',
       title: 'Прозрачные тарифы в RSD и EUR',
       lead: 'Честные цены сразу на сайте. Выбирайте удобную валюту отображения — расчёт ведётся в сербских динарах.',
-      limitBadge: 'Лимит качества: максимум 10 индивидуальных занятий в неделю',
+      limitBadge: 'Индивидуальный формат · Белград & Нови-Сад · RU / SR / EN',
       popularBadge: 'Рекомендуемый старт',
       cards: [
         {
@@ -254,7 +254,7 @@ export const TRANSLATIONS = {
       reviewsLink: 'Смотреть отзывы и кейсы в @vakalovleonid →',
       reviews: [
         { author: 'Мария К. · Белград', dog: 'Австралийская овчарка, 11 мес.', lang: 'RU', text: 'За базовый пакет из 5 занятий выстроили контакт, спокойный поводок и понятные правила на улицах Нового Белграда. Без лишней воды — всё сразу работает.' },
-        { author: 'Nikola M. · Novi Sad', dog: 'Belgijski ovčar Malinoa, 1.5 god.', lang: 'SR', text: 'Konačno iskusan instruktor koji drži grupe u otvorenom parku bez ograde za naprednu poslušnost, NoseWork i BH pripremu. Ozbiljno razumevanje radnih pasa.' },
+        { author: 'Nikola M. · Novi Sad', dog: 'Belgijski ovčar Malinoa, 1.5 god.', lang: 'SR', text: 'Konačno iskusan instruktor koji drži grupe u otvorenom parku bez ograde za naprednu poslušnost, NoseWork i BH pripremu. Sjajno razumevanje pasa i jasan plan rada.' },
         { author: 'David R. · Belgrade', dog: 'Vizsla, 2 yrs', lang: 'EN', text: 'We booked the 14-day sport board & train while traveling. Daily video updates gave total peace of mind, and the handover lessons kept our recall rock solid.' },
       ],
     },
@@ -327,15 +327,15 @@ export const TRANSLATIONS = {
       title: 'Ответы до первой встречи',
       items: [
         { q: 'Что входит в базовый пакет за 15 000 RSD?', a: 'Пять индивидуальных занятий по 60 минут (3 000 RSD за занятие), персональный план работы с учётом типа ВНД вашей собаки, домашние задания и связь в Telegram (@Leonic66) между уроками.' },
-        { q: 'Почему у вас лимит 10 индивидуальных занятий в неделю?', a: 'Чтобы сохранять качество и личное вовлечение. Я не работаю на конвейер — лимит позволяет готовиться к каждой собаке, вести группы в парке и качественно работать с собаками в мини-гостинице.' },
+        { q: 'Почему группы совершенствования проходят в открытом парке без забора?', a: 'Потому что настоящая управляемость проверяется не за забором, а среди реальных прохожих, других собак и запахов. Так навыки сразу работают в ваших ежедневных прогулках.' },
         { q: 'Что такое NoseWork (NW) и Фаст-трек? Подойдёт ли это моей собаке?', a: 'NoseWork — это поисковая работа носом, доступная собакам любого возраста и размера (отлично разгружает психику). Фаст-трек — созданная мной динамичная спортивная дисциплина на базе аджилити и прикладного послушания. Подойдёт любой здоровой собаке с интересом к работе.' },
-        { q: 'Берёте ли вы в работу маленькие или не служебные породы?', a: 'Да. Например, у нас в Instagram есть 5-летний чихуахуа Люцик, который с удовольствием начал подготовку по BH и мини-аджилити. Главное — мотивация собаки и вовлечённость владельца.' },
-        { q: 'Работаете ли вы с агрессией или подбором с земли?', a: 'Нет, я открыто предупреждаю об этом заранее: коррекцией агрессии любого вида и подбором с земли не занимаюсь. Мой профиль — управляемое городское послушание, контакт, спорт (NW, BH, Фаст-трек, фризби) и работа со служебными/активными собаками.' },
+        { q: 'Берёте ли вы в работу маленькие породы?', a: 'Да. Например, у нас в Instagram есть 5-летний чихуахуа Люцик, который с удовольствием начал подготовку по BH и мини-аджилити. Главное — мотивация собаки и вовлечённость владельца.' },
+        { q: 'Работаете ли вы с агрессией или подбором с земли?', a: 'Нет, я открыто предупреждаю об этом заранее: коррекцией агрессии любого вида и подбором с земли не занимаюсь. Мой профиль — управляемое городское послушание, контакт и спорт с собаками (NW, BH, Фаст-трек, фризби).' },
         { q: 'Как устроен возврат собаки из мини-гостиницы со спортивной дрессировкой?', a: 'В любой курс проживания включены 2–3 очных урока Handover: я подробно передаю вам все сигналы, маркеры и механику работы, чтобы результат сохранился у вас дома.' },
       ],
     },
     footer: {
-      tagline: 'Леонид Вакалов — инструктор по дрессировке и спорту со служебными собаками, коуч NoseWork. Белград & Нови-Сад.',
+      tagline: 'Леонид Вакалов — инструктор по дрессировке и спорту с собаками, коуч NoseWork. Белград & Нови-Сад.',
       contactsTitle: 'Связь и соцсети',
       quickTitle: 'Разделы сайта',
       rights: 'Все права защищены.',
@@ -364,12 +364,12 @@ export const TRANSLATIONS = {
       eyebrow: 'Leonid Vakalov · Beograd & Novi Sad · Otvoreni park & dolazak · SR / RU / EN',
       titleLine1: 'Pouzdan pas u gradu',
       titleLine2: 'i partner u sportu',
-      subtitle: 'Instruktor za dresuru i sport sa radnim psima, NoseWork trener sa preko 30 godina prakse. Dolazak na adresu, grupe usavršavanja u otvorenom parku bez ograde i kamerni mini-pansion sa sportskom obukom. Najviše 10 individualnih termina nedeljno.',
+      subtitle: 'Instruktor za dresuru i sport sa psima, NoseWork trener. Dolazak na adresu, grupe usavršavanja u otvorenom parku bez ograde i kamerni mini-pansion sa sportskom obukom.',
       ctaPrimary: 'Izaberi program',
       ctaSecondary: 'Piši na Telegram',
       badgePriceLabel: 'Osnova · 5 časova',
       badgeSingleLabel: '1 čas',
-      badgeLimit: 'Do 10 časova / ned',
+      badgeLimit: 'Beograd & Novi Sad',
       imageCaption: 'Otvoreni park i realno gradsko okruženje · Praktična i sportska kinologija',
       funnels: [
         { id: 'mobile', num: '01', title: 'Dolazak na adresu', sub: 'Beograd & Novi Sad · 3.000 RSD' },
@@ -378,23 +378,23 @@ export const TRANSLATIONS = {
       ],
     },
     stats: [
-      { value: '30+ god', label: 'Praktičnog rada sa radnim i sportskim psima još od 1994. godine' },
-      { value: '10 / ned', label: 'Maksimum individualnih termina — kvalitet i rezultat umesto masovnosti' },
+      { value: '15.000 RSD', label: 'Osnovni paket od 5 individualnih časova (3.000 RSD po času)' },
       { value: '3 jezika', label: 'Treninzi, analiza i video-izveštaji na srpskom, ruskom i engleskom' },
       { value: 'Bez ograde', label: 'Grupe u otvorenom parku — stvarna kontrola uz realne gradske distrakcije' },
+      { value: 'Handover', label: 'Obavezni časovi prenosa komandi vlasniku nakon boravka u pansionu' },
     ],
     about: {
-      eyebrow: 'Instruktor i iskustvo',
-      title: 'Leonid Vakalov — praktičar sa 30+ godina iskustva',
-      lead: 'Svesno sebe ne nazivam opštim „kinologom za sve“, već instruktorom za dresuru i sport sa radnim psima i NoseWork trenerom. Radim zbog pravog procesa, jasnog kontakta i merljivog rezultata.',
-      story: 'Karijeru sam započeo u odgajivačnici Moskovskog zoo-vrta (SAO i KO) i instruktorskoj školi MGKSS. Godine 1994. osnovao sam sopstvenu školu i odgajivačnicu „Iz Nikitskoje“ (dresura, takmičenja, pansion), osmislio sportsku disciplinu „Fast-Track“ (objavljeno u časopisu „DRUG“) i stekao diplome sudije za rase FCI / UKU. Od 2017. radim i organizujem takmičenja na Balkanu, a danas živim i treniram u Beogradu i Novom Sadu.',
+      eyebrow: 'Instruktor i pristup',
+      title: 'Leonid Vakalov — instruktor za dresuru i sport sa psima',
+      lead: 'Svesno sebe ne nazivam opštim „kinologom za sve“, već instruktorom za dresuru i sport sa psima i NoseWork trenerom. Radim zbog pravog procesa, jasnog kontakta i merljivog rezultata.',
+      story: 'Osnivač sportske discipline „Fast-Track“ (objavljeno u časopisu „DRUG“), NoseWork trener i sudija za rase FCI / UKU. Vodim individualne treninge na terenu, grupe usavršavanja u otvorenom parku i sportsku obuku pasa u Beogradu i Novom Sadu.',
       ctaInsta: 'Instagram @vakalovleonid',
       ctaTgGroup: 'Telegram grupa @montedog',
       ctaTg: 'Direktno @Leonic66',
       credentials: [
-        { tag: 'Škola i praksa', title: 'Moskovski zoo-vrt i MGKSS', text: 'Temeljna praktična škola rada sa snažnim tipovima nervnog sistema (VND) i radnim rasama.' },
-        { tag: 'Autorski sport', title: 'Osnivač „Fast-Track“ & NoseWork trener', text: 'Autor discipline Fast-Track, trener za NoseWork (NW), BH ispit, mini-agiliti i dog-frizbi.' },
-        { tag: 'Ekspertiza', title: 'Sudija FCI / UKU · Škola od 1994.', text: 'Duboko razumevanje rasa — od VEO, malinoa i dobermana do motivisanih malih rasa.' },
+        { tag: 'Savremeni sport', title: 'NoseWork trener & osnivač „Fast-Track“', text: 'Rad nosom (NW), autorska disciplina Fast-Track, priprema za BH/VT ispit, mini-agiliti i dog-frizbi.' },
+        { tag: 'Razumevanje psa', title: 'Rad prema tipu VND i motivaciji', text: 'Prilagođavam trening karakteru svakog psa — od aktivnih ovčara i dobermana do malih rasa.' },
+        { tag: 'Ekspertiza', title: 'Sudija za rase FCI / UKU', text: 'Duboko razumevanje osobina rasa i ponašanja za stabilno partnerstvo u gradu i sportu.' },
       ],
     },
     services: {
@@ -442,7 +442,7 @@ export const TRANSLATIONS = {
         hotel: {
           tag: 'Kamerni Board & Train · 4–6 mesta',
           title: 'Mini-pansion sa sportskom dresurom',
-          desc: 'Format proveren još od škole „Iz Nikitskoje“: miran smeštaj bez bokserskog stresa, 2–3 fokusirane sportske sesije dnevno, večernji video-izveštaji i obavezni časovi prenosa komandi vlasniku.',
+          desc: 'Miran kamerni smeštaj bez stresa, 2–3 fokusirane sportske sesije dnevno, večernji video-izveštaji i obavezni časovi prenosa komandi vlasniku.',
           priceNote: '14 dana sa obukom — od {hotel14} · 28 dana — od {hotel28}',
           bullets: [
             'Mali kapacitet (4–6 pasa) — sportski ritam „fokusiran rad → miran oporavak“',
@@ -492,14 +492,14 @@ export const TRANSLATIONS = {
     method: {
       eyebrow: 'Iskrene granice · Kao na Instagramu',
       title: 'Sa kim radim — a šta NE preuzimam',
-      lead: 'Posle 30+ godina prakse imam jasno pravilo: trening mora da donese zadovoljstvo i rezultat obema stranama. Zato granice postavljam otvoreno unapred.',
+      lead: 'Moje pravilo je jednostavno: trening mora da donese zadovoljstvo i rezultat obema stranama. Zato granice postavljam otvoreno unapred.',
       doTitle: 'Sa kim postižemo najbolje rezultate',
       dontTitle: 'Šta ne radim',
       doList: [
         'Vlasnici spremni da učestvuju i vežbaju sa psom između časova',
         'Gradska poslušnost, kontakt, socijalizacija šteneta i osnovni paket od 5 časova',
         'Sportsko partnerstvo: NoseWork (NW), BH/VT, Fast-Track, mini-agiliti, dog-frizbi',
-        'Radne i aktivne rase sa jakim VND — kao i motivisani psi svih veličina (čak i čivave)',
+        'Aktivne rase sa jakim VND — kao i motivisani psi svih veličina (čak i čivave)',
       ],
       dontList: [
         'Korekcija agresije bilo koje vrste — ovom oblašću se ne bavim',
@@ -512,7 +512,7 @@ export const TRANSLATIONS = {
       eyebrow: 'Otvoren cenovnik · Bez „cena u inbox“',
       title: 'Jasne cene u RSD i EUR',
       lead: 'Transparentne cene odmah na sajtu. Izaberite valutu prikaza — obračun se vrši u dinarima.',
-      limitBadge: 'Limit kvaliteta: najviše 10 individualnih časova nedeljno',
+      limitBadge: 'Individualan pristup · Beograd & Novi Sad · SR / RU / EN',
       popularBadge: 'Preporučeni start',
       cards: [
         {
@@ -595,7 +595,7 @@ export const TRANSLATIONS = {
       reviewsTitle: 'Utisci vlasnika u Srbiji',
       reviewsLink: 'Pogledaj utiske i primere na @vakalovleonid →',
       reviews: [
-        { author: 'Nikola M. · Novi Sad', dog: 'Belgijski ovčar Malinoa, 1.5 god.', lang: 'SR', text: 'Konačno iskusan instruktor koji drži grupe u otvorenom parku bez ograde za naprednu poslušnost, NoseWork i BH pripremu. Ozbiljno razumevanje radnih pasa.' },
+        { author: 'Nikola M. · Novi Sad', dog: 'Belgijski ovčar Malinoa, 1.5 god.', lang: 'SR', text: 'Konačno iskusan instruktor koji drži grupe u otvorenom parku bez ograde za naprednu poslušnost, NoseWork i BH pripremu. Sjajno razumevanje pasa i jasan plan rada.' },
         { author: 'Мария К. · Белград', dog: 'Australijski ovčar, 11 mes.', lang: 'RU', text: 'Za osnovni paket od 5 časova postavili smo kontakt, miran povodac i jasna pravila na ulicama Novog Beograda. Bez prazne teorije — sve odmah funkcioniše.' },
         { author: 'David R. · Belgrade', dog: 'Mađarska vižla, 2 god.', lang: 'EN', text: 'Koristili smo 14-dnevni sportski pansion dok smo bili na putu. Dnevni video-izveštaji daju potpuni mir, a završni časovi sa nama su učvrstili opoziv.' },
       ],
@@ -669,15 +669,15 @@ export const TRANSLATIONS = {
       title: 'Odgovori pre prvog susreta',
       items: [
         { q: 'Šta uključuje osnovni paket od 15.000 RSD?', a: 'Pet individualnih časova po 60 minuta (3.000 RSD po času), plan rada prilagođen tipu nervnog sistema (VND) vašeg psa, domaće vežbe i podršku na Telegramu (@Leonic66) između časova.' },
-        { q: 'Zašto radite najviše 10 individualnih časova nedeljno?', a: 'Da bih sačuvao kvalitet i punu posvećenost. Ne radim masovno — limit omogućava da se pripremim za svakog psa, vodim grupe u parku i posvetim se psima u mini-pansionu.' },
+        { q: 'Zašto se grupe usavršavanja održavaju u otvorenom parku bez ograde?', a: 'Zato što se prava pouzdanost ne gradi iza ograde, već među stvarnim prolaznicima, drugim psima i mirisima. Tako naučeno odmah radi u svakodnevnim šetnjama.' },
         { q: 'Šta su NoseWork (NW) i Fast-Track?', a: 'NoseWork je rad nosom pogodan za pse svih uzrasta i veličina (odlična mentalna stimulacija). Fast-Track je moja autorska sportska disciplina nastala spojem agilitija i praktične poslušnosti.' },
-        { q: 'Da li radite i sa malim ili porodičnim rasama?', a: 'Da. Na Instagramu možete videti petogodišnju čivavu Ljucika koji uspešno kreće u BH i mini-agiliti. Presudna je želja psa i vlasnika za radom.' },
-        { q: 'Da li radite korekciju agresije ili uzimanja hrane sa zemlje?', a: 'Ne, to otvoreno naglašavam unapred: korekcijom agresije bilo koje vrste i uzimanjem sa zemlje se ne bavim. Moj fokus su gradska poslušnost, kontakt, sport (NW, BH, Fast-Track, frizbi) i rad sa radnim/aktivnim psima.' },
+        { q: 'Da li radite i sa malim rasama?', a: 'Da. Na Instagramu možete videti petogodišnju čivavu Ljucika koji uspešno kreće u BH i mini-agiliti. Presudna je želja psa i vlasnika za radom.' },
+        { q: 'Da li radite korekciju agresije ili uzimanja hrane sa zemlje?', a: 'Ne, to otvoreno naglašavam unapred: korekcijom agresije bilo koje vrste i uzimanjem sa zemlje se ne bavim. Moj fokus su gradska poslušnost, kontakt i sport sa psima (NW, BH, Fast-Track, frizbi).' },
         { q: 'Hoće li rezultati iz mini-pansiona ostati stabilni kod kuće?', a: 'Svaki paket sportskog boravka uključuje 2–3 završna Handover časa sa vama kako biste usvojili tačne signale i mehaniku rada.' },
       ],
     },
     footer: {
-      tagline: 'Leonid Vakalov — instruktor za dresuru i sport sa radnim psima, NoseWork trener. Beograd & Novi Sad.',
+      tagline: 'Leonid Vakalov — instruktor za dresuru i sport sa psima, NoseWork trener. Beograd & Novi Sad.',
       contactsTitle: 'Kontakt i mreže',
       quickTitle: 'Sekcije sajta',
       rights: 'Sva prava zadržana.',
@@ -690,7 +690,7 @@ export const TRANSLATIONS = {
 
   en: {
     meta: {
-      title: 'Leonid Vakalov — Working Dog & Sport Instructor · NoseWork Coach · Belgrade & Novi Sad',
+      title: 'Leonid Vakalov — Dog Training & Sport Instructor · NoseWork Coach · Belgrade & Novi Sad',
       description: 'Reliable dog in the city and partner in sport. Mobile private coaching in Belgrade & Novi Sad (3,000 RSD / 5-session base pack 15,000 RSD), refinement groups in an open unfenced park (NW, BH, Fast-Track, frisbee), and boutique sport mini-hotel. EN / SR / RU.',
     },
     nav: {
@@ -706,12 +706,12 @@ export const TRANSLATIONS = {
       eyebrow: 'Leonid Vakalov · Belgrade & Novi Sad · Open Park & Mobile · EN / SR / RU',
       titleLine1: 'Reliable dog in the city',
       titleLine2: 'and partner in sport',
-      subtitle: 'Working-dog & sport training instructor and NoseWork coach with 30+ years of hands-on fieldwork. Mobile coaching, refinement groups in an open unfenced park, and a boutique sport mini-hotel. Strictly capped at 10 private sessions per week.',
+      subtitle: 'Dog training & sport instructor and NoseWork coach. Mobile coaching, refinement groups in an open unfenced park, and a boutique sport mini-hotel.',
       ctaPrimary: 'Find Your Program',
       ctaSecondary: 'Message on Telegram',
       badgePriceLabel: 'Base · 5 sessions',
       badgeSingleLabel: '1 session',
-      badgeLimit: 'Max 10 sessions / wk',
+      badgeLimit: 'Belgrade & Novi Sad',
       imageCaption: 'Open park & real urban environment · Practical & sport cynology',
       funnels: [
         { id: 'mobile', num: '01', title: 'Mobile Private Coach', sub: 'Belgrade & Novi Sad · 3,000 RSD' },
@@ -720,23 +720,23 @@ export const TRANSLATIONS = {
       ],
     },
     stats: [
-      { value: '30+ yrs', label: 'Hands-on experience with working and sport dogs since 1994' },
-      { value: '10 / wk', label: 'Hard weekly cap on private slots — real progress over volume' },
+      { value: '15,000 RSD', label: 'Base pack of 5 private sessions (3,000 RSD per session)' },
       { value: '3 langs', label: 'Coaching, homework, and reports in English, Serbian, and Russian' },
       { value: 'No Fence', label: 'Refinement groups in an open park — real reliability around live distractions' },
+      { value: 'Handover', label: 'Mandatory owner transfer lessons included after every mini-hotel stay' },
     ],
     about: {
       eyebrow: 'The Instructor',
-      title: 'Leonid Vakalov — 30+ years of practical sport cynology',
-      lead: 'I intentionally call myself a working-dog & sport training instructor and NoseWork coach — not a generic "fix-everything" trainer. I work for genuine craft, clear communication, and tangible results.',
-      story: 'My career started at the Moscow Zoo working-dog kennel (Central Asian & Caucasian Shepherds) and MGKSS instructor school. In 1994 I opened my own school-kennel “Iz Nikitskoye” (training, competitions, boarding), founded the Fast-Track sport discipline (featured in DRUG magazine), and earned FCI / UKU breed-judge credentials. After training and running competitions across the Balkans since 2017, I now live and coach in Belgrade and Novi Sad.',
+      title: 'Leonid Vakalov — Dog Training & Sport Instructor',
+      lead: 'I intentionally call myself a dog training & sport instructor and NoseWork coach — not a generic "fix-everything" trainer. I work for genuine craft, clear communication, and tangible results.',
+      story: 'Founder of the Fast-Track sport discipline (featured in DRUG magazine), NoseWork coach, and FCI / UKU breed judge. I run private mobile coaching, open-park refinement groups, and sport training in Belgrade and Novi Sad.',
       ctaInsta: 'Instagram @vakalovleonid',
       ctaTgGroup: 'Telegram Group @montedog',
       ctaTg: 'DM @Leonic66',
       credentials: [
-        { tag: 'Heritage', title: 'Moscow Zoo & MGKSS School', text: 'Deep practical foundation with strong nervous-system types (VND) and serious working breeds.' },
-        { tag: 'Sport Founder', title: 'Fast-Track Creator & NoseWork Coach', text: 'Creator of Fast-Track, active coach in NoseWork (NW), BH/VT, mini-agility, and disc dog (frisbee).' },
-        { tag: 'Expertise', title: 'FCI / UKU Breed Judge · School since 1994', text: 'Tailored breed-smart coaching — from VEO, Malinois, and Dobermans to driven toy breeds.' },
+        { tag: 'Modern Sport', title: 'NoseWork Coach & Fast-Track Creator', text: 'Structured scent detection (NW), Fast-Track sport, BH/VT preparation, mini-agility, and disc dog (frisbee).' },
+        { tag: 'Dog-First Craft', title: 'Temperament (VND) & Motivation', text: 'Training tailored to each dog’s individual drive and character — from energetic shepherds and Dobermans to toy breeds.' },
+        { tag: 'Expertise', title: 'FCI / UKU Breed Judge', text: 'Deep breed insight and behavioral understanding to build dependable partnership in the city and in sport.' },
       ],
     },
     services: {
@@ -774,7 +774,7 @@ export const TRANSLATIONS = {
             'True off-leash composure and focus in an open unfenced park with live distractions',
             'NoseWork (NW) — purposeful scent detection for deep mental fulfillment',
             'BH/VT certification prep, Fast-Track, mini-agility, and dog frisbee',
-            'Comprehensive sessions for high-drive working breeds and any motivated companion dog',
+            'Comprehensive sessions for high-drive active dogs as well as motivated companion breeds',
           ],
           cta: 'Join Open-Park Group',
           imageAlt: 'Advanced dog training group working in an open unfenced park',
@@ -802,7 +802,7 @@ export const TRANSLATIONS = {
     instagram: {
       eyebrow: 'Field Practice · @vakalovleonid',
       title: 'Real dogs, sport sessions & notes from Instagram',
-      lead: 'Unfiltered daily fieldwork: working-temperament sessions with VEO Tai, frisbee training with Plyusha, 5-year-old Chihuahua Lyutsik starting BH & mini-agility, Fast-Track history, and craft reflections.',
+      lead: 'Unfiltered daily fieldwork: focus & temperament sessions with VEO Tai, frisbee training with Plyusha, 5-year-old Chihuahua Lyutsik starting BH & mini-agility, Fast-Track history, and craft reflections.',
       filters: [
         { id: 'all', label: 'All Posts (6)' },
         { id: 'sport', label: 'Sport & Dogs' },
@@ -834,14 +834,14 @@ export const TRANSLATIONS = {
     method: {
       eyebrow: 'Honest Boundaries · Straight From Instagram',
       title: 'Who I work with — and what I do NOT take',
-      lead: 'After 30+ years in the field, my rule is simple: training must bring enjoyment and real progress to both sides. Here is where I focus — and where I say no upfront.',
+      lead: 'My rule is simple: training must bring enjoyment and real progress to both sides. Here is where I focus — and where I say no upfront.',
       doTitle: 'Great Fit for Working Together',
       dontTitle: 'What I Do Not Take On',
       doList: [
         'Motivated owners ready to participate and practice between sessions',
         'Urban obedience, handler engagement, puppy imprinting, and the 5-session base pack',
         'Sport partnership: NoseWork (NW), BH/VT, Fast-Track, mini-agility, and disc dog',
-        'High-drive working breeds as well as eager companion/toy dogs (even Chihuahuas)',
+        'High-drive active breeds as well as eager companion/toy dogs (even Chihuahuas)',
       ],
       dontList: [
         'Aggression rehabilitation of any kind — I do not take aggression cases',
@@ -854,7 +854,7 @@ export const TRANSLATIONS = {
       eyebrow: 'Transparent Pricing · No "DM for price"',
       title: 'Clear rates in RSD and EUR',
       lead: 'Upfront pricing right on the page. Toggle your preferred display currency anytime.',
-      limitBadge: 'Quality cap: max 10 private sessions per week',
+      limitBadge: 'Personal coaching · Belgrade & Novi Sad · EN / SR / RU',
       popularBadge: 'Recommended Start',
       cards: [
         {
@@ -939,7 +939,7 @@ export const TRANSLATIONS = {
       reviews: [
         { author: 'David R. · Belgrade', dog: 'Hungarian Vizsla, 2 yrs', lang: 'EN', text: 'We booked the 14-day sport board & train while traveling. Daily video updates gave total peace of mind, and the handover lessons kept our recall rock solid.' },
         { author: 'Мария К. · Белград', dog: 'Australian Shepherd, 11 mo', lang: 'RU', text: 'In the 5-session base pack we built real engagement and calm street walks in New Belgrade. Practical coaching with zero fluff.' },
-        { author: 'Nikola M. · Novi Sad', dog: 'Belgian Malinois, 1.5 yrs', lang: 'SR', text: 'Finally an experienced instructor running advanced obedience, NoseWork, and BH groups in an open unfenced park. Deep understanding of working breeds.' },
+        { author: 'Nikola M. · Novi Sad', dog: 'Belgian Malinois, 1.5 yrs', lang: 'SR', text: 'Finally an experienced instructor running advanced obedience, NoseWork, and BH groups in an open unfenced park. Clear structure and real understanding of dogs.' },
       ],
     },
     quiz: {
@@ -977,7 +977,7 @@ export const TRANSLATIONS = {
             'NoseWork (NW)',
             'BH / mini-agility / Fast-Track',
             'Disc dog (frisbee) & sport drive',
-            'Working-temperament coaching (VND)',
+            'Focus & drive coaching (VND)',
             'Puppy foundation',
             'Sport Mini-Hotel stay',
           ],
@@ -1011,15 +1011,15 @@ export const TRANSLATIONS = {
       title: 'Answers before we meet',
       items: [
         { q: 'What is included in the 15,000 RSD base package?', a: 'Five 60-minute private sessions (3,000 RSD each), a roadmap tailored to your dog’s temperament (VND), homework after every session, and Telegram support (@Leonic66) between visits.' },
-        { q: 'Why do you cap private coaching at 10 sessions per week?', a: 'To protect quality and personal involvement. Staying boutique lets me prepare for every dog, run open-park groups properly, and dedicate full attention to mini-hotel guests.' },
+        { q: 'Why do refinement groups take place in an open, unfenced park?', a: 'Because true reliability is built among real passersby, dogs, and scents — not behind a fence. Skills transfer straight into your daily walks.' },
         { q: 'What are NoseWork (NW) and Fast-Track?', a: 'NoseWork is structured scent detection open to dogs of all ages and sizes for deep mental enrichment. Fast-Track is a sport discipline I created blending agility with practical obedience.' },
-        { q: 'Do you also coach small or non-working breeds?', a: 'Yes — as seen on my Instagram, even a 5-year-old Chihuahua (Lyutsik) is thriving in BH and mini-agility foundations. Motivation and an engaged owner are what count.' },
-        { q: 'Do you take aggression or anti-scavenging cases?', a: 'No — I state this openly upfront. I do not work with aggression of any kind or standalone food-scavenging cases. My craft is city obedience, handler partnership, canine sports (NW, BH, Fast-Track, frisbee), and working-dog training.' },
+        { q: 'Do you also coach small breeds?', a: 'Yes — as seen on my Instagram, even a 5-year-old Chihuahua (Lyutsik) is thriving in BH and mini-agility foundations. Motivation and an engaged owner are what count.' },
+        { q: 'Do you take aggression or anti-scavenging cases?', a: 'No — I state this openly upfront. I do not work with aggression of any kind or standalone food-scavenging cases. My craft is city obedience, handler partnership, and canine sports (NW, BH, Fast-Track, frisbee).' },
         { q: 'Will board & train results last once my dog comes home?', a: 'Yes — every sport boarding package includes 2–3 in-person Handover lessons with you to transfer every marker, cue, and routine.' },
       ],
     },
     footer: {
-      tagline: 'Leonid Vakalov — working-dog & sport instructor, NoseWork coach. Belgrade & Novi Sad.',
+      tagline: 'Leonid Vakalov — dog training & sport instructor, NoseWork coach. Belgrade & Novi Sad.',
       contactsTitle: 'Contact & Social',
       quickTitle: 'Navigation',
       rights: 'All rights reserved.',
