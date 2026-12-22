@@ -8,8 +8,8 @@ import {
 import { TRANSLATIONS } from './i18n.js';
 
 const SERVICE_IMAGES = {
-  mobile: './assets/mobile-city.jpg',
-  groups: './assets/group-training.jpg',
+  mobile: './assets/real/shepherd-park.jpg',
+  groups: './assets/real/plyusha-frisbee-enhanced.jpg',
   hotel: './assets/mini-hotel.jpg',
 };
 
@@ -100,10 +100,14 @@ function renderStaticI18n() {
 
   const aboutInsta = document.getElementById('aboutInstaBtn');
   if (aboutInsta) aboutInsta.href = SITE_CONFIG.instagramUrl;
+  const aboutTgGroup = document.getElementById('aboutTgGroupBtn');
+  if (aboutTgGroup) aboutTgGroup.href = SITE_CONFIG.telegramGroupUrl;
   const aboutTg = document.getElementById('aboutTgBtn');
   if (aboutTg) aboutTg.href = buildMessengerLink('telegram', t.quiz.msgHeader);
   const instaFollow = document.getElementById('instaSectionFollowBtn');
   if (instaFollow) instaFollow.href = SITE_CONFIG.instagramUrl;
+  const instaTgGroup = document.getElementById('instaSectionTgGroupBtn');
+  if (instaTgGroup) instaTgGroup.href = SITE_CONFIG.telegramGroupUrl;
   const instaFb = document.getElementById('instaSectionFbBtn');
   if (instaFb) instaFb.href = SITE_CONFIG.facebookGroupUrl;
   const reviewsLink = document.getElementById('reviewsSocialLink');
@@ -121,8 +125,12 @@ function renderDirectContacts() {
   if (card) {
     const rows = [
       `<div class="direct-row">
-        <span class="mono-label">Telegram</span>
+        <span class="mono-label">Telegram (Direct)</span>
         <a href="${buildMessengerLink('telegram', getT().quiz.msgHeader)}" class="direct-value" target="_blank" rel="noopener noreferrer">@${SITE_CONFIG.telegramUsername}</a>
+      </div>`,
+      `<div class="direct-row">
+        <span class="mono-label">Telegram Group</span>
+        <a href="${SITE_CONFIG.telegramGroupUrl}" class="direct-value" target="_blank" rel="noopener noreferrer">${SITE_CONFIG.telegramGroupHandle} →</a>
       </div>`,
       `<div class="direct-row">
         <span class="mono-label">Instagram</span>
@@ -150,6 +158,7 @@ function renderDirectContacts() {
   if (footerList) {
     const items = [
       `<li><a href="${buildMessengerLink('telegram', getT().quiz.msgHeader)}" target="_blank" rel="noopener noreferrer">Telegram: @${SITE_CONFIG.telegramUsername}</a></li>`,
+      `<li><a href="${SITE_CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">Telegram Group: ${SITE_CONFIG.telegramGroupHandle}</a></li>`,
       `<li><a href="${SITE_CONFIG.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram: ${SITE_CONFIG.instagramHandle}</a></li>`,
       `<li><a href="${SITE_CONFIG.facebookGroupUrl}" target="_blank" rel="noopener noreferrer">Facebook Group</a></li>`,
     ];
@@ -309,11 +318,19 @@ function renderInstagram() {
     .map(
       (post) => `
       <a class="insta-card ${post.type === 'reel' ? 'is-reel' : ''}" href="${post.url}" target="_blank" rel="noopener noreferrer">
-        <div class="insta-card-top">
-          <span class="insta-tag">${post.tag[state.lang] || post.tag.ru}</span>
-          <span class="insta-date-pill">${post.type === 'reel' ? '▶ ' : ''}${post.date[state.lang] || post.date.ru}</span>
-        </div>
+        ${
+          post.image
+            ? `<div class="insta-card-media">
+                <img src="${post.image}" alt="${escapeHtml(post.title[state.lang] || post.title.ru)}" loading="lazy" />
+                <span class="insta-date-pill insta-date-overlay">${post.type === 'reel' ? '▶ ' : ''}${post.date[state.lang] || post.date.ru}</span>
+              </div>`
+            : `<div class="insta-card-top">
+                <span class="insta-tag">${post.tag[state.lang] || post.tag.ru}</span>
+                <span class="insta-date-pill">${post.type === 'reel' ? '▶ ' : ''}${post.date[state.lang] || post.date.ru}</span>
+              </div>`
+        }
         <div class="insta-card-body">
+          ${post.image ? `<span class="insta-tag">${post.tag[state.lang] || post.tag.ru}</span>` : ''}
           <span class="insta-subject">${post.subject[state.lang] || post.subject.ru}</span>
           <h3 class="insta-card-title">${post.title[state.lang] || post.title.ru}</h3>
           <p class="insta-excerpt">${post.excerpt[state.lang] || post.excerpt.ru}</p>

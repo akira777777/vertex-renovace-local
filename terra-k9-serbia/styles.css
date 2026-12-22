@@ -553,6 +553,28 @@ button, input, textarea {
   gap: 12px;
 }
 
+.about-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-portrait-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  aspect-ratio: 16 / 10;
+  background: var(--bg-sand);
+}
+
+.about-portrait-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
 .credentials-stack {
   display: flex;
   flex-direction: column;
@@ -843,6 +865,35 @@ button, input, textarea {
   border-color: var(--accent-terra);
 }
 
+.insta-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-sand);
+}
+
+.insta-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.45s ease;
+}
+
+.insta-card:hover .insta-card-media img {
+  transform: scale(1.03);
+}
+
+.insta-date-overlay {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(23, 37, 29, 0.84) !important;
+  color: var(--bg-paper) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(246, 243, 236, 0.16);
+}
+
 .insta-card-top {
   padding: 18px 20px 12px;
   display: flex;
@@ -881,7 +932,7 @@ button, input, textarea {
 }
 
 .insta-card-body {
-  padding: 4px 20px 20px;
+  padding: 16px 20px 20px;
   flex: 1;
   display: flex;
   flex-direction: column;
