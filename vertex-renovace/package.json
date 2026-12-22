@@ -1,0 +1,11 @@
+{
+  "name": "vertex-renovace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node js/build-bundle.mjs",
+    "test": "node --test js/*.test.mjs",
+    "check": "npm run build && npm test"
+  }
+}

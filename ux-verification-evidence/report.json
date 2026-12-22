@@ -1,0 +1,202 @@
+{
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "steps": {
+    "httpStatus": 200,
+    "ruInitial": {
+      "url": "http://127.0.0.1:8080/",
+      "htmlLang": "ru",
+      "navLinks": [
+        "Услуги",
+        "Этапы",
+        "Проекты домов",
+        "Портфолио",
+        "Цены",
+        "Калькулятор",
+        "Вопросы",
+        "Контакты"
+      ],
+      "headerCta": "Рассчитать смету",
+      "heroEyebrow": "00 — СТРОИТЕЛЬСТВО ДОМОВ С НУЛЯ И РЕНОВАЦИЯ",
+      "heroTitle": "Архитектурное строительство домов и реконструкция в Чехии",
+      "heroSubtitle": "От проекта и получения разрешения на строительство до передачи ключей от дома стандарта PENB A. Прозрачная постатейная смета, технический надзор и поэтапная оплата в Праге и Среднечешском крае.",
+      "heroPrimaryCta": "Рассчитать бюджет",
+      "heroSecondaryCta": "Смотреть проекты",
+      "heroStartingPrice": "42 000 Kč/м²",
+      "activeLang": "lang-ru",
+      "activeCurr": "curr-czk",
+      "currLabels": [
+        "curr-czk=Kč",
+        "curr-eur=€"
+      ],
+      "headerPos": "sticky",
+      "brandName": "VERTEX",
+      "brandSub": "RENOVACE S.R.O.",
+      "heroImg": {
+        "complete": true,
+        "w": 1344,
+        "h": 756
+      },
+      "logoImg": {
+        "complete": true,
+        "w": 340
+      }
+    },
+    "ruCalcInitial": {
+      "sectionTitle": "Оцените стоимость строительства или ремонта",
+      "resultRange": "5 460 000 – 6 760 000 Kč",
+      "perM2": "42 000 – 52 000 Kč/м²",
+      "duration": "10–13 мес.",
+      "resultOnScreen": true
+    },
+    "afterCs": {
+      "url": "http://127.0.0.1:8080/",
+      "htmlLang": "cs",
+      "navLinks": [
+        "Služby",
+        "Postup",
+        "Typové domy",
+        "Portfolio",
+        "Ceník",
+        "Kalkulačka",
+        "FAQ",
+        "Kontakt"
+      ],
+      "headerCta": "Spočítat rozpočet",
+      "heroEyebrow": "00 — STAVBA DOMŮ NA KLÍČ A REKONSTRUKCE",
+      "heroTitle": "Architektonická výstavba domů a rekonstrukce v Česku",
+      "heroSubtitle": "Od projektu a stavebního povolení až po předání klíčů nízkoenergetického domu PENB A. Transparentní položkový rozpočet, technický dozor a etapové financování v Praze a okolí.",
+      "heroPrimaryCta": "Spočítat rozpočet",
+      "heroSecondaryCta": "Prohlédnout realizace",
+      "heroStartingPrice": "42 000 Kč/m²",
+      "activeLang": "lang-cs",
+      "activeCurr": "curr-czk",
+      "currLabels": [
+        "curr-czk=Kč",
+        "curr-eur=€"
+      ],
+      "headerPos": "sticky",
+      "brandName": "VERTEX",
+      "brandSub": "RENOVACE S.R.O.",
+      "heroImg": {
+        "complete": true,
+        "w": 1344,
+        "h": 756
+      },
+      "logoImg": {
+        "complete": true,
+        "w": 340
+      }
+    },
+    "noReloadAfterCs": true,
+    "afterEn": {
+      "url": "http://127.0.0.1:8080/",
+      "htmlLang": "en",
+      "navLinks": [
+        "Services",
+        "Process",
+        "House Models",
+        "Portfolio",
+        "Pricing",
+        "Calculator",
+        "FAQ",
+        "Contact"
+      ],
+      "headerCta": "Estimate budget",
+      "heroEyebrow": "00 — GROUND-UP CONSTRUCTION & RENOVATION",
+      "heroTitle": "Architectural home construction and renovation in Czechia",
+      "heroSubtitle": "From architectural design and building permits to handing over keys to a PENB A low-energy home. Itemized budgets, independent site supervision, and stage-based payments across Prague and Central Bohemia.",
+      "heroPrimaryCta": "Calculate budget",
+      "heroSecondaryCta": "View projects",
+      "heroStartingPrice": "42 000 Kč/m²",
+      "activeLang": "lang-en",
+      "activeCurr": "curr-czk",
+      "currLabels": [
+        "curr-czk=Kč",
+        "curr-eur=€"
+      ],
+      "headerPos": "sticky",
+      "brandName": "VERTEX",
+      "brandSub": "RENOVACE S.R.O.",
+      "heroImg": {
+        "complete": true,
+        "w": 1344,
+        "h": 756
+      },
+      "logoImg": {
+        "complete": true,
+        "w": 340
+      }
+    },
+    "noReloadAfterEn": true,
+    "tiers": [
+      {
+        "tier": "shell",
+        "active": false,
+        "title": "Коробка (Hrubá stavba)",
+        "price": "19 000 – 27 000 Kč/м²"
+      },
+      {
+        "tier": "finish_ready",
+        "active": false,
+        "title": "Под отделку (K dokončení)",
+        "price": "33 000 – 42 000 Kč/м²"
+      },
+      {
+        "tier": "standard",
+        "active": true,
+        "title": "Под ключ — Standard",
+        "price": "42 000 – 52 000 Kč/м²"
+      },
+      {
+        "tier": "comfort",
+        "active": false,
+        "title": "Komfort PENB A",
+        "price": "52 000 – 65 000 Kč/м²"
+      },
+      {
+        "tier": "passive",
+        "active": false,
+        "title": "Premium / Pasivní",
+        "price": "65 000 – 80 000 Kč/м²"
+      }
+    ],
+    "calcCzk": {
+      "resultRange": "6 607 199 – 8 758 253 Kč",
+      "perM2": "36 707 – 48 657 Kč/м²",
+      "reserve": "660 720 – 875 825 Kč",
+      "duration": "9–13 мес.",
+      "areaInput": "180",
+      "plotActive": "plot-slope",
+      "wallActive": "wall-ytong",
+      "tierActive": "finish_ready",
+      "addonProjectChecked": true,
+      "addonEnergyChecked": true,
+      "addonProjectPrice": "+ 160 000 – 380 000 Kč",
+      "breakdownRows": [
+        "Фундамент и коробка51%3 454 199 – 4 396 253 Kč",
+        "Инженерные системы (TZB)28%1 805 000 – 2 470 000 Kč",
+        "Чистовая отделка11%712 800 – 907 200 Kč"
+      ]
+    },
+    "calcEur": {
+      "resultRange": "262 190 – 347 550 €",
+      "perM2": "1 457 – 1 931 €/м²",
+      "reserve": "26 219 – 34 755 €",
+      "activeCurr": "curr-eur",
+      "currPressed": [
+        "curr-czk=false",
+        "curr-eur=true"
+      ],
+      "heroStartingPrice": "1 667 €/м²"
+    },
+    "noReloadAfterCurr": true,
+    "images": {
+      "total": 13,
+      "broken": [],
+      "notComplete": []
+    }
+  },
+  "stepErrors": {}
+}
