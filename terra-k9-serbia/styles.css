@@ -502,28 +502,38 @@ button, input, textarea {
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  grid-template-columns: 1fr 2fr;
+  gap: 28px;
+  align-items: center;
 }
 
 .stat-item {
   border-left: 2px solid rgba(184, 88, 53, 0.45);
-  padding-left: 16px;
+  padding-left: 18px;
+}
+
+.stat-item-wide {
+  border-left-color: var(--accent-terra);
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent-terra);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
 }
 
 .stat-value {
   font-family: var(--font-display);
-  font-size: 2rem;
-  line-height: 1.05;
+  font-size: 1.95rem;
+  line-height: 1.08;
   font-weight: 600;
   color: var(--ink-forest);
 }
 
 .stat-label {
   margin-top: 6px;
-  font-size: 0.84rem;
-  color: var(--ink-muted);
-  line-height: 1.45;
+  font-size: 0.92rem;
+  color: var(--ink-body);
+  line-height: 1.5;
 }
 
 /* ---------------- ABOUT INSTRUCTOR ---------------- */
@@ -1998,7 +2008,7 @@ button, input, textarea {
   }
 
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
   }
 
   .reviews-grid,

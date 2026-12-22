@@ -205,7 +205,7 @@ function renderStats() {
   container.innerHTML = t.stats
     .map(
       (s) => `
-      <div class="stat-item">
+      <div class="stat-item ${s.wide ? 'stat-item-wide' : ''}">
         <div class="stat-value">${s.value}</div>
         <div class="stat-label">${s.label}</div>
       </div>
