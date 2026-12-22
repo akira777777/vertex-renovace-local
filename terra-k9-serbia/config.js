@@ -24,10 +24,9 @@ export const SITE_CONFIG = {
   facebookGroupUrl: 'https://m.facebook.com/groups/1815558478721666/?ref=share',
   googleMapsUrl: '', // Вставьте ссылку на реальную карточку Google Business Profile
 
-  // Вставьте реальный сербский номер (например: phoneDisplay: '+381 60 123 45 67', phoneRaw: '381601234567'),
-  // и кнопки Viber + WhatsApp автоматически включатся на всех трёх языках
-  phoneDisplay: '',
-  phoneRaw: '',
+  // Сербский номер телефона — автоматически включает Viber и WhatsApp на RU / SR / EN
+  phoneDisplay: '+381 62 197 6540',
+  phoneRaw: '381621976540',
 
   // Валюта и базовые тарифы
   rsdPerEur: 117,
