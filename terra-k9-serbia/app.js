@@ -308,26 +308,21 @@ function renderInstagram() {
   gridEl.innerHTML = posts
     .map(
       (post) => `
-      <article class="insta-card">
-        <div class="insta-card-head">
+      <a class="insta-card ${post.type === 'reel' ? 'is-reel' : ''}" href="${post.url}" target="_blank" rel="noopener noreferrer">
+        <div class="insta-card-top">
           <span class="insta-tag">${post.tag[state.lang] || post.tag.ru}</span>
-          <h3 class="insta-card-title">${post.title[state.lang] || post.title.ru}</h3>
+          <span class="insta-date-pill">${post.type === 'reel' ? '▶ ' : ''}${post.date[state.lang] || post.date.ru}</span>
         </div>
-        <div class="insta-embed-wrap">
-          <iframe
-            src="${post.embedUrl}"
-            title="${escapeHtml(post.title[state.lang] || post.title.ru)}"
-            loading="lazy"
-            allowtransparency="true"
-            allowfullscreen="true"
-            scrolling="no"
-          ></iframe>
+        <div class="insta-card-body">
+          <span class="insta-subject">${post.subject[state.lang] || post.subject.ru}</span>
+          <h3 class="insta-card-title">${post.title[state.lang] || post.title.ru}</h3>
+          <p class="insta-excerpt">${post.excerpt[state.lang] || post.excerpt.ru}</p>
         </div>
         <div class="insta-card-foot">
           <span class="insta-handle-chip">${SITE_CONFIG.instagramHandle}</span>
-          <a href="${post.url}" target="_blank" rel="noopener noreferrer">${t.instagram.openPost}</a>
+          <span class="insta-open-link">${t.instagram.openPost}</span>
         </div>
-      </article>
+      </a>
     `
     )
     .join('');
