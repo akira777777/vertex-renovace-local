@@ -30,6 +30,7 @@ const MESSENGER_SHORT = {
 const state = {
   lang: detectInitialLang(),
   currency: localStorage.getItem('terrak9_currency') || 'RSD',
+  clubDiscount: false,
   activeService: 'mobile',
   activeInstaFilter: 'all',
   activeScheduleIdx: 0,
@@ -459,11 +460,21 @@ function renderPricing() {
   const grid = document.getElementById('pricingGrid');
   if (!grid) return;
 
+  const clubBtn = document.getElementById('clubDiscountToggle');
+  if (clubBtn) {
+    clubBtn.classList.toggle('is-active', state.clubDiscount);
+    clubBtn.setAttribute('aria-pressed', String(state.clubDiscount));
+  }
+
   grid.innerHTML = t.pricing.cards
     .map((card) => {
-      const rsd = SITE_CONFIG.prices[card.priceKey];
-      const mainMoney = formatMoney(rsd, state.currency);
-      const secMoney = formatSecondaryMoney(rsd, state.currency);
+      const baseRsd = SITE_CONFIG.prices[card.priceKey];
+      const finalRsd = state.clubDiscount ? Math.round(baseRsd * 0.9) : baseRsd;
+      const mainMoney = formatMoney(finalRsd, state.currency);
+      const oldMoney = state.clubDiscount
+        ? `<span class="price-old">${formatMoney(baseRsd, state.currency)}</span>`
+        : '';
+      const secMoney = formatSecondaryMoney(finalRsd, state.currency);
       const extraHtml = card.extraNoteKey
         ? `<div class="price-extra">${card.extraNotePrefix} ${formatMoney(SITE_CONFIG.prices[card.extraNoteKey], state.currency)}${card.extraNoteSuffix || ''}</div>`
         : '';
@@ -474,7 +485,7 @@ function renderPricing() {
           <h3>${card.name}</h3>
           <p class="price-subtitle">${card.subtitle}</p>
           <div class="price-amount-block">
-            <div class="price-main">${mainMoney}</div>
+            <div class="price-main">${oldMoney}${mainMoney}</div>
             <div class="price-meta">
               <span>${secMoney}</span>
               <span>${card.unit}</span>
@@ -495,6 +506,16 @@ function renderPricing() {
   grid.querySelectorAll('[data-price-cta]').forEach((btn) => {
     btn.addEventListener('click', () => jumpToQuizWithService(btn.dataset.priceCta));
   });
+
+  const clubCtaBtn = document.getElementById('clubBannerCtaBtn');
+  if (clubCtaBtn) {
+    clubCtaBtn.onclick = () => {
+      state.quizData.note = t.pricing.clubQuizNote;
+      state.quizStep = 0;
+      renderQuiz();
+      document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+    };
+  }
 }
 
 function renderCoverageAndReviews() {
@@ -858,6 +879,14 @@ function bindGlobalControls() {
       renderAll();
     });
   });
+
+  const clubToggle = document.getElementById('clubDiscountToggle');
+  if (clubToggle) {
+    clubToggle.addEventListener('click', () => {
+      state.clubDiscount = !state.clubDiscount;
+      renderPricing();
+    });
+  }
 
   const menuToggle = document.getElementById('mobileMenuToggle');
   const drawer = document.getElementById('mobileDrawer');

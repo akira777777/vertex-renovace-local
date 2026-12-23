@@ -170,6 +170,12 @@ export const TRANSLATIONS = {
       lead: 'Честные цены сразу на сайте. Выбирайте удобную валюту отображения — расчёт ведётся в сербских динарах.',
       limitBadge: 'Индивидуальный формат · Белград & Нови-Сад · RU / SR / EN',
       popularBadge: 'Рекомендуемый старт',
+      clubToggle: 'Клубная карта −10%',
+      clubBannerTag: 'Клубная привилегия',
+      clubBannerTitle: 'Клубная карта — скидка 10% на все услуги',
+      clubBannerText: 'Действует на индивидуальные выездные занятия, базовый пакет, группы спортивного совершенствования и мини-гостиницу. Включите переключатель выше, чтобы увидеть цены по карте.',
+      clubCta: 'Узнать про клубную карту',
+      clubQuizNote: 'Интересует оформление клубной карты (−10% на все услуги)',
       cards: [
         {
           id: 'single',
@@ -506,6 +512,12 @@ export const TRANSLATIONS = {
       lead: 'Transparentne cene odmah na sajtu. Izaberite valutu prikaza — obračun se vrši u dinarima.',
       limitBadge: 'Individualan pristup · Beograd & Novi Sad · SR / RU / EN',
       popularBadge: 'Preporučeni start',
+      clubToggle: 'Klubska kartica −10%',
+      clubBannerTag: 'Klubska pogodnost',
+      clubBannerTitle: 'Klubska kartica — 10% popusta na sve usluge',
+      clubBannerText: 'Važi za individualne časove na adresi, osnovni paket, grupe sportskog usavršavanja i mini-pansion. Uključite opciju iznad da vidite cene sa karticom.',
+      clubCta: 'Pitaj za klubsku karticu',
+      clubQuizNote: 'Zanima me klubska kartica (−10% na sve usluge)',
       cards: [
         {
           id: 'single',
@@ -842,6 +854,12 @@ export const TRANSLATIONS = {
       lead: 'Upfront pricing right on the page. Toggle your preferred display currency anytime.',
       limitBadge: 'Personal coaching · Belgrade & Novi Sad · EN / SR / RU',
       popularBadge: 'Recommended Start',
+      clubToggle: 'Club Card −10%',
+      clubBannerTag: 'Club Benefit',
+      clubBannerTitle: 'Club Card — 10% off all services',
+      clubBannerText: 'Applies to mobile private sessions, the 5-session base pack, sport refinement groups, and mini-hotel stays. Toggle the switch above to preview Club Card rates.',
+      clubCta: 'Ask About Club Card',
+      clubQuizNote: 'Interested in getting the Club Card (10% off all services)',
       cards: [
         {
           id: 'single',
