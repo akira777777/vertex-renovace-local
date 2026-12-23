@@ -469,15 +469,18 @@ function renderPricing() {
   grid.innerHTML = t.pricing.cards
     .map((card) => {
       const baseRsd = SITE_CONFIG.prices[card.priceKey];
-      const finalRsd = state.clubDiscount ? Math.round(baseRsd * 0.9) : baseRsd;
+      const isHotelDiscounted = state.clubDiscount && card.id === 'hotel';
+      const finalRsd = isHotelDiscounted ? Math.round(baseRsd * 0.9) : baseRsd;
       const mainMoney = formatMoney(finalRsd, state.currency);
-      const oldMoney = state.clubDiscount
+      const oldMoney = isHotelDiscounted
         ? `<span class="price-old">${formatMoney(baseRsd, state.currency)}</span>`
         : '';
       const secMoney = formatSecondaryMoney(finalRsd, state.currency);
-      const extraHtml = card.extraNoteKey
-        ? `<div class="price-extra">${card.extraNotePrefix} ${formatMoney(SITE_CONFIG.prices[card.extraNoteKey], state.currency)}${card.extraNoteSuffix || ''}</div>`
-        : '';
+      const extraHtml = isHotelDiscounted
+        ? `<div class="price-extra">${state.lang === 'sr' ? '2. boravak −5% (1.900 RSD) · 3.+ −10% max' : state.lang === 'en' ? '2nd stay −5% (1,900 RSD) · 3rd+ −10% max' : '2-й визит −5% (1 900 RSD) · 3-й+ −10% макс.'}</div>`
+        : card.extraNoteKey
+          ? `<div class="price-extra">${card.extraNotePrefix} ${formatMoney(SITE_CONFIG.prices[card.extraNoteKey], state.currency)}${card.extraNoteSuffix || ''}</div>`
+          : '';
 
       return `
         <article class="price-card ${card.featured ? 'is-featured' : ''}">
