@@ -1366,6 +1366,23 @@ button, input, textarea {
   color: rgba(246, 243, 236, 0.78);
 }
 
+.club-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.club-banner .btn-outline {
+  border-color: rgba(246, 243, 236, 0.35);
+  color: var(--bg-paper);
+}
+
+.club-banner .btn-outline:hover {
+  border-color: #F0B092;
+  background: rgba(246, 243, 236, 0.08);
+}
+
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

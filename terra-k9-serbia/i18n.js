@@ -175,6 +175,7 @@ export const TRANSLATIONS = {
       clubBannerTitle: 'Клубная карта — скидка 10% на все услуги',
       clubBannerText: 'Действует на индивидуальные выездные занятия, базовый пакет, группы спортивного совершенствования и мини-гостиницу. Включите переключатель выше, чтобы увидеть цены по карте.',
       clubCta: 'Узнать про клубную карту',
+      clubCardOpen: 'Открыть карту с QR →',
       clubQuizNote: 'Интересует оформление клубной карты (−10% на все услуги)',
       cards: [
         {
@@ -517,6 +518,7 @@ export const TRANSLATIONS = {
       clubBannerTitle: 'Klubska kartica — 10% popusta na sve usluge',
       clubBannerText: 'Važi za individualne časove na adresi, osnovni paket, grupe sportskog usavršavanja i mini-pansion. Uključite opciju iznad da vidite cene sa karticom.',
       clubCta: 'Pitaj za klubsku karticu',
+      clubCardOpen: 'Otvori karticu sa QR →',
       clubQuizNote: 'Zanima me klubska kartica (−10% na sve usluge)',
       cards: [
         {
@@ -859,6 +861,7 @@ export const TRANSLATIONS = {
       clubBannerTitle: 'Club Card — 10% off all services',
       clubBannerText: 'Applies to mobile private sessions, the 5-session base pack, sport refinement groups, and mini-hotel stays. Toggle the switch above to preview Club Card rates.',
       clubCta: 'Ask About Club Card',
+      clubCardOpen: 'Open Card with QR →',
       clubQuizNote: 'Interested in getting the Club Card (10% off all services)',
       cards: [
         {
