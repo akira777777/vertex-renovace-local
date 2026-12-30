@@ -2415,6 +2415,7 @@ function calc_esc(value) {
 }
 
 function calc_clampArea(value) {
+  if (value === null || value === undefined || String(value).trim() === '') return CALC_DEFAULT_AREA;
   const num = Number(value);
   if (!Number.isFinite(num)) return CALC_DEFAULT_AREA;
   return Math.min(CALC_MAX_AREA, Math.max(CALC_MIN_AREA, Math.round(num)));
@@ -6116,10 +6117,10 @@ const APP_EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const APP_LEADS_STORAGE_KEY = 'vertex_leads_log';
 
 const APP_CALC_PRESETS = {
-  turnkey: { mode: 'new-build', tier: 'standard', addons: [] },
-  shell: { mode: 'new-build', tier: 'shell', addons: [] },
-  renovation: { mode: 'renovation', tier: 'complete', addons: [] },
-  facade: { mode: 'renovation', tier: 'medium', addons: ['energy'] },
+  turnkey: { mode: 'new-build', tier: 'standard', plot: 'flat', wall: 'ceramic', addons: [] },
+  shell: { mode: 'new-build', tier: 'shell', plot: 'flat', wall: 'ceramic', addons: [] },
+  renovation: { mode: 'renovation', tier: 'medium', plot: 'flat', addons: [] },
+  facade: { mode: 'renovation', tier: 'medium', plot: 'flat', addons: ['energy'] },
 };
 
 const APP_BRIEF_LABELS = {
@@ -6446,6 +6447,8 @@ function app_wireCalcPresets() {
         applyPresetConfig({
           mode: preset.mode,
           tier: preset.tier,
+          plot: preset.plot,
+          wall: preset.wall,
           addons: [...preset.addons],
         });
       }

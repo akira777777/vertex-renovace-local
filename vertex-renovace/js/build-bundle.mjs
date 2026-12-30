@@ -35,4 +35,4 @@ const parts = files.map((name) => {
 
 const bundle = `(function () {\n"use strict";\n\n${parts.join('\n\n')}\n\n})();\n`;
 fs.writeFileSync(path.join(dir, 'bundle.js'), bundle);
-console.log(`wrote bundle.js (${bundle.length} bytes) from ${files.join(', ')}`);
+console.log(`wrote bundle.js (${Buffer.byteLength(bundle)} bytes) from ${files.join(', ')}`);

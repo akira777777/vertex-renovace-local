@@ -551,6 +551,7 @@ function calc_esc(value) {
 }
 
 function calc_clampArea(value) {
+  if (value === null || value === undefined || String(value).trim() === '') return CALC_DEFAULT_AREA;
   const num = Number(value);
   if (!Number.isFinite(num)) return CALC_DEFAULT_AREA;
   return Math.min(CALC_MAX_AREA, Math.max(CALC_MIN_AREA, Math.round(num)));

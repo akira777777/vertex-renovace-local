@@ -1,7 +1,7 @@
 ﻿const { chromium } = require('playwright');
 const fs = require('fs');
 
-const EVID = 'C:/Users/fear7/Downloads/vertex-renovace-local/ux-verification-evidence';
+const EVID = require('path').join(__dirname, '..', '..', 'archive', 'ux-verification-evidence').replace(/\\/g, '/');
 fs.mkdirSync(EVID, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -173,3 +173,4 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await browser.close();
   process.exit(0);
 })().catch((e) => { console.error('FATAL', e); process.exit(1); });
+

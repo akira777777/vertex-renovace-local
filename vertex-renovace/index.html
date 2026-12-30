@@ -33,7 +33,7 @@
     "description": "Строительство семейных домов с нуля, hrubá stavba, энергоэффективные дома PENB A и комплексная реконструкция в Праге и Среднечешском крае.",
     "telephone": "+420228885490",
     "email": "info@vertexrenovace.cz",
-    "priceRange": "CZK",
+    "priceRange": "$$",
     "areaServed": [
       { "@type": "City", "name": "Praha" },
       { "@type": "AdministrativeArea", "name": "Středočeský kraj" }
@@ -47,6 +47,7 @@
     }
   }
   </script>
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="assets/brand/favicon-64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
   <link rel="preload" as="image" href="assets/projects/hero-house.jpg" fetchpriority="high">
@@ -191,7 +192,7 @@
           <article class="service-card reveal">
             <div class="service-media">
               <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="opacity:0.35">
-                <rect x="14" y="22" w="36" h="34" rx="2" stroke="#C6A15A" stroke-width="1.5"/>
+                <rect x="14" y="22" width="36" height="34" rx="2" stroke="#C6A15A" stroke-width="1.5"/>
                 <rect x="14" y="22" width="36" height="14" rx="1" stroke="#C6A15A" stroke-width="1.5"/>
                 <line x1="32" y1="22" x2="32" y2="56" stroke="#C6A15A" stroke-width="1" stroke-opacity="0.4"/>
               </svg>
@@ -522,9 +523,9 @@
           </div>
 
           <div id="ba-stage" class="ba-stage" style="--ba-pos: 50%;" aria-label="Сравнение до и после" data-i18n-aria-label="aria_ba_slider" tabindex="0">
-            <img id="ba-before-img" class="ba-img ba-before" src="assets/projects/project-04.jpg" alt="До · Hrubá stavba" width="1248" height="832" loading="lazy" decoding="async">
-            <img id="ba-after-img" class="ba-img ba-after" src="assets/projects/project-01.jpg" alt="После · Под ключ" width="1248" height="832" loading="lazy" decoding="async">
+            <img id="ba-after-img" class="ba-img ba-after" src="assets/projects/project-01.jpg" alt="После · Под ключ" data-i18n-alt="alt_ba_after" width="1248" height="832" loading="lazy" decoding="async">
             <div class="ba-before-layer">
+              <img id="ba-before-img" class="ba-img ba-before" src="assets/projects/project-04.jpg" alt="До · Hrubá stavba" data-i18n-alt="alt_ba_before" width="1248" height="832" loading="lazy" decoding="async">
             </div>
             <span class="ba-tag ba-tag-before" data-i18n="ba_label_before">До · Hrubá stavba</span>
             <span class="ba-tag ba-tag-after" data-i18n="ba_label_after">После · Под ключ</span>
@@ -706,126 +707,7 @@
                 <th scope="col" data-i18n="col_note">Примечание</th>
               </tr>
             </thead>
-            <tbody id="pricing-table-body">
-              <!-- Новое строительство -->
-              <tr data-tab="new-build">
-                <td>Дом под ключ — Стандарт</td>
-                <td>Фундамент, коробка, кровля, окна, инженерия, чистовая отделка</td>
-                <td class="price-cell">42 000 – 52 000 Kč/м²</td>
-                <td>DPH 12 %</td>
-              </tr>
-              <tr data-tab="new-build">
-                <td>Дом под ключ — Komfort PENB A</td>
-                <td>Низкоэнергетический контур, тепловой насос, рекуперация, чистовая отделка</td>
-                <td class="price-cell">52 000 – 65 000 Kč/м²</td>
-                <td>DPH 12 %</td>
-              </tr>
-              <tr data-tab="new-build">
-                <td>Дом под ключ — Пассивный / Premium</td>
-                <td>Пассивный стандарт, blower-door тест, ФВЭ, умный дом</td>
-                <td class="price-cell">65 000 – 80 000 Kč/м²</td>
-                <td>DPH 12 %</td>
-              </tr>
-              <tr data-tab="new-build">
-                <td>Коробка (Hrubá stavba)</td>
-                <td>Плита, стены, перекрытия, кровля, энергоэффективное остекление</td>
-                <td class="price-cell">19 000 – 27 000 Kč/м²</td>
-                <td>DPH 12 %</td>
-              </tr>
-              <tr data-tab="new-build">
-                <td>Фасад, кровля и инженерия</td>
-                <td>Утепление ETICS, замена кровли, тепловые насосы, ФВЭ, дренаж</td>
-                <td class="price-cell">от 1 900 Kč/м²</td>
-                <td>DPH 12 %</td>
-              </tr>
-              <!-- Реконструкция -->
-              <tr data-tab="renovation">
-                <td>Косметическая обнова</td>
-                <td>Покраска, полы, свет без сноса перегородок</td>
-                <td class="price-cell">3 500 – 7 000 Kč/м²</td>
-                <td>DPH 12 %</td>
-              </tr>
-              <tr data-tab="renovation">
-                <td>Средняя реконструкция</td>
-                <td>Обновление сетей, санузлов и отделки</td>
-                <td class="price-cell">8 500 – 14 500 Kč/м²</td>
-                <td>DPH 12 %</td>
-              </tr>
-              <tr data-tab="renovation">
-                <td>Полная реконструкция</td>
-                <td>Перепланировка, все сети и чистовая отделка под ключ</td>
-                <td class="price-cell">16 000 – 30 000 Kč/м²</td>
-                <td>DPH 12 %</td>
-              </tr>
-              <tr data-tab="renovation">
-                <td>Капитальная / сложная</td>
-                <td>Усиление конструкций, кровля, пристройки, статика</td>
-                <td class="price-cell">24 000 – 38 000 Kč/м²</td>
-                <td>DPH 12 %</td>
-              </tr>
-              <!-- Отдельные этапы -->
-              <tr data-tab="stages">
-                <td>Проект, изыскания и разрешения</td>
-                <td>Геология, радоновый тест, архитектурное решение, stavební povolení</td>
-                <td class="price-cell">от 160 000 Kč</td>
-                <td>7% бюджета, этап 1 из 6</td>
-              </tr>
-              <tr data-tab="stages">
-                <td>Фундамент и коробка</td>
-                <td>Земляные работы, плита, несущие стены, кровля, окна</td>
-                <td class="price-cell">от 45% бюджета</td>
-                <td>Этап 2 из 6</td>
-              </tr>
-              <tr data-tab="stages">
-                <td>Инженерные системы (TZB)</td>
-                <td>Электрика, вода, канализация, тепловой насос, рекуперация</td>
-                <td class="price-cell">от 20% бюджета</td>
-                <td>Этап 3 из 6</td>
-              </tr>
-              <tr data-tab="stages">
-                <td>Чистовая отделка и интерьеры</td>
-                <td>Штукатурки, стяжки, плитка, сантехника, полы, двери, свет</td>
-                <td class="price-cell">от 18% бюджета</td>
-                <td>Этап 4 из 6</td>
-              </tr>
-              <tr data-tab="stages">
-                <td>Наружные работы и участок</td>
-                <td>Террасы, мощение, ограждение, отмостка, ливневая канализация</td>
-                <td class="price-cell">от 10% бюджета</td>
-                <td>Этап 5 из 6</td>
-              </tr>
-              <tr data-tab="stages">
-                <td>Технадзор, сдача и гарантия</td>
-                <td>Пусконаладка, исполнительная документация, kolaudace, гарантия 60 мес.</td>
-                <td class="price-cell">включено</td>
-                <td>Этап 6 из 6</td>
-              </tr>
-              <!-- Узкие работы -->
-              <tr data-tab="trades">
-                <td>Кладка плитки</td>
-                <td>Пол и стены санузла, кухни, прихожей: раскладка, резка, затирка</td>
-                <td class="price-cell">от 550 Kč/м²</td>
-                <td>Работа, материал отдельно</td>
-              </tr>
-              <tr data-tab="trades">
-                <td>Муж на час</td>
-                <td>Мелкий ремонт: сборка мебели, крепёж, регулировка, замена</td>
-                <td class="price-cell">от 650 Kč/час</td>
-                <td>Минимум 2 часа на выезд</td>
-              </tr>
-              <tr data-tab="trades">
-                <td>Сантехник и электрик</td>
-                <td>Точечный выезд без реконструкции всего дома</td>
-                <td class="price-cell">от 850 Kč/час</td>
-                <td>Без проекта и ревизии сети</td>
-              </tr>
-              <tr data-tab="trades">
-                <td>Ламинат и покраска</td>
-                <td>Чистая отделка одной комнаты или квартиры: пол и стены</td>
-                <td class="price-cell">от 280 Kč/м²</td>
-                <td>Грунт и два слоя краски</td>
-              </tr>
-            </tbody>
+            <tbody id="pricing-table-body"></tbody>
           </table>
         </div>
       </div>

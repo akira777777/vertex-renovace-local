@@ -7,10 +7,10 @@ const APP_EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const APP_LEADS_STORAGE_KEY = 'vertex_leads_log';
 
 const APP_CALC_PRESETS = {
-  turnkey: { mode: 'new-build', tier: 'standard', addons: [] },
-  shell: { mode: 'new-build', tier: 'shell', addons: [] },
-  renovation: { mode: 'renovation', tier: 'complete', addons: [] },
-  facade: { mode: 'renovation', tier: 'medium', addons: ['energy'] },
+  turnkey: { mode: 'new-build', tier: 'standard', plot: 'flat', wall: 'ceramic', addons: [] },
+  shell: { mode: 'new-build', tier: 'shell', plot: 'flat', wall: 'ceramic', addons: [] },
+  renovation: { mode: 'renovation', tier: 'medium', plot: 'flat', addons: [] },
+  facade: { mode: 'renovation', tier: 'medium', plot: 'flat', addons: ['energy'] },
 };
 
 const APP_BRIEF_LABELS = {
@@ -337,6 +337,8 @@ function app_wireCalcPresets() {
         applyPresetConfig({
           mode: preset.mode,
           tier: preset.tier,
+          plot: preset.plot,
+          wall: preset.wall,
           addons: [...preset.addons],
         });
       }
