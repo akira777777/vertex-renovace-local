@@ -805,16 +805,16 @@ async function pf_handleSlotPhotoUpload(slot, file) {
 }
 
 function pf_syncBodyOverflow() {
-  const anyModalOpen = pf_activeModalSlotId !== null
-    || pf_editingSlotId !== null
-    || Boolean(document.querySelector('.modal:not(.hidden)'));
+  const anyModalOpen = pf_activeModalSlotId !== null ||
+    pf_editingSlotId !== null ||
+    Boolean(document.querySelector('.modal:not(.hidden)'));
   document.body.classList.toggle('modal-open', anyModalOpen);
 }
 
 function pf_trapModalFocus(event, modal) {
   if (event.key !== 'Tab' || !modal) return;
   const focusables = Array.from(
-    modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'),
   ).filter((el) => el.offsetParent !== null);
   if (!focusables.length) return;
   const first = focusables[0];
@@ -881,7 +881,7 @@ function pf_populateModal(slot) {
             <span class="modal-spec-label">${pf_escapeHtml(spec.label)}</span>
             <strong class="modal-spec-value">${pf_escapeHtml(spec.value)}</strong>
           </div>
-        `
+        `,
       )
       .join('');
   }
@@ -1674,7 +1674,7 @@ function pf_wireBeforeAfter() {
     });
   }
 
-  const handleBaUpload = async (file, storageKey, targetImg, toastKey) => {
+  const handleBaUpload = async(file, storageKey, targetImg, toastKey) => {
     const ui = pf_getUi();
     if (!file || !file.type || !file.type.startsWith('image/')) {
       pf_showPortfolioToast(ui.toastBadType, true);
@@ -1779,11 +1779,11 @@ function pf_wireModal() {
           const allSlots = pf_getAllSlots();
           const alreadyPrefilledByModal = allSlots.some((item) =>
             Object.values(PF_UI_COPY).some((copy) =>
-              currentVal.startsWith(`${copy.modalRefPrefix} ${pf_getLocalized(item.title, lang)}`)
-              || currentVal.startsWith(`${copy.modalRefPrefix} ${item.title?.ru || ''}`)
-              || currentVal.startsWith(`${copy.modalRefPrefix} ${item.title?.cs || ''}`)
-              || currentVal.startsWith(`${copy.modalRefPrefix} ${item.title?.en || ''}`)
-            )
+              currentVal.startsWith(`${copy.modalRefPrefix} ${pf_getLocalized(item.title, lang)}`) ||
+              currentVal.startsWith(`${copy.modalRefPrefix} ${item.title?.ru || ''}`) ||
+              currentVal.startsWith(`${copy.modalRefPrefix} ${item.title?.cs || ''}`) ||
+              currentVal.startsWith(`${copy.modalRefPrefix} ${item.title?.en || ''}`),
+            ),
           );
           if (!currentVal || alreadyPrefilledByModal) {
             msgField.value = refLine;

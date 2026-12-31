@@ -1,4 +1,4 @@
-export const EXCHANGE_RATE_EUR = 25.2;
+﻿export const EXCHANGE_RATE_EUR = 25.2;
 
 const I18N_SUPPORTED_LANGS = ['ru', 'cs', 'en'];
 const I18N_SUPPORTED_CURRENCIES = ['CZK', 'EUR'];
@@ -356,7 +356,13 @@ export const TRANSLATIONS = {
     footer_legal_title: 'Реквизиты',
     footer_rights: 'Все права защищены.',
     footer_vat_footer: 'Ценовые ориентиры 2026 г. указаны с DPH 12 % для жилых домов до 350 м².',
-  },
+      // Cookie
+    cookie_title: 'Файлы cookie и конфиденциальность',
+    cookie_desc: 'Мы используем файлы cookie для работы сайта, аналитики и сохранения ваших настроек языка и калькулятора. Продолжая, вы соглашаетесь с нашей политикой конфиденциальности.',
+    cookie_policy: 'Политика конфиденциальности',
+    cookie_accept: 'Принять все',
+    cookie_essential: 'Только необходимые',
+},
 
   cs: {
     meta_title: 'Vertex Renovace s.r.o. — Stavba domů na klíč a rekonstrukce v ČR',
@@ -684,6 +690,13 @@ export const TRANSLATIONS = {
     footer_legal_title: 'Údaje o firmě',
     footer_rights: 'Všechna práva vyhrazena.',
     footer_vat_footer: 'Cenové orientace pro rok 2026 jsou uvedeny včetně DPH 12 % pro domy do 350 m².',
+    // Cookie
+    cookie_title: 'Soubory cookie a ochrana soukromí',
+    cookie_desc: 'Používáme soubory cookie pro provoz webu, analýzy a uložení vašeho nastavení jazyka a kalkulačky. Pokračováním souhlasíte s našimi zásadami ochrany osobních údajů.',
+    cookie_policy: 'Zásady ochrany osobních údajů',
+    cookie_accept: 'Přijmout vše',
+    cookie_essential: 'Pouze nezbytné',
+
   },
 
   en: {
@@ -1012,6 +1025,13 @@ export const TRANSLATIONS = {
     footer_legal_title: 'Company details',
     footer_rights: 'All rights reserved.',
     footer_vat_footer: '2026 benchmark pricing includes 12% VAT (DPH 12 %) for residences up to 350 m².',
+    // Cookie
+    cookie_title: 'Cookies and Privacy',
+    cookie_desc: 'We use cookies for site operation, analytics, and saving your language and calculator settings. By continuing, you agree to our privacy policy.',
+    cookie_policy: 'Privacy Policy',
+    cookie_accept: 'Accept all',
+    cookie_essential: 'Essential only',
+
   },
 };
 
@@ -1688,7 +1708,60 @@ function i18n_applyTranslations() {
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) {
     metaDesc.setAttribute('content', t('meta_desc'));
+  }  // Open Graph & Twitter
+  const ogTitle = document.getElementById('meta-og-title');
+  if (ogTitle) ogTitle.setAttribute('content', t('meta_title'));
+
+  const ogDesc = document.getElementById('meta-og-desc');
+  if (ogDesc) ogDesc.setAttribute('content', t('meta_desc'));
+
+  const ogLocale = document.getElementById('meta-og-locale');
+  if (ogLocale) {
+    const localeMap = { ru: 'ru_RU', cs: 'cs_CZ', en: 'en_US' };
+    ogLocale.setAttribute('content', localeMap[state.lang] || 'ru_RU');
   }
+
+  const canonical = document.getElementById('link-canonical');
+  if (canonical) {
+    const langSuffix = state.lang !== 'ru' ? '?lang=' + state.lang : '';
+    canonical.setAttribute('href', 'https://vertex-renovace.vercel.app/' + langSuffix);
+  }
+
+  const twTitle = document.getElementById('meta-twitter-title');
+  if (twTitle) twTitle.setAttribute('content', t('meta_title'));
+
+  const twDesc = document.getElementById('meta-twitter-desc');
+  if (twDesc) twDesc.setAttribute('content', t('meta_desc'));
+
+  // JSON-LD structured data
+  const jsonLd = document.getElementById('json-ld');
+  if (jsonLd) {
+    const ld = {
+      '@context': 'https://schema.org',
+      '@type': 'HomeAndConstructionBusiness',
+      'name': t('meta_title').split(' — ')[0],
+      'url': 'https://vertex-renovace.vercel.app/' + (state.lang !== 'ru' ? '?lang=' + state.lang : ''),
+      'image': 'https://vertex-renovace.vercel.app/assets/brand/brand-banner.jpg',
+      'logo': 'https://vertex-renovace.vercel.app/assets/brand/logo-emblem.png',
+      'description': t('meta_desc'),
+      'telephone': '+420228885490',
+      'email': 'info@vertexrenovace.cz',
+      'priceRange': '',
+      'areaServed': [
+        { '@type': 'City', 'name': 'Praha' },
+        { '@type': 'AdministrativeArea', 'name': 'Středočeský kraj' }
+      ],
+      'address': {
+        '@type': 'PostalAddress',
+        'streetAddress': 'Jindřicha Plachty 596/8',
+        'addressLocality': 'Praha 5',
+        'postalCode': '150 00',
+        'addressCountry': 'CZ'
+      }
+    };
+    jsonLd.textContent = JSON.stringify(ld, null, 2);
+  }
+
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
@@ -1827,6 +1900,32 @@ export function setPricingTab(tabKey) {
   wrap.classList.add('is-refresh');
 }
 
+
+function i18n_wireCookieBanner() {
+  if (typeof document === 'undefined') return;
+  const banner = document.getElementById('cookie-banner');
+  const acceptBtn = document.getElementById('cookie-accept');
+  const essentialBtn = document.getElementById('cookie-accept-essential');
+  const storageKey = 'vertex_cookie_consent';
+
+  if (!banner || !acceptBtn || !essentialBtn) return;
+
+  const saved = i18n_readStorage(storageKey);
+  if (saved) {
+    banner.classList.add('hidden');
+    return;
+  }
+
+  banner.classList.remove('hidden');
+
+  const accept = (level) => {
+    i18n_writeStorage(storageKey, level);
+    banner.classList.add('hidden');
+  };
+
+  acceptBtn.addEventListener('click', () => accept('all'));
+  essentialBtn.addEventListener('click', () => accept('essential'));
+}
 export function initI18n() {
   const savedLang = i18n_readStorage(I18N_STORAGE_KEYS.lang);
   const savedCurrency = i18n_readStorage(I18N_STORAGE_KEYS.currency);
@@ -1858,3 +1957,4 @@ export function initI18n() {
   renderPricingTable();
   i18n_dispatchLocaleChange();
 }
+  i18n_wireCookieBanner();

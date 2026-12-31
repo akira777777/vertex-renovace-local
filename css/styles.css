@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Vertex Renovace — Forged mark
    Palette taken from the emblem: basalt stone, brushed gold, brushed steel
    Typography: Manrope + IBM Plex Mono (tabular-nums)
@@ -5041,4 +5041,80 @@ section[id] {
   .hero-copy { margin-right: 0; }
   .hero-media-col { margin-left: 0; }
   .hero-media-col::after { display: none; }
+}
+
+/*
+   Cookie Banner (GDPR)
+   ========================================================================== */
+
+.cookie-banner {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(12, 11, 9, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.cookie-banner.hidden {
+  display: none;
+}
+
+.cookie-banner-content {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  max-width: 480px;
+  width: 90%;
+  box-shadow: var(--shadow-modal);
+  text-align: center;
+}
+
+.cookie-banner-text h3 {
+  margin: 0 0 12px 0;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.cookie-banner-text p {
+  margin: 0 0 20px 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.cookie-banner-text a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cookie-banner-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cookie-banner-actions .btn-primary {
+  min-width: 140px;
+}
+
+.cookie-banner-actions .btn-outline {
+  min-width: 140px;
+}
+
+@media (max-width: 480px) {
+  .cookie-banner-actions {
+    flex-direction: column;
+  }
+  .cookie-banner-actions .btn-primary,
+  .cookie-banner-actions .btn-outline {
+    width: 100%;
+  }
 }

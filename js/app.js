@@ -60,7 +60,7 @@ let app_lastSubmittedService = '';
 
 function app_prefersReducedMotion() {
   return Boolean(
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
 }
 
@@ -394,7 +394,7 @@ function app_wireScrollReveal() {
     {
       threshold: 0.12,
       rootMargin: '0px 0px -40px 0px',
-    }
+    },
   );
 
   elements.forEach((el) => observer.observe(el));

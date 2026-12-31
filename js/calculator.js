@@ -523,7 +523,7 @@ function calc_scrollBehavior() {
 function calc_trapModalFocus(event, modal) {
   if (event.key !== 'Tab' || !modal) return;
   const focusables = Array.from(
-    modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'),
   ).filter((el) => el.offsetParent !== null);
   if (!focusables.length) return;
   const first = focusables[0];
@@ -1008,7 +1008,7 @@ function calc_renderCompareTray() {
       (est.totalMin + est.totalMax) / 2,
       item.ltv ?? calc_state.mortgage.ltv,
       item.years ?? calc_state.mortgage.years,
-      item.rate ?? calc_state.mortgage.rate
+      item.rate ?? calc_state.mortgage.rate,
     );
 
     const card = document.createElement('article');
@@ -1185,7 +1185,7 @@ function calc_buildEstimateSheetMarkup(estimate, options = {}) {
     {
       label: txt.estRowMortgage,
       val: `${formatMoney(estimate.mortgage.monthlyCzk)}${txt.perMonthSuffix} (LTV ${calc_state.mortgage.ltv}%, ${calc_state.mortgage.years}\u00a0${txt.yearsUnit}, ${calc_state.mortgage.rate.toFixed(1)}%)`,
-    }
+    },
   );
 
   const specRowsHtml = specRows
@@ -1201,7 +1201,7 @@ function calc_buildEstimateSheetMarkup(estimate, options = {}) {
         <td>${calc_esc(labels[seg.key] || seg.key)}</td>
         <td class="num">${calc_esc(seg.pct)}%</td>
         <td class="num">${calc_esc(formatRange(seg.min, seg.max))}</td>
-      </tr>`
+      </tr>`,
     )
     .join('');
 
