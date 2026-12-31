@@ -131,13 +131,40 @@ test.describe('Vertex Renovace — Regression guards', () => {
   });
 
   test('the page never scrolls sideways', async ({ page }) => {
-    for (const width of [1920, 1440, 1280, 1024, 768, 390, 360]) {
+    // 320 px is the WCAG 2.2 reflow width (1.4.10): the narrowest phone
+    // the layout has to survive without a horizontal scrollbar.
+    for (const width of [1920, 1440, 1280, 1024, 768, 390, 360, 320]) {
       await open(page, { width, height: 900 });
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
       expect(overflow, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(1);
     }
+  });
+
+  test('the header toggle groups are siblings', async ({ page }) => {
+    // A missing closing tag once nested the theme switch inside the
+    // currency switch, which broke the header layout on narrow phones.
+    await open(page, { width: 390, height: 844 });
+    const groups = await page.evaluate(() => {
+      const controls = document.querySelector('.header-controls');
+      return Array.from(controls.querySelectorAll(':scope > .toggle-group')).map((group) => ({
+        label: group.getAttribute('aria-label'),
+        controls: group.querySelectorAll('.lang-btn, .curr-btn, .theme-btn').length,
+      }));
+    });
+    expect(groups.map((group) => group.controls)).toEqual([3, 2, 1]);
+  });
+
+  test('the menu button stays reachable on the narrowest phone', async ({ page }) => {
+    await open(page, { width: 320, height: 640 });
+    const menu = await page.evaluate(() => {
+      const btn = document.querySelector('#mobile-menu-btn');
+      const box = btn.getBoundingClientRect();
+      return { right: Math.round(box.right), width: Math.round(box.width), viewport: document.documentElement.clientWidth };
+    });
+    expect(menu.right).toBeLessThanOrEqual(menu.viewport);
+    expect(menu.width).toBeGreaterThanOrEqual(24);
   });
 
   test('interactive targets meet WCAG 2.2 AA on a phone', async ({ page }) => {

@@ -5002,6 +5002,42 @@ section[id] {
   }
 }
 
+/* Very narrow phones (320 px and up): the header carries three toggle
+   groups plus the menu button, which no longer fits. Everything is
+   compacted so the row still ends inside the viewport. */
+@media (max-width: 360px) {
+  .header-inner {
+    gap: 6px;
+  }
+
+  .header-controls {
+    gap: 4px;
+  }
+
+  .header-inner .brand-emblem-img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .lang-btn,
+  .curr-btn {
+    font-size: 0.62rem;
+    padding: 0 4px;
+    min-width: 28px;
+    min-height: 32px;
+  }
+
+  .theme-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mobile-menu-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
 /* ==========================================================================
    Print Stylesheet (A4 Black-on-White Estimate Letterhead)
    ========================================================================== */
