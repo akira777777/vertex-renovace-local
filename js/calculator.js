@@ -1222,7 +1222,7 @@ function calc_buildEstimateSheetMarkup(estimate, options = {}) {
         <div>
           <div class="estimate-brand">Vertex Renovace s.r.o.</div>
           <div class="estimate-company-meta">IČO: 29549639 · Jindřicha Plachty 596/8, Smíchov, 150 00 Praha 5</div>
-          <div class="estimate-company-meta">+420 228 885 490 · info@vertexrenovace.cz</div>
+          <div class="estimate-company-meta">+420 777 578 294 · mozharovich99@gmail.com</div>
         </div>
       </div>
       <div class="estimate-ref-block">

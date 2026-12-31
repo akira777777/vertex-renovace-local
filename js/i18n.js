@@ -1770,8 +1770,8 @@ function i18n_applyTranslations() {
       image: 'https://vertex-renovace.vercel.app/assets/brand/brand-banner.jpg',
       logo: 'https://vertex-renovace.vercel.app/assets/brand/logo-emblem.png',
       description: t('meta_desc'),
-      telephone: '+420228885490',
-      email: 'info@vertexrenovace.cz',
+      telephone: '+420777578294',
+      email: 'mozharovich99@gmail.com',
       priceRange: '',
       areaServed: [
         { '@type': 'City', name: 'Praha' },

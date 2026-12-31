@@ -25,7 +25,7 @@ const APP_BRIEF_LABELS = {
     service: 'Услуга',
     summary: 'Расчёт из калькулятора',
     message: 'Комментарий',
-    footer: 'Офис: Jindřicha Plachty 596/8, Smíchov, 150 00 Praha 5 · IČO: 29549639 · info@vertexrenovace.cz',
+    footer: 'Офис: Jindřicha Plachty 596/8, Smíchov, 150 00 Praha 5 · IČO: 29549639 · mozharovich99@gmail.com',
   },
   cs: {
     heading: 'VERTEX RENOVACE s.r.o. — KOPIE POPTÁVKY',
@@ -38,7 +38,7 @@ const APP_BRIEF_LABELS = {
     service: 'Služba',
     summary: 'Odhad z kalkulačky',
     message: 'Poznámka',
-    footer: 'Kancelář: Jindřicha Plachty 596/8, Smíchov, 150 00 Praha 5 · IČO: 29549639 · info@vertexrenovace.cz',
+    footer: 'Kancelář: Jindřicha Plachty 596/8, Smíchov, 150 00 Praha 5 · IČO: 29549639 · mozharovich99@gmail.com',
   },
   en: {
     heading: 'VERTEX RENOVACE s.r.o. — INQUIRY BRIEF',
@@ -51,7 +51,7 @@ const APP_BRIEF_LABELS = {
     service: 'Service',
     summary: 'Calculator estimate',
     message: 'Notes',
-    footer: 'Office: Jindřicha Plachty 596/8, Smíchov, 150 00 Praha 5 · IČO: 29549639 · info@vertexrenovace.cz',
+    footer: 'Office: Jindřicha Plachty 596/8, Smíchov, 150 00 Praha 5 · IČO: 29549639 · mozharovich99@gmail.com',
   },
 };
 
@@ -519,7 +519,7 @@ function app_wireOpenMail() {
     if (!app_lastSubmittedBrief) return;
     const serviceLabel = app_lastSubmittedService || 'poptávka';
     const subject = `Vertex Renovace — ${serviceLabel}`;
-    const href = `mailto:info@vertexrenovace.cz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(app_lastSubmittedBrief)}`;
+    const href = `mailto:mozharovich99@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(app_lastSubmittedBrief)}`;
     window.location.href = href;
   });
 }
