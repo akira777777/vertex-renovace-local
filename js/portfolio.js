@@ -361,7 +361,6 @@ let pf_activeFilter = 'all';
 let pf_photoManagerActive = false;
 let pf_activeModalSlotId = null;
 let pf_editingSlotId = null;
-let pf_previousBodyOverflow = '';
 let pf_lastFocusedElement = null;
 let pf_editLastFocusedElement = null;
 let pf_initialized = false;
@@ -901,9 +900,6 @@ function pf_openProjectModal(slotId) {
   const slot = pf_getSlotById(slotId);
   if (!modal || !slot) return;
 
-  if (pf_activeModalSlotId === null && pf_editingSlotId === null) {
-    pf_previousBodyOverflow = document.body.style.overflow;
-  }
   if (pf_activeModalSlotId === null) {
     pf_lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   }
@@ -977,9 +973,6 @@ function pf_openSlotEditModal(slotId) {
   if (maxInput) maxInput.value = String(slot.maxBudgetCzk);
   if (deleteBtn) deleteBtn.classList.toggle('hidden', !slot.isCustomSlot);
 
-  if (pf_activeModalSlotId === null && pf_editingSlotId === null) {
-    pf_previousBodyOverflow = document.body.style.overflow;
-  }
   pf_editLastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   pf_editingSlotId = slot.id;
 

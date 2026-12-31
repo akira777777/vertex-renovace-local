@@ -1,4 +1,4 @@
-﻿export const EXCHANGE_RATE_EUR = 25.2;
+export const EXCHANGE_RATE_EUR = 25.2;
 
 const I18N_SUPPORTED_LANGS = ['ru', 'cs', 'en'];
 const I18N_SUPPORTED_CURRENCIES = ['CZK', 'EUR'];
@@ -54,7 +54,7 @@ export const TRANSLATIONS = {
     hero_subtitle: 'От проекта и получения разрешения на строительство до передачи ключей от дома стандарта PENB A. Прозрачная постатейная смета, технический надзор и поэтапная оплата в Праге и Среднечешском крае.',
     hero_cta_primary: 'Рассчитать бюджет',
     hero_cta_secondary: 'Смотреть проекты',
-    stat_1_label: 'Строительство под ключ от',
+    stat_1_label: 'Строительство под ключ',
     stat_2_val: '10–14 мес.',
     stat_2_label: 'Средний цикл от плиты до сдачи',
     stat_3_val: '60 мес.',
@@ -358,10 +358,10 @@ export const TRANSLATIONS = {
     footer_legal_title: 'Реквизиты',
     footer_rights: 'Все права защищены.',
     footer_vat_footer: 'Ценовые ориентиры 2026 г. указаны с DPH 12 % для жилых домов до 350 м².',
-      // Cookie
+    // Cookie
     cookie_title: 'Файлы cookie и конфиденциальность',
-    cookie_desc: 'Мы используем файлы cookie для работы сайта, аналитики и сохранения ваших настроек языка и калькулятора. Продолжая, вы соглашаетесь с нашей политикой конфиденциальности.',
-    cookie_policy: 'Политика конфиденциальности',
+    cookie_desc: 'Мы используем файлы cookie для работы сайта, аналитики и сохранения ваших настроек языка и калькулятора. Продолжая, вы принимаете нашу',
+    cookie_policy: 'политику конфиденциальности.',
     cookie_accept: 'Принять все',
     cookie_essential: 'Только необходимые',
     // Theme
@@ -370,7 +370,7 @@ export const TRANSLATIONS = {
     theme_dark: 'Светлая тема',
     aria_theme_group: 'Тема оформления',
 
-},
+  },
 
   cs: {
     meta_title: 'Vertex Renovace s.r.o. — Stavba domů na klíč a rekonstrukce v ČR',
@@ -394,7 +394,7 @@ export const TRANSLATIONS = {
     hero_subtitle: 'Od projektu a stavebního povolení až po předání klíčů nízkoenergetického domu PENB A. Transparentní položkový rozpočet, technický dozor a etapové financování v Praze a okolí.',
     hero_cta_primary: 'Spočítat rozpočet',
     hero_cta_secondary: 'Prohlédnout realizace',
-    stat_1_label: 'Stavba na klíč od',
+    stat_1_label: 'Stavba na klíč',
     stat_2_val: '10–14 měs.',
     stat_2_label: 'Typická doba od desky po kolaudaci',
     stat_3_val: '60 měs.',
@@ -700,8 +700,8 @@ export const TRANSLATIONS = {
     footer_vat_footer: 'Cenové orientace pro rok 2026 jsou uvedeny včetně DPH 12 % pro domy do 350 m².',
     // Cookie
     cookie_title: 'Soubory cookie a ochrana soukromí',
-    cookie_desc: 'Používáme soubory cookie pro provoz webu, analýzy a uložení vašeho nastavení jazyka a kalkulačky. Pokračováním souhlasíte s našimi zásadami ochrany osobních údajů.',
-    cookie_policy: 'Zásady ochrany osobních údajů',
+    cookie_desc: 'Používáme soubory cookie pro provoz webu, analýzy a uložení vašeho nastavení jazyka a kalkulačky. Pokračováním přijímáte naše',
+    cookie_policy: 'zásady ochrany osobních údajů.',
     cookie_accept: 'Přijmout vše',
     cookie_essential: 'Pouze nezbytné',
 
@@ -735,7 +735,7 @@ export const TRANSLATIONS = {
     hero_subtitle: 'From architectural design and building permits to handing over keys to a PENB A low-energy home. Itemized budgets, independent site supervision, and stage-based payments across Prague and Central Bohemia.',
     hero_cta_primary: 'Calculate budget',
     hero_cta_secondary: 'View projects',
-    stat_1_label: 'Turnkey build starting from',
+    stat_1_label: 'Turnkey build',
     stat_2_val: '10–14 mo',
     stat_2_label: 'Typical cycle from slab to handover',
     stat_3_val: '60 mo',
@@ -1041,8 +1041,8 @@ export const TRANSLATIONS = {
     footer_vat_footer: '2026 benchmark pricing includes 12% VAT (DPH 12 %) for residences up to 350 m².',
     // Cookie
     cookie_title: 'Cookies and Privacy',
-    cookie_desc: 'We use cookies for site operation, analytics, and saving your language and calculator settings. By continuing, you agree to our privacy policy.',
-    cookie_policy: 'Privacy Policy',
+    cookie_desc: 'We use cookies for site operation, analytics, and saving your language and calculator settings. By continuing, you accept our',
+    cookie_policy: 'privacy policy.',
     cookie_accept: 'Accept all',
     cookie_essential: 'Essential only',
 
@@ -1625,26 +1625,26 @@ export function formatRange(minCzk, maxCzk, unitSuffix = '') {
 function i18n_getPricingUnitSuffix(unitType) {
   const area = getAreaUnit();
   switch (unitType) {
-    case 'm2':
-      return ` / ${area}`;
-    case 'm2_facade':
-      if (state.lang === 'cs') return ` / ${area} fasády`;
-      if (state.lang === 'en') return ` / ${area} façade`;
-      return ` / ${area} фасада`;
-    case 'project':
-      if (state.lang === 'cs') return ' / projekt';
-      if (state.lang === 'en') return ' / project';
-      return ' / проект';
-    case 'complex':
-      if (state.lang === 'cs') return ' / komplet';
-      if (state.lang === 'en') return ' / package';
-      return ' / комплекс';
-    case 'hour':
-      if (state.lang === 'cs') return ' / hod';
-      if (state.lang === 'en') return ' / hour';
-      return ' / час';
-    default:
-      return '';
+  case 'm2':
+    return ` / ${area}`;
+  case 'm2_facade':
+    if (state.lang === 'cs') return ` / ${area} fasády`;
+    if (state.lang === 'en') return ` / ${area} façade`;
+    return ` / ${area} фасада`;
+  case 'project':
+    if (state.lang === 'cs') return ' / projekt';
+    if (state.lang === 'en') return ' / project';
+    return ' / проект';
+  case 'complex':
+    if (state.lang === 'cs') return ' / komplet';
+    if (state.lang === 'en') return ' / package';
+    return ' / комплекс';
+  case 'hour':
+    if (state.lang === 'cs') return ' / hod';
+    if (state.lang === 'en') return ' / hour';
+    return ' / час';
+  default:
+    return '';
   }
 }
 
@@ -1728,7 +1728,7 @@ function i18n_applyTranslations() {
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) {
     metaDesc.setAttribute('content', t('meta_desc'));
-  }  // Open Graph & Twitter
+  } // Open Graph & Twitter
   const ogTitle = document.getElementById('meta-og-title');
   if (ogTitle) ogTitle.setAttribute('content', t('meta_title'));
 
@@ -1759,29 +1759,28 @@ function i18n_applyTranslations() {
     const ld = {
       '@context': 'https://schema.org',
       '@type': 'HomeAndConstructionBusiness',
-      'name': t('meta_title').split(' — ')[0],
-      'url': 'https://vertex-renovace.vercel.app/' + (state.lang !== 'ru' ? '?lang=' + state.lang : ''),
-      'image': 'https://vertex-renovace.vercel.app/assets/brand/brand-banner.jpg',
-      'logo': 'https://vertex-renovace.vercel.app/assets/brand/logo-emblem.png',
-      'description': t('meta_desc'),
-      'telephone': '+420228885490',
-      'email': 'info@vertexrenovace.cz',
-      'priceRange': '',
-      'areaServed': [
-        { '@type': 'City', 'name': 'Praha' },
-        { '@type': 'AdministrativeArea', 'name': 'Středočeský kraj' }
+      name: t('meta_title').split(' — ')[0],
+      url: 'https://vertex-renovace.vercel.app/' + (state.lang !== 'ru' ? '?lang=' + state.lang : ''),
+      image: 'https://vertex-renovace.vercel.app/assets/brand/brand-banner.jpg',
+      logo: 'https://vertex-renovace.vercel.app/assets/brand/logo-emblem.png',
+      description: t('meta_desc'),
+      telephone: '+420228885490',
+      email: 'info@vertexrenovace.cz',
+      priceRange: '',
+      areaServed: [
+        { '@type': 'City', name: 'Praha' },
+        { '@type': 'AdministrativeArea', name: 'Středočeský kraj' },
       ],
-      'address': {
+      address: {
         '@type': 'PostalAddress',
-        'streetAddress': 'Jindřicha Plachty 596/8',
-        'addressLocality': 'Praha 5',
-        'postalCode': '150 00',
-        'addressCountry': 'CZ'
-      }
+        streetAddress: 'Jindřicha Plachty 596/8',
+        addressLocality: 'Praha 5',
+        postalCode: '150 00',
+        addressCountry: 'CZ',
+      },
     };
     jsonLd.textContent = JSON.stringify(ld, null, 2);
   }
-
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
@@ -1920,7 +1919,6 @@ export function setPricingTab(tabKey) {
   wrap.classList.add('is-refresh');
 }
 
-
 function i18n_wireCookieBanner() {
   if (typeof document === 'undefined') return;
   const banner = document.getElementById('cookie-banner');
@@ -1936,15 +1934,45 @@ function i18n_wireCookieBanner() {
     return;
   }
 
-  banner.classList.remove('hidden');
-
-  const accept = (level) => {
-    i18n_writeStorage(storageKey, level);
-    banner.classList.add('hidden');
+  // The banner is fixed to the bottom of the viewport, so the document needs
+  // a matching padding to keep the last section reachable.
+  const syncBodyOffset = () => {
+    const body = document.body;
+    if (!body) return;
+    body.style.paddingBottom = banner.classList.contains('hidden')
+      ? ''
+      : `${banner.offsetHeight}px`;
   };
 
-  acceptBtn.addEventListener('click', () => accept('all'));
-  essentialBtn.addEventListener('click', () => accept('essential'));
+  const previouslyFocused = document.activeElement;
+  const dismiss = (level) => {
+    i18n_writeStorage(storageKey, level);
+    banner.classList.add('hidden');
+    syncBodyOffset();
+    if (
+      previouslyFocused &&
+      previouslyFocused !== document.body &&
+      typeof previouslyFocused.focus === 'function' &&
+      previouslyFocused.isConnected
+    ) {
+      previouslyFocused.focus();
+    }
+  };
+
+  banner.classList.remove('hidden');
+  syncBodyOffset();
+  acceptBtn.focus();
+
+  acceptBtn.addEventListener('click', () => dismiss('all'));
+  essentialBtn.addEventListener('click', () => dismiss('essential'));
+
+  // Esc dismisses the banner; same effect as choosing essential-only cookies.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || banner.classList.contains('hidden')) return;
+    dismiss('essential');
+  });
+
+  window.addEventListener('resize', syncBodyOffset);
 }
 
 export function setTheme(theme) {
@@ -2013,4 +2041,4 @@ export function initI18n() {
   initTheme();
   i18n_dispatchLocaleChange();
 }
-  i18n_wireCookieBanner();
+i18n_wireCookieBanner();

@@ -1,7 +1,9 @@
 node_modules/
+dist/
+build/
 .vercel/
+*.log
 .DS_Store
 Thumbs.db
-*.log
-.claude-flow/
-
+test-results/
+playwright-report/

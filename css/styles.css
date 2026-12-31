@@ -29,6 +29,17 @@
   --accent-forest: #C6A15A;
   --accent-forest-soft: rgba(198, 161, 90, 0.14);
 
+  /*
+     Text-safe accents (WCAG AA).
+     --accent-ink        gold used as text on theme surfaces; re-tuned per theme.
+     --accent-ink-bright gold used as text on surfaces that stay dark in both themes.
+     --ink-on-deep       text on hardcoded dark panels (#1A160F) that ignore the theme.
+  */
+  --accent-ink: #C6A15A;
+  --accent-ink-bright: #E4C98A;
+  --ink-on-deep: #F4EFE4;
+  --ink-on-deep-muted: rgba(244, 239, 228, 0.72);
+
   --border-subtle: rgba(232, 226, 214, 0.12);
   --border-strong: rgba(198, 161, 90, 0.45);
   --border-dark: rgba(232, 226, 214, 0.1);
@@ -63,11 +74,15 @@
 
   --ink-primary: #1A1408;
   --ink-secondary: #5C5852;
-  --ink-tertiary: #8C887F;
+  --ink-tertiary: #6B675F;
   --ink-on-dark: #1A1408;
   --ink-on-dark-muted: rgba(26, 20, 8, 0.74);
   --ink-on-dark-subtle: rgba(26, 20, 8, 0.64);
   --ink-on-gold: #1A1408;
+
+  /* Dark gold that keeps 4.5:1 on every light surface (AA). */
+  --accent-ink: #6B4E1A;
+  --accent-silver: #5F5B54;
 
   --border-subtle: rgba(26, 20, 8, 0.12);
   --border-strong: rgba(198, 161, 90, 0.55);
@@ -158,12 +173,9 @@
   }
 
   .cookie-banner {
-    background-color: rgba(26, 20, 8, 0.7);
-  }
-
-  .cookie-banner-content {
     background-color: var(--bg-surface);
-    border-color: rgba(26, 20, 8, 0.12);
+    border-top-color: rgba(26, 20, 8, 0.12);
+    box-shadow: 0 -18px 48px rgba(26, 20, 8, 0.12);
   }
 
   .calc-summary {
@@ -173,6 +185,50 @@
 
   .modal-backdrop {
     background-color: rgba(0, 0, 0, 0.4);
+  }
+
+  /* Secondary buttons sit on a light surface in light theme. */
+  .btn-quiet {
+    background-color: rgba(26, 20, 8, 0.05);
+    border-color: rgba(26, 20, 8, 0.24);
+    color: var(--ink-primary);
+  }
+
+  .btn-quiet:hover {
+    background-color: rgba(198, 161, 90, 0.18);
+    border-color: var(--accent-primary);
+    color: var(--ink-primary);
+  }
+
+  .btn-outline {
+    border-color: rgba(26, 20, 8, 0.24);
+  }
+
+  .section-dark {
+    border-top-color: rgba(26, 20, 8, 0.08);
+  }
+
+  /* Calculator summary and its inset panels follow the theme surface. */
+  .calc-nzu-box {
+    background-color: rgba(26, 20, 8, 0.04);
+    border-color: rgba(26, 20, 8, 0.12);
+  }
+
+  .calc-nzu-box.nzu-eligible {
+    background-color: rgba(198, 161, 90, 0.16);
+    border-color: rgba(198, 161, 90, 0.4);
+  }
+
+  .calc-nzu-val {
+    color: var(--ink-primary);
+  }
+
+  .calc-nzu-hint {
+    color: var(--ink-secondary);
+  }
+
+  .calc-metric {
+    border-bottom-color: rgba(26, 20, 8, 0.1);
   }
 }
 
@@ -461,7 +517,7 @@ section[id] {
 }
 
 .eyebrow-dark {
-  color: var(--accent-gold-light);
+  color: var(--accent-ink);
 }
 
 .section {
@@ -625,7 +681,7 @@ section[id] {
   padding: 8px 6px;
   background: transparent;
   border: none;
-  color: var(--accent-primary);
+  color: var(--accent-ink);
   font-size: 0.82rem;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -737,7 +793,7 @@ section[id] {
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-primary);
+  color: var(--accent-ink);
 }
 
 .brand-text {
@@ -993,7 +1049,7 @@ section[id] {
 }
 
 .mobile-nav-link.is-current {
-  color: var(--accent-gold-light);
+  color: var(--accent-ink);
 }
 
 .mobile-nav-cta {
@@ -1034,8 +1090,9 @@ section[id] {
 }
 
 .hero-copy {
+  position: relative;
+  z-index: 2;
   min-width: 0;
-  margin-right: -60px;
 }
 
 @keyframes hero-rise {
@@ -1061,7 +1118,7 @@ section[id] {
 
 .hero-eyebrow {
   margin-bottom: 1.5rem;
-  color: var(--accent-primary);
+  color: var(--accent-ink);
   font-size: 0.72rem;
   letter-spacing: 0.2em;
 }
@@ -1314,7 +1371,7 @@ section[id] {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--accent-primary);
+  color: var(--accent-ink);
   letter-spacing: 0.12em;
 }
 
@@ -1322,7 +1379,7 @@ section[id] {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
-  color: var(--accent-primary);
+  color: var(--accent-ink);
   background: rgba(198, 161, 90, 0.08);
   padding: 4px 10px;
   border-radius: var(--radius-xs);
@@ -1389,7 +1446,7 @@ section[id] {
 }
 
 .service-link:hover {
-  color: var(--accent-primary);
+  color: var(--accent-ink);
   border-bottom-color: var(--accent-primary);
   gap: 12px;
 }
@@ -1538,7 +1595,7 @@ section[id] {
 .budget-legend-item:hover,
 .budget-legend-item:focus-visible,
 .budget-legend-item.is-linked {
-  color: var(--accent-gold-light);
+  color: var(--accent-ink);
 }
 
 .swatch {
@@ -1588,7 +1645,7 @@ section[id] {
   font-family: var(--font-mono);
   font-size: 1.35rem;
   font-weight: 500;
-  color: var(--accent-gold-light);
+  color: var(--accent-ink);
   line-height: 1;
 }
 
@@ -1686,7 +1743,7 @@ section[id] {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-primary);
+  color: var(--accent-ink);
 }
 
 .catalog-energy {
@@ -1698,14 +1755,14 @@ section[id] {
   padding: 4px 9px;
   border-radius: var(--radius-xs);
   background-color: var(--accent-forest-soft);
-  color: var(--accent-forest);
+  color: var(--accent-ink);
   white-space: nowrap;
 }
 
 .catalog-energy-passive {
   background-color: rgba(198, 161, 90, 0.2);
   border: 1px solid rgba(198, 161, 90, 0.55);
-  color: var(--accent-gold-light);
+  color: var(--accent-ink);
 }
 
 .catalog-title {
@@ -2004,7 +2061,7 @@ section[id] {
 }
 
 .photo-hint-icon {
-  color: var(--accent-primary);
+  color: var(--accent-ink);
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -2540,7 +2597,7 @@ section[id] {
   text-transform: uppercase;
   padding: 4px 10px;
   background-color: var(--accent-forest-soft);
-  color: var(--accent-forest);
+  color: var(--accent-ink);
   border-radius: var(--radius-xs);
 }
 
@@ -2955,7 +3012,7 @@ section[id] {
   font-size: 0.88rem;
   font-weight: 600;
   white-space: nowrap;
-  color: var(--accent-forest);
+  color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2973,7 +3030,7 @@ section[id] {
 }
 
 .pricing-table tbody tr.row-featured td.col-service-cell .service-name {
-  color: var(--accent-gold-light);
+  color: var(--accent-ink);
 }
 
 .pricing-table tbody tr.row-featured:hover {
@@ -2995,7 +3052,7 @@ section[id] {
   font-family: var(--font-mono);
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--accent-forest);
+  color: var(--accent-ink);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -3242,7 +3299,7 @@ section[id] {
 .tier-card[aria-pressed="true"] {
   background-color: #1A160F;
   border-color: var(--accent-primary);
-  color: var(--ink-on-dark);
+  color: var(--ink-on-deep);
   box-shadow: inset 0 0 0 1px rgba(198, 161, 90, 0.35), 0 0 24px rgba(198, 161, 90, 0.08);
 }
 
@@ -3273,7 +3330,7 @@ section[id] {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 500;
-  color: var(--accent-forest);
+  color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
   margin-top: auto;
   padding-top: 4px;
@@ -3283,8 +3340,12 @@ section[id] {
 .tier-card.active .tier-rate,
 .tier-card.active .tier-card-price,
 .tier-card.selected .tier-price,
-.tier-card[aria-pressed="true"] .tier-price {
-  color: var(--accent-gold-light);
+.tier-card.selected .tier-rate,
+.tier-card.selected .tier-card-price,
+.tier-card[aria-pressed="true"] .tier-price,
+.tier-card[aria-pressed="true"] .tier-rate,
+.tier-card[aria-pressed="true"] .tier-card-price {
+  color: var(--accent-ink-bright);
 }
 
 .tier-card .tier-meta,
@@ -3305,14 +3366,26 @@ section[id] {
   font-variant-numeric: tabular-nums;
 }
 
+/*
+   Active / selected tier cards keep a hardcoded dark panel in both themes,
+   so their secondary text needs the light "on deep" palette, not the themed one.
+*/
 .tier-card.active .tier-meta,
 .tier-card.active .tier-duration,
 .tier-card.active .tier-card-duration,
 .tier-card.active .tier-card-desc,
 .tier-card.active small,
 .tier-card.selected .tier-meta,
+.tier-card.selected .tier-duration,
+.tier-card.selected .tier-card-duration,
+.tier-card.selected .tier-card-desc,
+.tier-card.selected small,
+.tier-card[aria-pressed="true"] .tier-meta,
+.tier-card[aria-pressed="true"] .tier-duration,
+.tier-card[aria-pressed="true"] .tier-card-duration,
+.tier-card[aria-pressed="true"] .tier-card-desc,
 .tier-card[aria-pressed="true"] small {
-  color: var(--ink-on-dark-muted);
+  color: var(--ink-on-deep-muted);
 }
 
 /* Add-on Checkbox Cards */
@@ -3412,7 +3485,7 @@ section[id] {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 500;
-  color: var(--accent-primary);
+  color: var(--accent-ink);
 }
 
 .addon-desc {
@@ -3474,7 +3547,7 @@ section[id] {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.2;
-  color: var(--accent-gold-light);
+  color: var(--accent-ink);
   padding-bottom: 20px;
   border-bottom: 1px solid var(--border-dark);
   margin-bottom: 20px;
@@ -3525,7 +3598,7 @@ section[id] {
 }
 
 .calc-metric-val.highlight {
-  color: var(--accent-gold-light);
+  color: var(--accent-ink);
 }
 
 .calc-breakdown {
@@ -3538,7 +3611,7 @@ section[id] {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--accent-primary);
+  color: var(--accent-ink);
   margin-bottom: 10px;
 }
 
@@ -3662,7 +3735,7 @@ section[id] {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-gold-light);
+  color: var(--accent-ink);
 }
 
 .calc-nzu-val {
@@ -3969,7 +4042,7 @@ section[id] {
   font-family: var(--font-mono);
   font-size: 0.98rem;
   font-weight: 600;
-  color: var(--accent-primary);
+  color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -4080,7 +4153,7 @@ section[id] {
 }
 
 .faq-question:hover {
-  color: var(--accent-primary);
+  color: var(--accent-ink);
 }
 
 .faq-icon {
@@ -4233,7 +4306,7 @@ section[id] {
 }
 
 .contact-link:hover {
-  color: var(--accent-primary);
+  color: var(--accent-ink);
   border-bottom-color: var(--accent-primary);
 }
 
@@ -4268,7 +4341,7 @@ section[id] {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   line-height: 1.5;
-  color: var(--accent-forest);
+  color: var(--accent-ink);
 }
 
 .form-grid-2 {
@@ -4384,7 +4457,7 @@ section[id] {
 
 .form-success-title {
   font-size: 0.98rem;
-  color: var(--accent-forest);
+  color: var(--accent-ink);
 }
 
 .form-success-body {
@@ -4944,7 +5017,7 @@ section[id] {
 
 /* Featured row accent already set via row-featured; reinforce highlight */
 .pricing-table tbody tr.row-featured td.col-service-cell .service-name {
-  color: var(--accent-gold-light);
+  color: var(--accent-ink);
 }
 
 /* Calculator sticky summary — gold hairline on top edge */
@@ -5139,7 +5212,7 @@ section[id] {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent-primary);
+  color: var(--accent-ink);
   margin-bottom: 16px;
   padding-bottom: 8px;
   border-bottom: 1px solid rgba(198, 161, 90, 0.15);
@@ -5159,7 +5232,7 @@ section[id] {
 }
 
 .footer-links li a:hover {
-  color: var(--accent-gold-light);
+  color: var(--accent-ink);
   padding-left: 8px;
 }
 
@@ -5187,7 +5260,7 @@ section[id] {
 }
 
 .footer-legal a:hover {
-  color: var(--accent-gold-light);
+  color: var(--accent-ink);
 }
 
 .footer-bottom {
@@ -5289,14 +5362,16 @@ section[id] {
 
 .cookie-banner {
   position: fixed;
-  inset: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 1000;
   display: flex;
-  align-items: center;
   justify-content: center;
-  background-color: rgba(12, 11, 9, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  padding: 16px clamp(12px, 3vw, 32px);
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  box-shadow: 0 -18px 48px rgba(0, 0, 0, 0.28);
 }
 
 .cookie-banner.hidden {
@@ -5304,32 +5379,38 @@ section[id] {
 }
 
 .cookie-banner-content {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-  max-width: 480px;
-  width: 90%;
-  box-shadow: var(--shadow-modal);
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px clamp(16px, 3vw, 40px);
+  width: 100%;
+  max-width: var(--container-max);
+  text-align: left;
+}
+
+.cookie-banner-text {
+  flex: 1 1 320px;
+  min-width: 0;
+  max-width: 74ch;
 }
 
 .cookie-banner-text h3 {
-  margin: 0 0 12px 0;
-  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  margin: 0 0 6px 0;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--ink-primary);
 }
 
 .cookie-banner-text p {
-  margin: 0 0 20px 0;
-  font-size: 0.9rem;
-  line-height: 1.6;
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
   color: var(--ink-secondary);
 }
 
 .cookie-banner-text a {
-  color: var(--accent-primary);
+  color: var(--accent-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -5337,7 +5418,7 @@ section[id] {
 .cookie-banner-actions {
   display: flex;
   gap: 12px;
-  justify-content: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
 }
 
@@ -5349,12 +5430,18 @@ section[id] {
   min-width: 140px;
 }
 
-@media (max-width: 480px) {
-  .cookie-banner-actions {
-    flex-direction: column;
+@media (max-width: 640px) {
+  .cookie-banner {
+    padding: 14px 12px;
   }
+
+  .cookie-banner-actions {
+    width: 100%;
+  }
+
   .cookie-banner-actions .btn-primary,
   .cookie-banner-actions .btn-outline {
-    width: 100%;
+    flex: 1 1 140px;
+    min-width: 0;
   }
 }
