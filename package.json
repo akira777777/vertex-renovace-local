@@ -15,7 +15,9 @@
     "a11y": "node scripts/a11y-audit.mjs rule color-contrast",
     "contrast": "node scripts/contrast-check.mjs",
     "screenshot": "node scripts/screenshot.mjs",
-    "test:e2e": "npm run build && (npm run serve &) && sleep 2 && npx playwright test"
+    "targets": "node scripts/target-size-check.mjs",
+    "css:duplicates": "node scripts/css-duplicates.mjs",
+    "test:e2e": "npm run build && node node_modules/@playwright/test/cli.js test"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

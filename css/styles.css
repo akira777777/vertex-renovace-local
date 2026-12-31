@@ -4619,86 +4619,6 @@ section[id] {
 }
 
 /* ==========================================================================
-   Footer
-   ========================================================================== */
-
-.site-footer {
-  background-color: var(--bg-dark);
-  color: var(--ink-on-dark);
-  padding-top: clamp(3.5rem, 6vw, 5rem);
-  padding-bottom: 2.25rem;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 0.85fr));
-  gap: clamp(2rem, 4vw, 3.5rem);
-  padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
-  border-bottom: 1px solid var(--border-dark);
-}
-
-.footer-brand {
-  align-items: center;
-}
-
-.footer-brand .brand-emblem-img {
-  width: 52px;
-  height: 52px;
-}
-
-.footer-brand .brand-name {
-  font-size: 1.05rem;
-}
-
-.footer-tagline {
-  margin-top: 16px;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--ink-on-dark-muted);
-  max-width: 36ch;
-}
-
-.footer-heading {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-on-dark-subtle);
-  margin-bottom: 16px;
-}
-
-.footer-links,
-.footer-legal {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 0.88rem;
-  color: var(--ink-on-dark-muted);
-}
-
-.footer-links a:hover,
-.footer-legal a:hover {
-  color: #FFFFFF;
-}
-
-.footer-legal-strong {
-  color: var(--ink-on-dark);
-  font-weight: 600;
-}
-
-.footer-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  padding-top: 22px;
-  font-size: 0.8rem;
-  color: var(--ink-on-dark-subtle);
-}
-
-/* ==========================================================================
    Responsive Breakpoints (1320px, 1024px, 640px, down to 360px)
    ========================================================================== */
 
@@ -4748,10 +4668,6 @@ section[id] {
   .modal-media {
     min-height: 0;
     aspect-ratio: 16 / 10;
-  }
-
-  .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .pricing-scroll-hint {
@@ -5237,9 +5153,6 @@ section[id] {
 }
 
 /* Featured row accent already set via row-featured; reinforce highlight */
-.pricing-table tbody tr.row-featured td.col-service-cell .service-name {
-  color: var(--accent-ink);
-}
 
 /* Calculator sticky summary — gold hairline on top edge */
 .calc-summary::before {
@@ -5402,6 +5315,8 @@ section[id] {
   grid-template-columns: minmax(0, 1.15fr) repeat(3, minmax(0, 1fr));
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: start;
+  padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
+  border-bottom: 1px solid var(--border-dark);
 }
 
 .footer-brand-col {
@@ -5417,10 +5332,17 @@ section[id] {
 }
 
 .footer-brand .brand-emblem-img {
+  width: 52px;
+  height: 52px;
   border-color: rgba(198, 161, 90, 0.35);
 }
 
+.footer-brand .brand-name {
+  font-size: 1.05rem;
+}
+
 .footer-tagline {
+  margin-top: 16px;
   font-size: 0.88rem;
   line-height: 1.6;
   color: var(--ink-on-dark-muted);
@@ -5443,6 +5365,8 @@ section[id] {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  font-size: 0.88rem;
+  color: var(--ink-on-dark-muted);
 }
 
 .footer-links li a {
@@ -5464,6 +5388,8 @@ section[id] {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  font-size: 0.88rem;
+  color: var(--ink-on-dark-muted);
 }
 
 .footer-legal li {
@@ -5496,7 +5422,12 @@ section[id] {
   border-top: 1px solid var(--border-dark);
   display: flex;
   flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
+  font-size: 0.8rem;
+  color: var(--ink-on-dark-subtle);
 }
 
 .footer-copy {
@@ -5520,11 +5451,6 @@ section[id] {
   outline: none;
 }
 
-.form-field input::placeholder,
-.form-field textarea::placeholder {
-  color: var(--ink-tertiary);
-}
-
 .btn-submit {
   padding: 14px 24px;
   background-color: var(--accent-primary);
@@ -5544,6 +5470,12 @@ section[id] {
 
 .btn-submit:active {
   transform: scale(0.98);
+}
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 900px) {
