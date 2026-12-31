@@ -4850,6 +4850,98 @@ section[id] {
     border-top: 1px solid rgba(198, 161, 90, 0.4);
     box-shadow: none;
   }
+
+  /* Calculator: segmented controls full width on mobile */
+  .segmented-control,
+  .segmented-control-3 {
+    max-width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .segmented-control-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .seg-btn {
+    font-size: 0.8rem;
+    padding: 10px 8px;
+  }
+
+  /* Calculator: area presets wrap and stack */
+  .area-presets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .area-preset-btn {
+    font-size: 0.82rem;
+    padding: 10px 8px;
+  }
+
+  /* Calculator: addon cards full width */
+  .calc-addons .addon-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .calc-addons .addon-head {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Calculator: summary secondary actions stack */
+  .calc-secondary-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .calc-secondary-actions .btn-dark-outline {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Calculator: mortgage panel stacks fields vertically */
+  .mortgage-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Calculator: result metrics tighter on mobile */
+  .calc-result-range {
+    font-size: clamp(1.3rem, 5vw, 1.6rem);
+  }
+
+  /* Calculator: comparison tray scrollable on mobile */
+  .calc-compare-grid {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .calc-compare-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Calculator: breakdown bars horizontal scroll */
+  .breakdown-wrap {
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  /* Calculator: mortgage toggle smaller on mobile */
+  .calc-mortgage-toggle {
+    font-size: 0.85rem;
+    padding: 10px 12px;
+  }
+
+  /* Calculator: summary title smaller on mobile */
+  .calc-summary-title {
+    font-size: 1.1rem;
+  }
+
+  /* Calculator: group padding tighter on mobile */
+  .calc-group {
+    padding-block: 20px;
+  }
 }
 
 /* ==========================================================================
