@@ -242,6 +242,14 @@
   box-sizing: border-box;
 }
 
+/*
+   <picture> is only a format switch, never a layout box: the <img> inside it
+   keeps the geometry it had before the wrapper was introduced.
+*/
+picture {
+  display: contents;
+}
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;

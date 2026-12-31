@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node js/build-bundle.mjs",
+    "build": "node js/build-bundle.mjs && node js/build-css.mjs",
     "test": "node --test js/*.test.mjs",
     "check": "npm run build && npm test",
     "lint": "node node_modules/eslint/bin/eslint.js js/",
@@ -26,6 +26,7 @@
     "eslint-plugin-n": "^16.6.2",
     "eslint-plugin-promise": "^6.1.1",
     "http-server": "^14.1.1",
+    "lightningcss": "^1.33.0",
     "playwright": "^1.66.1",
     "prettier": "^3.2.5",
     "terser": "^5.51.4"

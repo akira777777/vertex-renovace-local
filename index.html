@@ -50,11 +50,12 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="assets/brand/favicon-64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
-  <link rel="preload" as="image" href="assets/projects/hero-house.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="css/styles.min.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skip_to_content">Перейти к основному содержанию</a>
@@ -165,7 +166,11 @@
 
         <div class="hero-media-col">
           <figure class="hero-media-frame">
-            <img id="hero-image" src="assets/projects/hero-house.jpg" alt="Vertex Renovace — современный энергоэффективный дом под ключ в Праге" data-i18n-alt="alt_hero_house" width="1344" height="756" fetchpriority="high" decoding="async">
+            <picture>
+              <source type="image/avif" srcset="assets/projects/hero-house-480.avif 480w, assets/projects/hero-house-800.avif 800w, assets/projects/hero-house-1200.avif 1200w" sizes="(max-width: 1024px) 100vw, 650px">
+              <source type="image/webp" srcset="assets/projects/hero-house-480.webp 480w, assets/projects/hero-house-800.webp 800w, assets/projects/hero-house-1200.webp 1200w" sizes="(max-width: 1024px) 100vw, 650px">
+              <img id="hero-image" src="assets/projects/hero-house.jpg" alt="Vertex Renovace — современный энергоэффективный дом под ключ в Праге" data-i18n-alt="alt_hero_house" width="1344" height="756" fetchpriority="high" decoding="async">
+            </picture>
             <figcaption class="hero-spec-strip">
               <div class="hero-spec-head">
                 <span class="hero-spec-kicker" data-i18n="hero_card_kicker">Реализованный объект · Praha 5</span>
@@ -536,9 +541,17 @@
           </div>
 
           <div id="ba-stage" class="ba-stage" style="--ba-pos: 50%;" role="group" aria-label="Сравнение до и после" data-i18n-aria-label="aria_ba_slider" tabindex="0">
-            <img id="ba-after-img" class="ba-img ba-after" src="assets/projects/project-01.jpg" alt="После · Под ключ" data-i18n-alt="alt_ba_after" width="1248" height="832" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif" srcset="assets/projects/project-01-480.avif 480w, assets/projects/project-01-800.avif 800w, assets/projects/project-01-1200.avif 1200w" sizes="(max-width: 1024px) 100vw, 1180px">
+              <source type="image/webp" srcset="assets/projects/project-01-480.webp 480w, assets/projects/project-01-800.webp 800w, assets/projects/project-01-1200.webp 1200w" sizes="(max-width: 1024px) 100vw, 1180px">
+              <img id="ba-after-img" class="ba-img ba-after" src="assets/projects/project-01.jpg" alt="После · Под ключ" data-i18n-alt="alt_ba_after" width="1248" height="832" loading="lazy" decoding="async">
+            </picture>
             <div class="ba-before-layer">
-              <img id="ba-before-img" class="ba-img ba-before" src="assets/projects/project-04.jpg" alt="До · Hrubá stavba" data-i18n-alt="alt_ba_before" width="1248" height="832" loading="lazy" decoding="async">
+              <picture>
+                <source type="image/avif" srcset="assets/projects/project-04-480.avif 480w, assets/projects/project-04-800.avif 800w, assets/projects/project-04-1200.avif 1200w" sizes="(max-width: 1024px) 100vw, 1180px">
+                <source type="image/webp" srcset="assets/projects/project-04-480.webp 480w, assets/projects/project-04-800.webp 800w, assets/projects/project-04-1200.webp 1200w" sizes="(max-width: 1024px) 100vw, 1180px">
+                <img id="ba-before-img" class="ba-img ba-before" src="assets/projects/project-04.jpg" alt="До · Hrubá stavba" data-i18n-alt="alt_ba_before" width="1248" height="832" loading="lazy" decoding="async">
+              </picture>
             </div>
             <span class="ba-tag ba-tag-before" data-i18n="ba_label_before">До · Hrubá stavba</span>
             <span class="ba-tag ba-tag-after" data-i18n="ba_label_after">После · Под ключ</span>
@@ -596,7 +609,11 @@
           </button>
           <div class="modal-layout">
             <div class="modal-media">
-              <img id="modal-img" src="assets/projects/project-01.jpg" alt="" width="1248" height="832" loading="lazy" decoding="async">
+              <picture id="modal-picture">
+                <source type="image/avif" srcset="assets/projects/project-01-480.avif 480w, assets/projects/project-01-800.avif 800w, assets/projects/project-01-1200.avif 1200w" sizes="(max-width: 1024px) 100vw, 1180px">
+                <source type="image/webp" srcset="assets/projects/project-01-480.webp 480w, assets/projects/project-01-800.webp 800w, assets/projects/project-01-1200.webp 1200w" sizes="(max-width: 1024px) 100vw, 1180px">
+                <img id="modal-img" src="assets/projects/project-01.jpg" alt="" width="1248" height="832" loading="lazy" decoding="async">
+              </picture>
             </div>
             <div class="modal-body">
               <span id="modal-category" class="modal-category"></span>
@@ -1050,7 +1067,11 @@
           <p class="section-subtitle" data-i18n="contact_subtitle">Оставьте заявку — инженер-сметчик свяжется с вами в течение одного рабочего дня, уточнит параметры и предложит план первых шагов.</p>
 
           <div class="company-card">
-            <img src="assets/brand/brand-banner.jpg" alt="Vertex Renovace s.r.o. — Архитектурное строительство и реконструкция" data-i18n-alt="alt_company_banner" class="company-brand-banner" width="1280" height="682" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/avif" srcset="assets/brand/brand-banner-480.avif 480w, assets/brand/brand-banner-800.avif 800w, assets/brand/brand-banner-1200.avif 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 100vw, 448px">
+              <source type="image/webp" srcset="assets/brand/brand-banner-480.webp 480w, assets/brand/brand-banner-800.webp 800w, assets/brand/brand-banner-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 100vw, 448px">
+              <img src="assets/brand/brand-banner.jpg" alt="Vertex Renovace s.r.o. — Архитектурное строительство и реконструкция" data-i18n-alt="alt_company_banner" class="company-brand-banner" width="1280" height="682" loading="lazy" decoding="async">
+            </picture>
             <div class="company-card-head">
               <div>
                 <span class="company-name">Vertex Renovace s.r.o.</span>
