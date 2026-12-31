@@ -1,0 +1,37 @@
+# Development-only files. The site is plain static output: index.html,
+# privacy.html, css/styles.min.css, js/bundle.js and assets/ are the only
+# things the browser ever asks for.
+
+node_modules
+test-results
+playwright-report
+.github
+scripts
+tests
+archive
+
+package.json
+package-lock.json
+playwright.config.mjs
+server.cjs
+README.md
+.eslintrc.json
+.eslintignore
+.prettierrc
+.gitattributes
+.gitignore
+
+_add-en.mjs
+_add-keys.mjs
+
+# The page loads the minified build; the readable sources stay in the repo.
+css/styles.css
+js/app.js
+js/calculator.js
+js/catalog.js
+js/i18n.js
+js/portfolio.js
+js/build-bundle.mjs
+js/build-css.mjs
+js/bundle-source.mjs
+js/*.test.mjs

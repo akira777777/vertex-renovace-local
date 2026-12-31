@@ -117,6 +117,28 @@ The page targets WCAG 2.2 AA:
 
 ---
 
+## Deploy
+
+The site is deployed to Vercel as a static project:
+
+```bash
+npm i -g vercel
+vercel deploy --prod --yes --scope akirtas-projects
+```
+
+Production URL: <https://vertex-renovace.vercel.app>
+
+`vercel.json` disables the build step (`"framework": null`,
+`"buildCommand": null`) and serves the project directory as static output,
+so the committed `css/styles.min.css` and `js/bundle.js` are what the
+browser gets. `.vercelignore` keeps the development files out of the
+upload.
+
+> The personal scope (`akira77777777`) is suspended for billing reasons,
+> so the team scope `akirtas-projects` is the one to deploy with.
+
+---
+
 ## Before deploying
 
 - The privacy policy in `privacy.html` is a working template and still needs
