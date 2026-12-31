@@ -10,14 +10,19 @@
     "lint": "eslint js/",
     "lint:fix": "eslint js/ --fix",
     "format": "prettier --write \"{js,css,*.html}\"",
-    "format:check": "prettier --check \"{js,css,*.html}\""
+    "format:check": "prettier --check \"{js,css,*.html}\"",
+    "serve": "node -e \"const http=require('http'),fs=require('fs'),path=require('path');const s=http.createServer((req,res)=>{const p=path.join(process.cwd(),req.url==='/'?'index.html':req.url);fs.readFile(p,(err,data)=>{if(err){res.writeHead(404);res.end('Not found');return}res.writeHead(200);res.end(data);}});s.listen(3000,()=>console.log('Serving on http://localhost:3000'));\"",
+    "test:e2e": "npm run build && (npm run serve &) && sleep 2 && npx playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "eslint": "^8.57.0",
     "eslint-config-standard": "^17.1.0",
     "eslint-plugin-import": "^2.29.1",
     "eslint-plugin-n": "^16.6.2",
     "eslint-plugin-promise": "^6.1.1",
+    "http-server": "^14.1.1",
+    "playwright": "^1.66.1",
     "prettier": "^3.2.5",
     "terser": "^5.51.4"
   }
