@@ -206,6 +206,8 @@ export const TRANSLATIONS = {
     col_scope: 'Что входит',
     col_price: 'Ориентир цены',
     col_note: 'Примечание',
+    aria_pricing_table: 'Таблица ориентировочных цен',
+    pricing_scroll_hint: 'Таблицу можно прокручивать по горизонтали',
 
     // Calculator
     calc_eyebrow: '06 — КАЛЬКУЛЯТОР БЮДЖЕТА',
@@ -328,7 +330,7 @@ export const TRANSLATIONS = {
     portfolio_empty_reset: 'Показать все объекты',
 
     // ARIA labels
-    aria_home: 'Vertex Renovace — На главную',
+    aria_home: 'Vertex Renovace S.R.O. — На главную',
     aria_main_nav: 'Основная навигация',
     aria_lang_group: 'Язык',
     aria_curr_group: 'Валюта',
@@ -365,9 +367,9 @@ export const TRANSLATIONS = {
     cookie_accept: 'Принять все',
     cookie_essential: 'Только необходимые',
     // Theme
-    theme_toggle: 'Светлая тема',
-    theme_light: 'Тёмная тема',
-    theme_dark: 'Светлая тема',
+    theme_toggle: 'Переключить тему',
+    theme_light: 'Включить светлую тему',
+    theme_dark: 'Включить тёмную тему',
     aria_theme_group: 'Тема оформления',
 
   },
@@ -546,6 +548,8 @@ export const TRANSLATIONS = {
     col_scope: 'Rozsah dodávky',
     col_price: 'Orientační cena',
     col_note: 'Poznámka',
+    aria_pricing_table: 'Tabulka orientačních cen',
+    pricing_scroll_hint: 'Tabulku lze posouvat vodorovně',
 
     // Calculator
     calc_eyebrow: '06 — KALKULAČKA ROZPOČTU',
@@ -668,7 +672,7 @@ export const TRANSLATIONS = {
     portfolio_empty_reset: 'Zobrazit všechny projekty',
 
     // ARIA labels
-    aria_home: 'Vertex Renovace — Domů',
+    aria_home: 'Vertex Renovace S.R.O. — Domů',
     aria_main_nav: 'Hlavní navigace',
     aria_lang_group: 'Jazyk',
     aria_curr_group: 'Měna',
@@ -706,9 +710,9 @@ export const TRANSLATIONS = {
     cookie_essential: 'Pouze nezbytné',
 
     // Theme
-    theme_toggle: 'Světlý režim',
-    theme_light: 'Tmavý režim',
-    theme_dark: 'Světlý režim',
+    theme_toggle: 'Přepnout motiv',
+    theme_light: 'Přepnout na světlý režim',
+    theme_dark: 'Přepnout na tmavý režim',
     aria_theme_group: 'Vzhled stránky',
 
   },
@@ -887,6 +891,8 @@ export const TRANSLATIONS = {
     col_scope: 'Included scope',
     col_price: 'Estimated range',
     col_note: 'Note',
+    aria_pricing_table: 'Indicative price table',
+    pricing_scroll_hint: 'The table can be scrolled horizontally',
 
     // Calculator
     calc_eyebrow: '06 — BUDGET CALCULATOR',
@@ -1009,7 +1015,7 @@ export const TRANSLATIONS = {
     portfolio_empty_reset: 'Show all projects',
 
     // ARIA labels
-    aria_home: 'Vertex Renovace — Back to top',
+    aria_home: 'Vertex Renovace S.R.O. — Home',
     aria_main_nav: 'Main navigation',
     aria_lang_group: 'Language',
     aria_curr_group: 'Currency',
@@ -1047,9 +1053,9 @@ export const TRANSLATIONS = {
     cookie_essential: 'Essential only',
 
     // Theme
-    theme_toggle: 'Light theme',
-    theme_light: 'Dark theme',
-    theme_dark: 'Light theme',
+    theme_toggle: 'Switch theme',
+    theme_light: 'Switch to light theme',
+    theme_dark: 'Switch to dark theme',
     aria_theme_group: 'Theme',
 
   },
@@ -1827,6 +1833,10 @@ function i18n_applyTranslations() {
     const val = el.getAttribute('data-area-preset');
     if (val) el.textContent = `${val}\u00a0${areaUnit}`;
   });
+
+  // Runs last: the generic `data-i18n-aria-label` pass above would otherwise
+  // overwrite the action-specific label with the generic one.
+  i18n_syncThemeToggle();
 }
 
 function i18n_dispatchLocaleChange() {
@@ -1845,12 +1855,14 @@ export function renderPricingTable() {
   const fragment = document.createDocumentFragment();
   rows.forEach((item) => {
     const tr = document.createElement('tr');
+    tr.setAttribute('role', 'row');
     if (item.featured) {
       tr.className = 'row-featured';
     }
 
     const tdName = document.createElement('td');
     tdName.className = 'col-service-cell';
+    tdName.setAttribute('role', 'rowheader');
     const nameSpan = document.createElement('span');
     nameSpan.className = 'service-name';
     nameSpan.textContent = item.name[lang] || item.name.ru;
@@ -1858,14 +1870,20 @@ export function renderPricingTable() {
 
     const tdScope = document.createElement('td');
     tdScope.className = 'col-scope-cell';
+    tdScope.setAttribute('role', 'cell');
+    tdScope.dataset.label = t('col_scope');
     tdScope.textContent = item.scope[lang] || item.scope.ru;
 
     const tdPrice = document.createElement('td');
     tdPrice.className = 'col-price-cell price-cell';
+    tdPrice.setAttribute('role', 'cell');
+    tdPrice.dataset.label = t('col_price');
     tdPrice.textContent = formatRange(item.minCzk, item.maxCzk, i18n_getPricingUnitSuffix(item.unitType));
 
     const tdNote = document.createElement('td');
     tdNote.className = 'col-note-cell';
+    tdNote.setAttribute('role', 'cell');
+    tdNote.dataset.label = t('col_note');
     tdNote.textContent = item.note[lang] || item.note.ru;
 
     tr.appendChild(tdName);
@@ -1979,15 +1997,22 @@ export function setTheme(theme) {
   if (!['dark', 'light'].includes(theme) || state.theme === theme) return;
   state.theme = theme;
   i18n_writeStorage(I18N_STORAGE_KEYS.theme, theme);
-  const toggle = document.getElementById('theme-toggle');
-  if (toggle) {
-    const isLight = theme === 'light';
-    toggle.setAttribute('aria-pressed', String(isLight));
-    toggle.classList.toggle('active', isLight);
-    toggle.textContent = t(isLight ? 'theme_dark' : 'theme_light');
-    document.documentElement.setAttribute('data-theme', theme);
-  }
+  document.documentElement.setAttribute('data-theme', theme);
+  i18n_syncThemeToggle();
   i18n_dispatchLocaleChange();
+}
+
+/*
+   The theme switch shows a sun/moon icon, so its accessible name has to
+   describe the *action* ("switch to light theme"), not the current state.
+*/
+function i18n_syncThemeToggle() {
+  if (typeof document === 'undefined') return;
+  const toggle = document.getElementById('theme-toggle');
+  if (!toggle) return;
+  const isLight = state.theme === 'light';
+  toggle.classList.toggle('active', isLight);
+  toggle.setAttribute('aria-label', t(isLight ? 'theme_dark' : 'theme_light'));
 }
 
 function initTheme() {
@@ -2001,12 +2026,9 @@ function initTheme() {
   document.documentElement.setAttribute('data-theme', state.theme);
   const toggle = document.getElementById('theme-toggle');
   if (toggle) {
-    const isLight = state.theme === 'light';
-    toggle.setAttribute('aria-pressed', String(isLight));
-    toggle.classList.toggle('active', isLight);
-    toggle.textContent = t(isLight ? 'theme_dark' : 'theme_light');
     toggle.addEventListener('click', () => setTheme(state.theme === 'dark' ? 'light' : 'dark'));
   }
+  i18n_syncThemeToggle();
 }
 
 export function initI18n() {

@@ -62,7 +62,7 @@
   <!-- Header -->
   <header id="site-header" class="site-header">
     <div class="container header-inner">
-      <a href="#hero-section" class="brand" aria-label="Vertex Renovace — На главную" data-i18n-aria-label="aria_home">
+      <a href="#hero-section" class="brand" aria-label="Vertex Renovace S.R.O. — На главную" data-i18n-aria-label="aria_home">
         <img src="assets/brand/logo-emblem.png" alt="Vertex Renovace s.r.o." class="brand-emblem-img" width="38" height="38" decoding="async">
         <span class="brand-text">
           <span class="brand-name">VERTEX</span>
@@ -92,7 +92,15 @@
           <button type="button" id="curr-czk" class="curr-btn active" data-currency="CZK" aria-pressed="true">Kč</button>
           <button type="button" id="curr-eur" class="curr-btn" data-currency="EUR" aria-pressed="false">€</button>
         <div class="toggle-group" role="group" aria-label="Тема оформления" data-i18n-aria-label="aria_theme_group">
-          <button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" data-i18n="theme_toggle">Светлая тема</button>
+          <button type="button" id="theme-toggle" class="theme-btn" aria-label="Переключить тему" data-i18n-aria-label="theme_toggle">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4.2"></circle>
+              <path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z"></path>
+            </svg>
+          </button>
         </div>
 
 
@@ -527,7 +535,7 @@
             <p class="ba-subtitle" data-i18n="ba_subtitle">Передвигайте ползунок, чтобы сравнить черновой этап с готовым домом. Вы также можете загрузить собственные пары фотографий локально.</p>
           </div>
 
-          <div id="ba-stage" class="ba-stage" style="--ba-pos: 50%;" aria-label="Сравнение до и после" data-i18n-aria-label="aria_ba_slider" tabindex="0">
+          <div id="ba-stage" class="ba-stage" style="--ba-pos: 50%;" role="group" aria-label="Сравнение до и после" data-i18n-aria-label="aria_ba_slider" tabindex="0">
             <img id="ba-after-img" class="ba-img ba-after" src="assets/projects/project-01.jpg" alt="После · Под ключ" data-i18n-alt="alt_ba_after" width="1248" height="832" loading="lazy" decoding="async">
             <div class="ba-before-layer">
               <img id="ba-before-img" class="ba-img ba-before" src="assets/projects/project-04.jpg" alt="До · Hrubá stavba" data-i18n-alt="alt_ba_before" width="1248" height="832" loading="lazy" decoding="async">
@@ -702,17 +710,19 @@
 
         <p id="pricing-trade-note" class="pricing-disclaimer hidden" data-i18n="pricing_trade_note">Узкие работы — отдельный ориентир 2026 г. с DPH 21 %. В цену входит работа. Плитка, краска, ламинат и комплектующие считаются отдельно и фиксируются до выезда.</p>
 
-        <div class="pricing-table-wrap reveal">
-          <table class="pricing-table">
-            <thead>
-              <tr>
-                <th scope="col" data-i18n="col_service">Позиция / стандарт</th>
-                <th scope="col" data-i18n="col_scope">Что входит</th>
-                <th scope="col" data-i18n="col_price">Ориентир цены</th>
-                <th scope="col" data-i18n="col_note">Примечание</th>
+        <p class="pricing-scroll-hint" data-i18n="pricing_scroll_hint">Таблицу можно прокручивать по горизонтали</p>
+
+        <div class="pricing-table-wrap reveal" tabindex="0" role="region" aria-label="Таблица ориентировочных цен" data-i18n-aria-label="aria_pricing_table">
+          <table class="pricing-table" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader" data-i18n="col_service">Позиция / стандарт</th>
+                <th scope="col" role="columnheader" data-i18n="col_scope">Что входит</th>
+                <th scope="col" role="columnheader" data-i18n="col_price">Ориентир цены</th>
+                <th scope="col" role="columnheader" data-i18n="col_note">Примечание</th>
               </tr>
             </thead>
-            <tbody id="pricing-table-body"></tbody>
+            <tbody id="pricing-table-body" role="rowgroup"></tbody>
           </table>
         </div>
       </div>

@@ -362,6 +362,9 @@ section[id] {
   top: -100px;
   left: 16px;
   z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 10px 16px;
   background: var(--bg-dark);
   color: var(--ink-on-dark);
@@ -490,6 +493,44 @@ section[id] {
   }
 }
 
+/*
+   Windows High Contrast / "more contrast" preference: push borders and
+   secondary text further apart without changing the layout.
+*/
+@media (prefers-contrast: more) {
+  :root {
+    --ink-secondary: #C9C3B7;
+    --ink-tertiary: #B5AEA1;
+    --border-subtle: rgba(232, 226, 214, 0.34);
+    --border-strong: rgba(198, 161, 90, 0.75);
+    --border-dark: rgba(232, 226, 214, 0.28);
+    --border-dark-strong: rgba(198, 161, 90, 0.65);
+  }
+
+  [data-theme="light"] {
+    --ink-secondary: #46413A;
+    --ink-tertiary: #55504A;
+    --border-subtle: rgba(26, 20, 8, 0.3);
+    --border-strong: rgba(26, 20, 8, 0.62);
+    --border-dark: rgba(26, 20, 8, 0.28);
+    --border-dark-strong: rgba(26, 20, 8, 0.55);
+    --accent-ink: #5A3F10;
+  }
+
+  .nav-link,
+  .footer-links li a,
+  .footer-legal a,
+  .contact-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
 /* ==========================================================================
    Typography & Section Headers
    ========================================================================== */
@@ -586,6 +627,7 @@ section[id] {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 44px;
   font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 600;
@@ -635,6 +677,7 @@ section[id] {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 44px;
   padding: 14px 22px;
   background-color: rgba(22, 20, 16, 0.6);
   border: 1px solid rgba(232, 226, 214, 0.22);
@@ -740,6 +783,7 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 11px;
+  min-height: 44px;
   color: var(--ink-primary);
   flex-shrink: 0;
 }
@@ -834,7 +878,7 @@ section[id] {
   font-weight: 500;
   color: var(--ink-secondary);
   white-space: nowrap;
-  padding-block: 6px;
+  padding-block: 13px;
   transition: color 0.2s var(--ease-arch);
 }
 
@@ -882,6 +926,9 @@ section[id] {
 
 .lang-btn,
 .curr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
   background: transparent;
   font-family: var(--font-mono);
@@ -889,8 +936,9 @@ section[id] {
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--ink-secondary);
-  padding: 5px 7px;
-  min-width: 28px;
+  padding: 0 10px;
+  min-width: 40px;
+  min-height: 40px;
   border-radius: 1px;
   line-height: 1;
   transition: background-color 0.2s var(--ease-arch), color 0.2s var(--ease-arch);
@@ -908,27 +956,44 @@ section[id] {
 }
 
 .theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 0;
   background: transparent;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
   color: var(--ink-secondary);
-  padding: 5px 7px;
-  min-width: 28px;
   border-radius: 1px;
   line-height: 1;
   transition: background-color 0.2s var(--ease-arch), color 0.2s var(--ease-arch);
 }
 
-.theme-btn:hover {
-  color: var(--ink-primary);
+.theme-icon {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.theme-btn.active {
-  background-color: var(--accent-primary);
-  color: var(--ink-on-gold);
+.theme-icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-icon-moon {
+  display: block;
+}
+
+.theme-btn:hover {
+  color: var(--ink-primary);
 }
 
 .btn-header-cta {
@@ -953,8 +1018,8 @@ section[id] {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   border-radius: var(--radius-xs);
@@ -1041,6 +1106,9 @@ section[id] {
 }
 
 .mobile-nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: 13px 0;
   border-bottom: 1px solid var(--border-subtle);
   font-size: 1rem;
@@ -1437,6 +1505,7 @@ section[id] {
   align-items: center;
   gap: 8px;
   align-self: flex-start;
+  min-height: 44px;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink-primary);
@@ -1529,6 +1598,7 @@ section[id] {
   align-items: center;
   justify-content: center;
   min-width: 36px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   border-right: 1px solid var(--bg-dark);
@@ -1583,6 +1653,7 @@ section[id] {
   align-items: center;
   gap: 8px;
   padding: 2px 0;
+  min-height: 44px;
   background: transparent;
   border: 0;
   font-family: var(--font-mono);
@@ -1826,6 +1897,7 @@ section[id] {
 }
 
 .btn-catalog-calc {
+  min-height: 44px;
   padding: 11px 18px;
   font-size: 0.84rem;
 }
@@ -2334,6 +2406,7 @@ section[id] {
   align-items: center;
   justify-content: center;
   gap: 5px;
+  min-height: 36px;
   padding: 7px 11px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -2477,6 +2550,7 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   padding: 8px 12px;
   background-color: transparent;
   border: 1px solid var(--border-strong);
@@ -2930,6 +3004,25 @@ section[id] {
   -webkit-overflow-scrolling: touch;
 }
 
+/* Keyboard users need to be able to reach the off-screen columns. */
+.pricing-table-wrap:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.pricing-scroll-hint {
+  display: none;
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+  background-color: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xs);
+}
+
 @keyframes price-rows-in {
   from { opacity: 0.35; }
   to { opacity: 1; }
@@ -3195,16 +3288,31 @@ section[id] {
 }
 
 /* Custom Range Slider */
+/*
+   The input keeps a 44px hit area (WCAG 2.2 AA 2.5.8) while the visible
+   track stays a thin 2px rule. The negative margins cancel the extra height
+   so the surrounding layout does not shift.
+*/
 .calc-range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 2px;
-  background-color: var(--border-strong);
+  height: 44px;
+  background-color: transparent;
   border-radius: 0;
   outline: none;
-  margin-block: 14px 18px;
+  margin-block: -7px -3px;
   cursor: pointer;
+}
+
+.calc-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background-color: var(--border-strong);
+}
+
+.calc-range::-moz-range-track {
+  height: 2px;
+  background-color: var(--border-strong);
 }
 
 .calc-range:focus-visible {
@@ -3420,16 +3528,19 @@ section[id] {
 
 .addon-card input[type="checkbox"] {
   position: absolute;
+  top: 13px;
+  left: 14px;
   opacity: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  cursor: pointer;
 }
 
 .addon-check {
   position: relative;
-  width: 17px;
-  height: 17px;
+  width: 22px;
+  height: 22px;
   margin-top: 2px;
   flex-shrink: 0;
   border: 1.5px solid var(--border-strong);
@@ -3446,10 +3557,10 @@ section[id] {
 .addon-card input[type="checkbox"]:checked + .addon-check::after {
   content: '';
   position: absolute;
-  left: 4.5px;
-  top: 1.5px;
-  width: 5px;
-  height: 9px;
+  left: 6.5px;
+  top: 2.5px;
+  width: 6px;
+  height: 11px;
   border: solid var(--ink-on-gold);
   border-width: 0 2px 2px 0;
   transform: rotate(42deg);
@@ -3855,8 +3966,16 @@ section[id] {
 }
 
 .calc-range-dark {
+  background-color: transparent;
+  margin-block: -11px -17px;
+}
+
+.calc-range-dark::-webkit-slider-runnable-track {
   background-color: rgba(244, 242, 236, 0.24);
-  margin-block: 10px 4px;
+}
+
+.calc-range-dark::-moz-range-track {
+  background-color: rgba(244, 242, 236, 0.24);
 }
 
 .calc-range-dark::-webkit-slider-thumb {
@@ -3910,6 +4029,7 @@ section[id] {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  min-height: 44px;
   padding: 10px 8px;
   background-color: transparent;
   border: 1px solid var(--border-dark-strong);
@@ -4301,6 +4421,9 @@ section[id] {
 }
 
 .contact-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   border-bottom: 1px solid transparent;
   transition: color 0.2s var(--ease-arch), border-color 0.2s var(--ease-arch);
 }
@@ -4622,6 +4745,10 @@ section[id] {
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .pricing-scroll-hint {
+    display: block;
+  }
 }
 
 @media (hover: none) {
@@ -4811,6 +4938,91 @@ section[id] {
     padding: 10px 12px;
     font-size: 0.82rem;
   }
+
+  /*
+     The price table is wider than a phone, so on small screens every row
+     becomes a self-contained card instead of a horizontally scrolling grid.
+     Explicit ARIA roles (set in markup/JS) keep the table semantics intact
+     even though the visual layout changes.
+  */
+  .pricing-scroll-hint {
+    display: none;
+  }
+
+  .pricing-table-wrap {
+    overflow-x: visible;
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .pricing-table {
+    display: block;
+    min-width: 0;
+  }
+
+  .pricing-table thead {
+    display: none;
+  }
+
+  .pricing-table tbody {
+    display: block;
+  }
+
+  .pricing-table tbody tr {
+    display: block;
+    margin-bottom: 12px;
+    padding: 14px 16px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+  }
+
+  .pricing-table tbody tr.row-featured {
+    border-color: var(--accent-primary);
+    box-shadow: inset 3px 0 0 var(--accent-primary);
+  }
+
+  .pricing-table tbody td {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .pricing-table tbody td::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-tertiary);
+  }
+
+  .pricing-table tbody td.col-service-cell {
+    display: block;
+    min-width: 0;
+    padding-bottom: 12px;
+    font-weight: 700;
+  }
+
+  .pricing-table tbody td.col-service-cell::before {
+    content: none;
+  }
+
+  .pricing-table tbody td:nth-child(4) {
+    white-space: normal;
+  }
+
+  .pricing-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .pricing-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
 }
 
 @media (max-width: 420px) {
@@ -4839,13 +5051,14 @@ section[id] {
   .lang-btn,
   .curr-btn {
     font-size: 0.64rem;
-    padding: 5px 5px;
-    min-width: 22px;
+    padding: 0 6px;
+    min-width: 36px;
+    min-height: 36px;
   }
 
   .mobile-menu-btn {
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
   }
 
   .hero-actions .btn-primary,
@@ -5225,6 +5438,9 @@ section[id] {
 }
 
 .footer-links li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.9rem;
   color: var(--ink-on-dark-muted);
   transition: color 0.2s var(--ease-arch), padding-left 0.2s var(--ease-arch);
@@ -5255,6 +5471,9 @@ section[id] {
 }
 
 .footer-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--ink-on-dark-muted);
   transition: color 0.2s var(--ease-arch);
 }
