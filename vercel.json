@@ -1,5 +1,5 @@
 {
-  "outputDirectory": "vertex-renovace",
+  "outputDirectory": ".",
   "headers": [
     {
       "source": "/assets/(.*)",
