@@ -7,12 +7,14 @@ const I18N_SUPPORTED_TABS = ['newBuild', 'renovation', 'stages', 'trades'];
 const I18N_STORAGE_KEYS = {
   lang: 'vertex_lang',
   currency: 'vertex_currency',
+  theme: 'vertex_theme',
 };
 
 export const state = {
   lang: 'ru',
   currency: 'CZK',
   activePricingTab: 'newBuild',
+  theme: 'dark',
 };
 
 const I18N_SERVICE_BADGE_PRICES_CZK = {
@@ -362,6 +364,12 @@ export const TRANSLATIONS = {
     cookie_policy: 'Политика конфиденциальности',
     cookie_accept: 'Принять все',
     cookie_essential: 'Только необходимые',
+    // Theme
+    theme_toggle: 'Светлая тема',
+    theme_light: 'Тёмная тема',
+    theme_dark: 'Светлая тема',
+    aria_theme_group: 'Тема оформления',
+
 },
 
   cs: {
@@ -697,6 +705,12 @@ export const TRANSLATIONS = {
     cookie_accept: 'Přijmout vše',
     cookie_essential: 'Pouze nezbytné',
 
+    // Theme
+    theme_toggle: 'Světlý režim',
+    theme_light: 'Tmavý režim',
+    theme_dark: 'Světlý režim',
+    aria_theme_group: 'Vzhled stránky',
+
   },
 
   en: {
@@ -1031,6 +1045,12 @@ export const TRANSLATIONS = {
     cookie_policy: 'Privacy Policy',
     cookie_accept: 'Accept all',
     cookie_essential: 'Essential only',
+
+    // Theme
+    theme_toggle: 'Light theme',
+    theme_light: 'Dark theme',
+    theme_dark: 'Light theme',
+    aria_theme_group: 'Theme',
 
   },
 };
@@ -1926,6 +1946,41 @@ function i18n_wireCookieBanner() {
   acceptBtn.addEventListener('click', () => accept('all'));
   essentialBtn.addEventListener('click', () => accept('essential'));
 }
+
+export function setTheme(theme) {
+  if (!['dark', 'light'].includes(theme) || state.theme === theme) return;
+  state.theme = theme;
+  i18n_writeStorage(I18N_STORAGE_KEYS.theme, theme);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    const isLight = theme === 'light';
+    toggle.setAttribute('aria-pressed', String(isLight));
+    toggle.classList.toggle('active', isLight);
+    toggle.textContent = t(isLight ? 'theme_dark' : 'theme_light');
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+  i18n_dispatchLocaleChange();
+}
+
+function initTheme() {
+  if (typeof document === 'undefined') return;
+  const saved = i18n_readStorage(I18N_STORAGE_KEYS.theme);
+  if (saved && ['dark', 'light'].includes(saved)) {
+    state.theme = saved;
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+    state.theme = 'light';
+  }
+  document.documentElement.setAttribute('data-theme', state.theme);
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    const isLight = state.theme === 'light';
+    toggle.setAttribute('aria-pressed', String(isLight));
+    toggle.classList.toggle('active', isLight);
+    toggle.textContent = t(isLight ? 'theme_dark' : 'theme_light');
+    toggle.addEventListener('click', () => setTheme(state.theme === 'dark' ? 'light' : 'dark'));
+  }
+}
+
 export function initI18n() {
   const savedLang = i18n_readStorage(I18N_STORAGE_KEYS.lang);
   const savedCurrency = i18n_readStorage(I18N_STORAGE_KEYS.currency);
@@ -1955,6 +2010,7 @@ export function initI18n() {
   i18n_applyTranslations();
   i18n_updatePriceBadges();
   renderPricingTable();
+  initTheme();
   i18n_dispatchLocaleChange();
 }
   i18n_wireCookieBanner();
